@@ -7,6 +7,7 @@
  */
 
 export type GlossaryCategoryId =
+  | 'core_attributes'
   | 'damage_stats'
   | 'crowd_control'
   | 'defense_immunity'
@@ -142,6 +143,7 @@ export interface GlossaryTerm {
 }
 
 export const GLOSSARY_CATEGORY_ORDER: GlossaryCategoryId[] = [
+  'core_attributes',
   'damage_stats',
   'crowd_control',
   'defense_immunity',
@@ -1062,7 +1064,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'str',
-    category: 'damage_stats',
+    category: 'core_attributes',
     termEn: 'STR',
     termVi: 'Sức mạnh',
     aliasesEn: ['STR', 'Strength', 'Strength Attribute'],
@@ -1075,7 +1077,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'agility',
-    category: 'damage_stats',
+    category: 'core_attributes',
     termEn: 'Agility / AGI',
     termVi: 'Nhanh nhẹn / AGI',
     aliasesEn: ['Agility / AGI', 'Agility', 'AGI', 'Agility Attribute'],
@@ -1088,7 +1090,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'intelligence',
-    category: 'damage_stats',
+    category: 'core_attributes',
     termEn: 'Intelligence / INT',
     termVi: 'Trí tuệ / INT',
     aliasesEn: ['Intelligence / INT', 'Intelligence', 'INT', 'Intelligence Attribute'],
@@ -1097,6 +1099,45 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       'Intelligence — core hero attribute. Each 1 INT grants +2.4 Magic Intensity and +0.1 Magic Resist (plus +1 Physical ATK if it is the hero\'s primary attribute).',
     meaningVi:
       'Trí tuệ — chỉ số cơ bản của tướng. Mỗi 1 INT tăng +2.4 Cường độ phép, +0.1 Kháng phép (cộng thêm +1 Công vật lý nếu là thuộc tính chính của tướng).',
+    colorGroup: 'intelligence',
+  },
+  {
+    id: 'str-potential',
+    category: 'core_attributes',
+    termEn: 'STR Potential',
+    termVi: 'Tiềm năng Sức mạnh',
+    aliasesEn: ['STR Potential', 'Strength Potential', 'Strength Growth'],
+    aliasesVi: ['Tiềm năng Sức mạnh', 'Tăng trưởng Sức mạnh', 'Tiềm năng STR'],
+    meaningEn:
+      'Natural STR gained per hero level (scales with star rating). Gear with +% STR Potential increases that natural STR growth across all current levels.',
+    meaningVi:
+      'Lượng điểm STR tự nhiên tướng nhận được mỗi khi lên cấp (tăng theo số sao). Trang bị cộng +% STR Potential sẽ tăng tỷ lệ phần trăm lượng tăng trưởng STR tự nhiên đó trên toàn bộ cấp độ hiện tại.',
+    colorGroup: 'crit',
+  },
+  {
+    id: 'agi-potential',
+    category: 'core_attributes',
+    termEn: 'AGI Potential',
+    termVi: 'Tiềm năng Nhanh nhẹn',
+    aliasesEn: ['AGI Potential', 'Agility Potential', 'Agility Growth'],
+    aliasesVi: ['Tiềm năng Nhanh nhẹn', 'Tăng trưởng Nhanh nhẹn', 'Tăng trưởng Mẫn tiệp', 'Tiềm năng AGI'],
+    meaningEn:
+      'Natural AGI gained per hero level (scales with star rating). Gear with +% AGI Potential increases that natural AGI growth across all current levels.',
+    meaningVi:
+      'Lượng điểm AGI tự nhiên tướng nhận được mỗi khi lên cấp (tăng theo số sao). Trang bị cộng +% AGI Potential sẽ tăng tỷ lệ phần trăm lượng tăng trưởng AGI tự nhiên đó trên toàn bộ cấp độ hiện tại.',
+    colorGroup: 'agility',
+  },
+  {
+    id: 'int-potential',
+    category: 'core_attributes',
+    termEn: 'INT Potential',
+    termVi: 'Tiềm năng Trí tuệ',
+    aliasesEn: ['INT Potential', 'Intelligence Potential', 'Intelligence Growth'],
+    aliasesVi: ['Tiềm năng Trí tuệ', 'Tăng trưởng Trí tuệ', 'Tăng trưởng Trí lực', 'Tiềm năng INT'],
+    meaningEn:
+      'Natural INT gained per hero level (scales with star rating). Gear with +% INT Potential increases that natural INT growth across all current levels.',
+    meaningVi:
+      'Lượng điểm INT tự nhiên tướng nhận được mỗi khi lên cấp (tăng theo số sao). Trang bị cộng +% INT Potential sẽ tăng tỷ lệ phần trăm lượng tăng trưởng INT tự nhiên đó trên toàn bộ cấp độ hiện tại.',
     colorGroup: 'intelligence',
   },
 ];

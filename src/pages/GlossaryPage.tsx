@@ -88,7 +88,7 @@ export function GlossaryPage() {
   const { effectiveTheme } = useTheme();
   const location = useLocation();
 
-  const [activeCategory, setActiveCategory] = useState<GlossaryCategoryId>('damage_stats');
+  const [activeCategory, setActiveCategory] = useState<GlossaryCategoryId>('core_attributes');
   const [query, setQuery] = useState('');
   const [highlightId, setHighlightId] = useState<string | null>(null);
   const highlightTimerRef = useRef<number | null>(null);

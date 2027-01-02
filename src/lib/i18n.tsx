@@ -471,6 +471,7 @@ const vi = {
     searchLabel: 'Tìm thuật ngữ',
     tabsLabel: 'Nhóm thuật ngữ',
     tabs: {
+      core_attributes: 'Thuộc tính cơ bản',
       damage_stats: 'Sát thương & Chỉ số',
       crowd_control: 'Khống chế',
       defense_immunity: 'Phòng thủ & Miễn nhiễm',
@@ -1040,6 +1041,7 @@ const en: typeof vi = {
     searchLabel: 'Search glossary',
     tabsLabel: 'Glossary categories',
     tabs: {
+      core_attributes: 'Core Attributes',
       damage_stats: 'Damage & Stats',
       crowd_control: 'Crowd Control',
       defense_immunity: 'Defense & Immunity',
