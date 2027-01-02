@@ -81,6 +81,37 @@ const NUMBER_FIELDS: Array<{
   },
 ];
 
+const CRYPT_LV20_COINS = 19200;
+const CRYPT_LV25_COINS = 28800;
+
+type CryptHero1Level = 'lv20' | 'lv25';
+type CryptHero2Level = 'none' | 'lv20' | 'lv25';
+
+const CRYPT_HERO1_LEVELS: readonly CryptHero1Level[] = ['lv20', 'lv25'];
+const CRYPT_HERO2_LEVELS: readonly CryptHero2Level[] = ['none', 'lv20', 'lv25'];
+const CRYPT_HERO1_COINS: Record<CryptHero1Level, number> = {
+  lv20: CRYPT_LV20_COINS,
+  lv25: CRYPT_LV25_COINS,
+};
+const CRYPT_HERO2_COINS: Record<CryptHero2Level, number> = {
+  none: 0,
+  lv20: CRYPT_LV20_COINS,
+  lv25: CRYPT_LV25_COINS,
+};
+
+function cryptPresetForCoins(
+  targetCoins: number,
+): { hero1: CryptHero1Level; hero2: CryptHero2Level } | null {
+  if (targetCoins === CRYPT_LV20_COINS) return { hero1: 'lv20', hero2: 'none' };
+  if (targetCoins === CRYPT_LV25_COINS) return { hero1: 'lv25', hero2: 'none' };
+  if (targetCoins === CRYPT_LV20_COINS * 2) return { hero1: 'lv20', hero2: 'lv20' };
+  if (targetCoins === CRYPT_LV20_COINS + CRYPT_LV25_COINS) {
+    return { hero1: 'lv20', hero2: 'lv25' };
+  }
+  if (targetCoins === CRYPT_LV25_COINS * 2) return { hero1: 'lv25', hero2: 'lv25' };
+  return null;
+}
+
 function parseNumericInput(raw: string): number {
   const digits = raw.replace(/[^\d]/g, '');
   if (!digits) return 0;
@@ -147,8 +178,14 @@ function NumberField({
 function CryptStaminaTool() {
   const { t, lang } = useI18n();
   const [inputs, setInputs] = useState<CryptInputs>(() => loadCryptInputs());
-  const [targetMode, setTargetMode] = useState<'one' | 'two' | 'custom'>(() =>
-    inputs.targetCoins === 9600 ? 'one' : inputs.targetCoins === 19200 ? 'two' : 'custom',
+  const [targetMode, setTargetMode] = useState<'preset' | 'custom'>(() =>
+    cryptPresetForCoins(inputs.targetCoins) ? 'preset' : 'custom',
+  );
+  const [hero1Level, setHero1Level] = useState<CryptHero1Level>(
+    () => cryptPresetForCoins(inputs.targetCoins)?.hero1 ?? 'lv20',
+  );
+  const [hero2Level, setHero2Level] = useState<CryptHero2Level>(
+    () => cryptPresetForCoins(inputs.targetCoins)?.hero2 ?? 'none',
   );
   const [defaultsOpen, setDefaultsOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -176,51 +213,43 @@ function CryptStaminaTool() {
   const handleReset = () => {
     const next = { ...CRYPT_DEFAULTS };
     setInputs(next);
-    setTargetMode('two');
+    setTargetMode('preset');
+    setHero1Level('lv20');
+    setHero2Level('none');
     saveCryptInputs(next);
     setDefaultsOpen(false);
     setDetailsOpen(false);
   };
 
-  const presetCards: Array<{
-    id: 'one' | 'two' | 'custom';
-    label: string;
-    testId: string;
-    onSelect: () => void;
-  }> = [
-    {
-      id: 'one',
-      label: t.tools.presetOne,
-      testId: 'crypt-preset-9600',
-      onSelect: () => {
-        setTargetMode('one');
-        setField('targetCoins', 9600);
-      },
-    },
-    {
-      id: 'two',
-      label: t.tools.presetTwo,
-      testId: 'crypt-preset-19200',
-      onSelect: () => {
-        setTargetMode('two');
-        setField('targetCoins', 19200);
-      },
-    },
-    {
-      id: 'custom',
-      label: t.tools.presetCustom,
-      testId: 'crypt-preset-custom',
-      onSelect: () => {
-        if (targetMode === 'custom') {
-          targetInputRef.current?.focus();
-          targetInputRef.current?.select();
-        } else {
-          focusTargetRef.current = true;
-          setTargetMode('custom');
-        }
-      },
-    },
-  ];
+  const applyHeroTarget = (nextHero1: CryptHero1Level, nextHero2: CryptHero2Level) => {
+    setHero1Level(nextHero1);
+    setHero2Level(nextHero2);
+    setTargetMode('preset');
+    setField('targetCoins', CRYPT_HERO1_COINS[nextHero1] + CRYPT_HERO2_COINS[nextHero2]);
+  };
+
+  const handleSelectHero1 = (level: CryptHero1Level) => {
+    applyHeroTarget(level, hero2Level);
+  };
+
+  const handleSelectHero2 = (level: CryptHero2Level) => {
+    applyHeroTarget(hero1Level, level);
+  };
+
+  const handleToggleCustom = () => {
+    if (targetMode === 'custom') {
+      setTargetMode('preset');
+      setField('targetCoins', CRYPT_HERO1_COINS[hero1Level] + CRYPT_HERO2_COINS[hero2Level]);
+    } else {
+      focusTargetRef.current = true;
+      setTargetMode('custom');
+    }
+  };
+
+  const heroLevelLabel: Record<'lv20' | 'lv25', string> = {
+    lv20: t.tools.heroLevel20,
+    lv25: t.tools.heroLevel25,
+  };
 
   const stopWeekday = weekdayLabel(result.stopDate, lang);
   const stopShortDate = formatDdMm(result.stopDate);
@@ -319,34 +348,129 @@ function CryptStaminaTool() {
 
           <div className="mt-4 space-y-4">
             <div>
-              <p className="mb-1.5 text-[12px] font-bold text-inksoft">{t.tools.targetChoose}</p>
-              <div
-                role="group"
-                aria-label={t.tools.presetGroupLabel}
-                className="grid grid-cols-3 gap-2"
-              >
-                {presetCards.map((preset) => {
-                  const active = targetMode === preset.id;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={preset.onSelect}
-                      aria-pressed={active}
-                      data-testid={preset.testId}
-                      className={cx(
-                        'flex min-h-[52px] items-center justify-center rounded-xl border px-2 py-2 text-center text-[11.5px] font-bold leading-tight transition-colors sm:text-[12px]',
-                        active
-                          ? 'border-amber bg-amberwash/70 text-ink shadow-[inset_0_0_0_1px_rgba(212,134,34,0.35)]'
-                          : 'border-borderwarm bg-paper text-inksoft hover:border-amber/60 hover:bg-amberwash/35',
-                      )}
-                    >
-                      {preset.label}
-                    </button>
-                  );
-                })}
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <p className="text-[12px] font-bold text-inksoft">{t.tools.targetChoose}</p>
+                <button
+                  type="button"
+                  onClick={handleToggleCustom}
+                  aria-pressed={targetMode === 'custom'}
+                  data-testid="crypt-custom-toggle"
+                  className={cx(
+                    'inline-flex h-7 shrink-0 items-center rounded-lg border px-2.5 text-[11px] font-bold transition-colors',
+                    targetMode === 'custom'
+                      ? 'border-amber bg-amberwash/70 text-ink shadow-[inset_0_0_0_1px_rgba(212,134,34,0.35)]'
+                      : 'border-borderwarm bg-paper text-inksoft hover:border-amber/60 hover:bg-amberwash/35',
+                  )}
+                >
+                  {t.tools.presetCustom}
+                </button>
               </div>
-              {targetMode === 'custom' && (
+
+              {targetMode === 'preset' ? (
+                <div data-testid="crypt-preset-panel" className="space-y-2">
+                  <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2">
+                    <span className="text-[11.5px] font-bold text-inksoft">
+                      {t.tools.hero1Label}
+                    </span>
+                    <div
+                      role="group"
+                      aria-label={t.tools.hero1GroupLabel}
+                      className="grid grid-cols-2 gap-1.5"
+                    >
+                      {CRYPT_HERO1_LEVELS.map((level) => {
+                        const active = hero1Level === level;
+                        return (
+                          <button
+                            key={level}
+                            type="button"
+                            onClick={() => handleSelectHero1(level)}
+                            aria-pressed={active}
+                            data-testid={`crypt-hero1-${level}`}
+                            className={cx(
+                              'flex min-h-[44px] min-w-0 flex-col items-center justify-center rounded-xl border px-1 py-1.5 text-center leading-tight transition-colors',
+                              active
+                                ? 'border-amber bg-amberwash/70 text-ink shadow-[inset_0_0_0_1px_rgba(212,134,34,0.35)]'
+                                : 'border-borderwarm bg-paper text-inksoft hover:border-amber/60 hover:bg-amberwash/35',
+                            )}
+                          >
+                            <span className="text-[11.5px] font-extrabold leading-tight sm:text-[12px]">
+                              {heroLevelLabel[level]}
+                            </span>{' '}
+                            <span
+                              className={cx(
+                                'text-[9.5px] font-bold leading-tight sm:text-[10px]',
+                                active ? 'text-ink/70' : 'text-muted',
+                              )}
+                            >
+                              ({formatNumber(CRYPT_HERO1_COINS[level], lang)})
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2">
+                    <span className="text-[11.5px] font-bold text-inksoft">
+                      {t.tools.hero2Label}
+                    </span>
+                    <div
+                      role="group"
+                      aria-label={t.tools.hero2GroupLabel}
+                      className="grid grid-cols-3 gap-1.5"
+                    >
+                      {CRYPT_HERO2_LEVELS.map((level) => {
+                        const active = hero2Level === level;
+                        const coins = CRYPT_HERO2_COINS[level];
+                        return (
+                          <button
+                            key={level}
+                            type="button"
+                            onClick={() => handleSelectHero2(level)}
+                            aria-pressed={active}
+                            data-testid={`crypt-hero2-${level}`}
+                            className={cx(
+                              'flex min-h-[44px] min-w-0 flex-col items-center justify-center rounded-xl border px-1 py-1.5 text-center leading-tight transition-colors',
+                              active
+                                ? 'border-amber bg-amberwash/70 text-ink shadow-[inset_0_0_0_1px_rgba(212,134,34,0.35)]'
+                                : 'border-borderwarm bg-paper text-inksoft hover:border-amber/60 hover:bg-amberwash/35',
+                            )}
+                          >
+                            <span className="text-[11.5px] font-extrabold leading-tight sm:text-[12px]">
+                              {level === 'none' ? t.tools.hero2None : heroLevelLabel[level]}
+                            </span>
+                            {level !== 'none' && (
+                              <>
+                                {' '}
+                                <span
+                                  className={cx(
+                                    'text-[9.5px] font-bold leading-tight sm:text-[10px]',
+                                    active ? 'text-ink/70' : 'text-muted',
+                                  )}
+                                >
+                                  (+{formatNumber(coins, lang)})
+                                </span>
+                              </>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end pt-0.5">
+                    <span
+                      data-testid="crypt-target-summary"
+                      data-target={inputs.targetCoins}
+                      className="inline-flex items-center rounded-full border border-amber/40 bg-amberwash/55 px-3 py-1 text-[11.5px] font-bold leading-none text-ink"
+                    >
+                      {interpolate(t.tools.targetSummary, {
+                        target: formatNumber(inputs.targetCoins, lang),
+                      })}
+                    </span>
+                  </div>
+                </div>
+              ) : (
                 <NumberField
                   id="crypt-target-coins"
                   label={t.tools.targetLabel}
@@ -355,7 +479,6 @@ function CryptStaminaTool() {
                   testId="crypt-targetCoins-input"
                   inputRef={targetInputRef}
                   onChange={(next) => setField('targetCoins', next)}
-                  className="mt-3"
                 />
               )}
             </div>
