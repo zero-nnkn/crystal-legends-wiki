@@ -193,8 +193,8 @@ function GearResultRow({ item, category, match }: GearResult) {
           className={cx(
             'shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold',
             isUnique
-              ? 'border-[#DC2626] bg-[#FEE2E2] text-[#B91C1C] dark:border-[#F05252] dark:bg-[#3B1A1A] dark:text-[#FCA5A5]'
-              : 'border-[#94A3B8] bg-[#F1F5F9] text-[#475569] dark:border-[#E2E8F0] dark:bg-[#24313D] dark:text-[#E2E8F0]',
+              ? 'border-[#DF6714] bg-[#FFF0E5] text-[#B84E0A] dark:border-[#EE7621] dark:bg-[#3A2010] dark:text-[#FDBA8C]'
+              : 'border-[#B6913B] bg-[#FBF3DC] text-[#7A5B14] dark:border-[#CCA954] dark:bg-[#302815] dark:text-[#E7CA7E]',
           )}
         >
           <span className="sm:hidden">

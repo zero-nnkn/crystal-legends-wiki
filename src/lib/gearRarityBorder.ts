@@ -1,11 +1,11 @@
 import type { EquipmentCategory } from './types';
 
 /**
- * Verified in-game Gear rarity borders from the Global Inventory screen:
- * - Unique Gear: crisp 2px Red/Crimson frame (#DC2626 Light, #F05252 Dark).
- * - Common Gear: crisp 2px Silver-White frame (#94A3B8 Light, #E2E8F0 Dark).
+ * Verified in-game Gear rarity borders from the Global Unique/Common Gear label palette:
+ * - Unique Gear: crisp 2px Orange frame (#DF6714 Light, #EE7621 Dark).
+ * - Common Gear: crisp 2px Warm Gold frame (#B6913B Light, #CCA954 Dark).
  * Canvas posters are always drawn on the Dark Slate backdrop, so the export
- * strokes use the verified dark-canvas palette (#EF4444 / #E2E8F0).
+ * strokes use the exact in-game label palette (#EE7621 / #CCA954).
  */
 export interface GearRarityBorderSpec {
   category: EquipmentCategory;
@@ -22,21 +22,21 @@ export const GEAR_RARITY_BORDER_SPECS: Record<EquipmentCategory, GearRarityBorde
     category: 'unique',
     tone: 'unique',
     label: 'Unique Gear',
-    lightHex: '#DC2626',
-    darkHex: '#F05252',
-    canvasHex: '#EF4444',
+    lightHex: '#DF6714',
+    darkHex: '#EE7621',
+    canvasHex: '#EE7621',
     className:
-      'border-2 border-[#DC2626] dark:border-[#F05252] shadow-[0_6px_14px_-10px_rgba(220,38,38,0.55)] dark:shadow-[0_6px_14px_-10px_rgba(240,82,82,0.50)]',
+      'border-2 border-[#DF6714] dark:border-[#EE7621] shadow-[0_6px_14px_-10px_rgba(223,103,20,0.55)] dark:shadow-[0_6px_14px_-10px_rgba(238,118,33,0.50)]',
   },
   common: {
     category: 'common',
     tone: 'common',
     label: 'Common Gear',
-    lightHex: '#94A3B8',
-    darkHex: '#E2E8F0',
-    canvasHex: '#E2E8F0',
+    lightHex: '#B6913B',
+    darkHex: '#CCA954',
+    canvasHex: '#CCA954',
     className:
-      'border-2 border-[#94A3B8] dark:border-[#E2E8F0] shadow-[0_6px_14px_-10px_rgba(148,163,184,0.55)] dark:shadow-[0_6px_14px_-10px_rgba(226,232,240,0.45)]',
+      'border-2 border-[#B6913B] dark:border-[#CCA954] shadow-[0_6px_14px_-10px_rgba(182,145,59,0.55)] dark:shadow-[0_6px_14px_-10px_rgba(204,169,84,0.45)]',
   },
 };
 
