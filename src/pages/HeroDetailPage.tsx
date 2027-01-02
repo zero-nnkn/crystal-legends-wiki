@@ -222,7 +222,6 @@ export function HeroDetailPage() {
       : '';
   const intro = (lang === 'vi' ? hero.introVi : hero.introEn)?.trim() || '';
   const quote = (lang === 'vi' ? hero.quoteVi : hero.quoteEn)?.trim() || '';
-  const hasIntroQuote = Boolean(intro || quote);
 
   const scrollToSection = (id: TabId) => {
     setActiveTab(id);
@@ -264,7 +263,6 @@ export function HeroDetailPage() {
                 decoding="async"
                 data-testid="hero-detail-portrait"
               />
-              <span className="portrait-badge portrait-badge--o2 left-2 right-auto top-2">{t.card.o2}</span>
               {hero.cardArt && (
                 <button
                   type="button"
@@ -363,28 +361,22 @@ export function HeroDetailPage() {
               <ElementBadge element={hero.element} size="md" />
             </div>
 
-            {hasIntroQuote && (
-              <div
-                data-testid="hero-intro-quote"
-                className="mt-3 rounded-r-lg border-l-[2.5px] border-amber bg-amberwash/45 py-2 pl-3 pr-3"
+            {intro && (
+              <p
+                data-testid="hero-intro"
+                className="mt-3 text-[13.5px] font-medium leading-relaxed text-inksoft"
               >
-                {intro && (
-                  <p data-testid="hero-intro" className="text-[13px] font-medium leading-snug text-inksoft">
-                    {intro}
-                  </p>
-                )}
-                {quote && (
-                  <p
-                    data-testid="hero-quote"
-                    className={cx(
-                      'text-[13px] italic leading-snug text-muted',
-                      intro && 'mt-1',
-                    )}
-                  >
-                    {quote}
-                  </p>
-                )}
-              </div>
+                {intro}
+              </p>
+            )}
+
+            {quote && (
+              <blockquote
+                data-testid="hero-quote"
+                className="mt-2.5 rounded-r-lg border-l-[2.5px] border-amber bg-amberwash/45 py-1.5 pl-3 pr-3 text-[13px] italic leading-snug text-muted"
+              >
+                “{quote}”
+              </blockquote>
             )}
             {lang === 'vi' && hero.aliases && hero.aliases.length > 0 && (
               <p

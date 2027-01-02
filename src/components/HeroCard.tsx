@@ -23,7 +23,7 @@ export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean 
       data-upcoming={hero.upcoming ? 'true' : undefined}
       {...heroRarityDataAttrs(hero.initialStars)}
       className={`portrait-card aspect-[328/526] ${heroRarityBorderClass(hero.initialStars)}`}
-      aria-label={`${hero.name} — ${t.card.o2}`}
+      aria-label={hero.name}
     >
       <img
         src={assetUrl(hero.image)}
@@ -39,15 +39,12 @@ export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean 
         <span className="portrait-attr">{t.attributes.short[meta.key]}</span>
         <ElementBadge element={hero.element} size="sm" />
       </span>
-      {hero.upcoming ? (
+      {hero.upcoming && (
         <span className="portrait-badge-stack">
           <span className="portrait-badge portrait-badge--portal" data-testid="hero-upcoming-badge">
             {t.card.upcoming}
           </span>
-          <span className="portrait-badge portrait-badge--o2">{t.card.o2}</span>
         </span>
-      ) : (
-        <span className="portrait-badge portrait-badge--o2">{t.card.o2}</span>
       )}
       <span className="portrait-name">{hero.name}</span>
     </Link>
