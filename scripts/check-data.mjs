@@ -87,6 +87,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inflateSync } from 'node:zlib';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -440,6 +441,11 @@ const ELEMENT_ICON_PATHS = {
   fire: 'images/elements/fire.jpg',
   ice: 'images/elements/ice.jpg',
   lightning: 'images/elements/lightning.jpg',
+};
+const ATTRIBUTE_ICON_PATHS = {
+  strength: { path: 'images/attributes/str.png', dominant: 'red' },
+  agility: { path: 'images/attributes/agi.png', dominant: 'green' },
+  intelligence: { path: 'images/attributes/int.png', dominant: 'blue' },
 };
 const REMOVED_HERO_SLUGS = [
   'weaver',
@@ -984,6 +990,70 @@ async function pngDimensions(relPath) {
       width: buf.readUInt32BE(16),
       height: buf.readUInt32BE(20),
     };
+  } catch {
+    return null;
+  }
+}
+
+/** Decode an 8-bit RGBA PNG into raw pixels for transparency/color checks. */
+async function pngPixels(relPath) {
+  const full = path.join(ROOT, 'public', relPath);
+  try {
+    const buf = await fs.readFile(full);
+    const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+    if (buf.length < 33 || !signature.every((byte, index) => buf[index] === byte)) return null;
+    let offset = 8;
+    let width = 0;
+    let height = 0;
+    let bitDepth = 0;
+    let colorType = 0;
+    const idat = [];
+    while (offset + 8 <= buf.length) {
+      const length = buf.readUInt32BE(offset);
+      const type = buf.toString('ascii', offset + 4, offset + 8);
+      const dataStart = offset + 8;
+      if (type === 'IHDR') {
+        width = buf.readUInt32BE(dataStart);
+        height = buf.readUInt32BE(dataStart + 4);
+        bitDepth = buf[dataStart + 8];
+        colorType = buf[dataStart + 9];
+      } else if (type === 'IDAT') {
+        idat.push(buf.subarray(dataStart, dataStart + length));
+      } else if (type === 'IEND') {
+        break;
+      }
+      offset = dataStart + length + 4;
+    }
+    if (colorType !== 6 || bitDepth !== 8) return null;
+    const raw = inflateSync(Buffer.concat(idat));
+    const bpp = 4;
+    const stride = width * bpp;
+    if (raw.length < height * (stride + 1)) return null;
+    const pixels = Buffer.alloc(height * stride);
+    for (let y = 0; y < height; y += 1) {
+      const filter = raw[y * (stride + 1)];
+      const row = raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1));
+      const out = pixels.subarray(y * stride, (y + 1) * stride);
+      const prev = y > 0 ? pixels.subarray((y - 1) * stride, y * stride) : null;
+      for (let x = 0; x < stride; x += 1) {
+        const left = x >= bpp ? out[x - bpp] : 0;
+        const up = prev ? prev[x] : 0;
+        const upLeft = prev && x >= bpp ? prev[x - bpp] : 0;
+        let value = row[x];
+        if (filter === 1) value += left;
+        else if (filter === 2) value += up;
+        else if (filter === 3) value += Math.floor((left + up) / 2);
+        else if (filter === 4) {
+          const p = left + up - upLeft;
+          const pa = Math.abs(p - left);
+          const pb = Math.abs(p - up);
+          const pc = Math.abs(p - upLeft);
+          value += pa <= pb && pa <= pc ? left : pb <= pc ? up : upLeft;
+        }
+        out[x] = value & 0xff;
+      }
+    }
+    return { width, height, pixels };
   } catch {
     return null;
   }
@@ -2301,6 +2371,53 @@ for (const [element, relPath] of Object.entries(ELEMENT_ICON_PATHS)) {
   check(
     dims?.width === 64 && dims?.height === 64,
     `element icon ${element} must be a 64x64 JPEG, found ${dims?.width}x${dims?.height}`,
+  );
+}
+
+// ---- Extracted in-game Attribute crest icons (STR / AGI / INT) ------------
+for (const [attribute, meta] of Object.entries(ATTRIBUTE_ICON_PATHS)) {
+  const full = path.join(ROOT, 'public', meta.path);
+  check(await fileExists(full), `missing attribute icon file: ${meta.path}`);
+  check(await fileOk(meta.path), `attribute icon file is empty or missing: ${meta.path}`);
+  const dims = await pngDimensions(meta.path);
+  check(
+    dims?.width === 64 && dims?.height === 64,
+    `attribute icon ${attribute} must be a 64x64 PNG, found ${dims ? `${dims.width}x${dims.height}` : 'missing/invalid'}`,
+  );
+  const pixels = await pngPixels(meta.path);
+  check(Boolean(pixels), `attribute icon ${attribute} must be a valid 8-bit RGBA PNG: ${meta.path}`);
+  if (!pixels) continue;
+  const { width, height, pixels: px } = pixels;
+  const alphaAt = (x, y) => px[(y * width + x) * 4 + 3];
+  const cornerAlphas = [
+    alphaAt(0, 0),
+    alphaAt(width - 1, 0),
+    alphaAt(0, height - 1),
+    alphaAt(width - 1, height - 1),
+  ];
+  check(
+    cornerAlphas.every((alpha) => alpha === 0),
+    `attribute icon ${attribute} must have transparent corners (alpha=0), found ${cornerAlphas.join(', ')}`,
+  );
+  let red = 0;
+  let green = 0;
+  let blue = 0;
+  let opaque = 0;
+  for (let index = 0; index < px.length; index += 4) {
+    if (px[index + 3] <= 128) continue;
+    opaque += 1;
+    const r = px[index];
+    const g = px[index + 1];
+    const b = px[index + 2];
+    if (r >= g && r >= b) red += 1;
+    else if (g >= b) green += 1;
+    else blue += 1;
+  }
+  const dominant = red >= green && red >= blue ? 'red' : green >= blue ? 'green' : 'blue';
+  const dominantCount = Math.max(red, green, blue);
+  check(
+    opaque > 0 && dominant === meta.dominant && dominantCount / opaque >= 0.5,
+    `attribute icon ${attribute} must have ${meta.dominant} as its dominant color, found ${dominant} (${dominantCount}/${opaque})`,
   );
 }
 check(

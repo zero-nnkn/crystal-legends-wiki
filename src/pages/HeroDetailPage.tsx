@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
 import {
-  getAttributeMeta,
   heroesBySlug,
   heroesOrdered,
   skillDescription,
@@ -19,6 +18,7 @@ import {
   heroRarityDataAttrs,
 } from '../lib/heroRarityBorder';
 import { Breadcrumbs, EmptyState } from '../components/ui';
+import { AttributeBadge } from '../components/AttributeBadge';
 import { ElementBadge } from '../components/ElementBadge';
 import { PromotionGear } from '../components/PromotionGear';
 import { RichSkillText } from '../components/RichSkillText';
@@ -33,16 +33,6 @@ import {
 import type { Copy } from '../lib/i18n';
 
 type TabId = 'skills' | 'awakening' | 'promotion';
-
-const ATTRIBUTE_BADGE_CLASS: Record<string, string> = {
-  strength:
-    'border-[#DDA28E] bg-[#FBECE4] text-[#A33A2B] dark:border-[#7A4A3C] dark:bg-[#3A2420] dark:text-[#F2B8A0]',
-  agility:
-    'border-[#B7C99A] bg-[#EFF4E4] text-[#4F7A2E] dark:border-[#4E6B3F] dark:bg-[#23301E] dark:text-[#B6D79A]',
-  intelligence:
-    'border-[#9DBBE8] bg-[#E8F0FB] text-[#2B5C9E] dark:border-[#3E5F87] dark:bg-[#1B2A3A] dark:text-[#9CC4F0]',
-  unknown: 'border-borderwarm bg-cream text-inksoft',
-};
 
 const AWAKENING_STAT_ORDER: AwakeningStatKey[] = [
   'strength',
@@ -196,7 +186,6 @@ export function HeroDetailPage() {
   const heroIndex = heroesOrdered.findIndex((item) => item.id === hero.id);
   const prevHero = heroIndex > 0 ? heroesOrdered[heroIndex - 1] : heroesOrdered[heroesOrdered.length - 1];
   const nextHero = heroIndex < heroesOrdered.length - 1 ? heroesOrdered[heroIndex + 1] : heroesOrdered[0];
-  const meta = getAttributeMeta(hero.attribute);
   const hasPromotion = hasPromotionGear(hero.slug);
   const tabItems: Array<[TabId, string]> = [
     ['skills', t.hero.tabs.skills],
@@ -296,16 +285,8 @@ export function HeroDetailPage() {
               <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink sm:text-[36px]">
                 {hero.name}
               </h1>
-              <span
-                data-testid="hero-attribute-badge"
-                data-attribute={hero.attribute}
-                title={meta.label[lang]}
-                className={cx(
-                  'inline-flex h-6 shrink-0 items-center rounded-md border px-2 text-[11.5px] font-extrabold tracking-[0.06em] shadow-[0_1px_2px_rgba(58,38,22,0.08)]',
-                  ATTRIBUTE_BADGE_CLASS[meta.key] ?? ATTRIBUTE_BADGE_CLASS.unknown,
-                )}
-              >
-                {meta.short}
+              <span data-testid="hero-attribute-badge" className="inline-flex shrink-0">
+                <AttributeBadge attribute={hero.attribute} showLabel />
               </span>
               {hero.upcoming && (
                 <span

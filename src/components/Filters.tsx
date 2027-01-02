@@ -8,17 +8,15 @@ import {
 } from '../lib/data';
 import type { AttributeKey, EquipmentCategory, HeroElement, HeroPosition } from '../lib/types';
 import { assetUrl, cx } from '../lib/utils';
+import { AttributeBadge } from './AttributeBadge';
 import { ELEMENT_ICON, HERO_ELEMENTS } from './ElementBadge';
 import {
-  IconAgility,
   IconCrown,
   IconFormationBack,
   IconFormationFront,
   IconFormationMid,
   IconGem,
-  IconIntelligence,
   IconStar,
-  IconStrength,
   IconX,
 } from './Icons';
 import { SearchInput } from './ui';
@@ -76,6 +74,7 @@ function IconFilterButton({
   label,
   tint = 'neutral',
   dataFilter,
+  testId,
   children,
 }: {
   active: boolean;
@@ -83,6 +82,7 @@ function IconFilterButton({
   label: string;
   tint?: FilterTint;
   dataFilter?: string;
+  testId?: string;
   children: ReactNode;
 }) {
   return (
@@ -93,6 +93,7 @@ function IconFilterButton({
       aria-label={label}
       title={label}
       data-filter={dataFilter}
+      data-testid={testId}
       className={cx(
         'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors',
         active ? TINT_CLASS[tint].active : TINT_CLASS[tint].idle,
@@ -187,11 +188,6 @@ export function HeroFilterBar({
     (heroPositionOptions.length > 0 && position !== 'all') ||
     (heroInitialStarOptions.length > 0 && stars !== 'all');
 
-  const attributeIcons: Record<string, ReactNode> = {
-    strength: <IconStrength size={22} className="shrink-0" />,
-    agility: <IconAgility size={22} className="shrink-0" />,
-    intelligence: <IconIntelligence size={22} className="shrink-0" />,
-  };
   const attributeTints: Record<string, FilterTint> = {
     strength: 'strength',
     agility: 'agility',
@@ -223,8 +219,9 @@ export function HeroFilterBar({
             label={`${ATTRIBUTE_META[key].short} · ${ATTRIBUTE_META[key].label[lang]}`}
             tint={attributeTints[key]}
             dataFilter={key}
+            testId={`attribute-filter-${key}`}
           >
-            {attributeIcons[key]}
+            <AttributeBadge attribute={key} size="lg" />
           </IconFilterButton>
         ))}
       </FilterGroup>

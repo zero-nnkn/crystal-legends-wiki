@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../lib/i18n';
-import { getAttributeMeta } from '../lib/data';
 import type { Hero } from '../lib/types';
 import { assetUrl } from '../lib/utils';
 import {
@@ -8,11 +7,11 @@ import {
   heroRarityBorderClass,
   heroRarityDataAttrs,
 } from '../lib/heroRarityBorder';
+import { AttributeBadge } from './AttributeBadge';
 import { ElementBadge } from './ElementBadge';
 
 export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean }) {
   const { t } = useI18n();
-  const meta = getAttributeMeta(hero.attribute);
 
   return (
     <Link
@@ -36,7 +35,7 @@ export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean 
       />
       <span className="portrait-vignette" aria-hidden="true" />
       <span className="portrait-meta">
-        <span className="portrait-attr">{t.attributes.short[meta.key]}</span>
+        <AttributeBadge attribute={hero.attribute} size="sm" />
         <ElementBadge element={hero.element} size="sm" />
       </span>
       {hero.upcoming && (

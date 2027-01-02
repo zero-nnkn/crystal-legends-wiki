@@ -1,7 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../lib/i18n';
-import { getAttributeMeta } from '../lib/data';
 import type { DetailNode } from '../lib/types';
 import { cx } from '../lib/utils';
 import { IconSearch, IconX } from './Icons';
@@ -136,28 +135,6 @@ export function Pill({ children, className }: { children: ReactNode; className?:
       )}
     >
       {children}
-    </span>
-  );
-}
-
-export function AttributeBadge({
-  attribute,
-  className,
-}: {
-  attribute: string | undefined;
-  className?: string;
-}) {
-  const { lang } = useI18n();
-  const meta = getAttributeMeta(attribute);
-  return (
-    <span
-      className={cx(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-borderwarm bg-cream/70 px-2 py-0.5 text-[11px] font-semibold text-inksoft',
-        className,
-      )}
-    >
-      <span className="text-[10px] font-extrabold text-goldink">{meta.short}</span>
-      {meta.label[lang]}
     </span>
   );
 }

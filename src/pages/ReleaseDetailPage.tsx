@@ -9,7 +9,8 @@ import {
   heroRarityBorderClass,
   heroRarityDataAttrs,
 } from '../lib/heroRarityBorder';
-import { AttributeBadge, Breadcrumbs, Pill } from '../components/ui';
+import { AttributeBadge } from '../components/AttributeBadge';
+import { Breadcrumbs, Pill } from '../components/ui';
 import {
   IconArrowRight,
   IconCalendar,
@@ -637,7 +638,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                                 {t.releases.previewAttribute}
                               </dt>
                               <dd>
-                                <AttributeBadge attribute={banner.preview.attribute} />
+                                <AttributeBadge attribute={banner.preview.attribute} showLabel />
                               </dd>
                             </div>
                             <div className="flex items-center justify-between gap-2 rounded-lg border border-borderwarm/60 bg-paper/80 px-2.5 py-2">
@@ -841,7 +842,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                             </h4>
                             <div className="mt-1 flex flex-wrap items-center gap-1.5">
                               {change.attribute && (
-                                <AttributeBadge attribute={change.attribute} />
+                                <AttributeBadge attribute={change.attribute} showLabel />
                               )}
                             </div>
                           </div>
