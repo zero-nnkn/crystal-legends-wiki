@@ -720,7 +720,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     aliasesVi: ['Kéo mục tiêu', 'Kéo tướng địch', 'Kéo kẻ địch', 'Kéo về phía', 'Kéo tới', 'Móc câu', 'Móc kéo'],
     meaningEn:
       'Drags the target toward the caster, interrupting casts and exposing backline units.',
-    meaningVi: 'Kéo mục tiêu về phía mình, ngắt chiêu và phá vỡ vị trí tuyến sau.',
+    meaningVi: 'Kéo mục tiêu về phía mình, ngắt chiêu và phá vỡ vị trí hàng sau.',
     colorGroup: 'mechanic',
   },
   {

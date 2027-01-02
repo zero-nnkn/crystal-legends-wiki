@@ -24,7 +24,7 @@
       ],
       "damageType": "physical",
       "notes": {
-        "vi": "Boss tuyến trước thiên về sát thương vật lý diện rộng. Ưu tiên giảm sát thương vật lý và hồi máu để tuyến sau không bị quét sạch trước các mốc Ult.",
+        "vi": "Boss hàng trước thiên về sát thương vật lý diện rộng. Ưu tiên giảm sát thương vật lý và hồi máu để hàng sau không bị quét sạch trước các mốc Ult.",
         "en": "Frontline boss built around physical area damage. Prioritize physical damage reduction and sustain so the backline survives through ultimate cycles."
       },
       "safeComp": [

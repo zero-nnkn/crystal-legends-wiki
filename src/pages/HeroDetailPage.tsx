@@ -26,17 +26,24 @@ import { hasPromotionGear } from '../data/promotionGear';
 import {
   IconArrowLeft,
   IconArrowRight,
-  IconBow,
-  IconShield,
   IconSparkles,
   IconSearch,
-  IconStar,
   IconSwords,
   IconX,
 } from '../components/Icons';
 import type { Copy } from '../lib/i18n';
 
 type TabId = 'skills' | 'awakening' | 'promotion';
+
+const ATTRIBUTE_BADGE_CLASS: Record<string, string> = {
+  strength:
+    'border-[#DDA28E] bg-[#FBECE4] text-[#A33A2B] dark:border-[#7A4A3C] dark:bg-[#3A2420] dark:text-[#F2B8A0]',
+  agility:
+    'border-[#B7C99A] bg-[#EFF4E4] text-[#4F7A2E] dark:border-[#4E6B3F] dark:bg-[#23301E] dark:text-[#B6D79A]',
+  intelligence:
+    'border-[#9DBBE8] bg-[#E8F0FB] text-[#2B5C9E] dark:border-[#3E5F87] dark:bg-[#1B2A3A] dark:text-[#9CC4F0]',
+  unknown: 'border-borderwarm bg-cream text-inksoft',
+};
 
 const AWAKENING_STAT_ORDER: AwakeningStatKey[] = [
   'strength',
@@ -206,17 +213,13 @@ export function HeroDetailPage() {
         : hero.position === 'back'
           ? t.hero.positionBack
           : '';
-  const positionIcon =
-    hero.position === 'front' ? (
-      <IconShield size={12} />
-    ) : hero.position === 'mid' ? (
-      <IconSwords size={12} />
-    ) : hero.position === 'back' ? (
-      <IconBow size={12} />
-    ) : null;
-  const starsText =
-    hero.initialStars !== null && hero.initialStars !== undefined
-      ? interpolate(t.hero.initialStarsValue, { n: hero.initialStars })
+  const starsCount =
+    hero.initialStars === 1 || hero.initialStars === 2 || hero.initialStars === 3
+      ? hero.initialStars
+      : 0;
+  const starsLabel =
+    starsCount > 0
+      ? `${t.hero.initialStarsLabel}: ${interpolate(t.hero.initialStarsValue, { n: starsCount })}`
       : '';
   const intro = (lang === 'vi' ? hero.introVi : hero.introEn)?.trim() || '';
   const quote = (lang === 'vi' ? hero.quoteVi : hero.quoteEn)?.trim() || '';
@@ -243,7 +246,7 @@ export function HeroDetailPage() {
       <header className="panel relative overflow-hidden p-4 sm:p-6">
         <span className="absolute inset-x-0 top-0 h-[3px] bg-amber" aria-hidden="true" />
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <div className="relative w-[164px] shrink-0 sm:w-[200px]">
+          <div className="flex w-[164px] shrink-0 flex-col items-center sm:w-[200px]">
             <div
               data-testid="hero-detail-portrait-frame"
               {...heroRarityDataAttrs(hero.initialStars)}
@@ -264,39 +267,60 @@ export function HeroDetailPage() {
               />
               <span className="portrait-badge portrait-badge--o2 left-2 right-auto top-2">{t.card.o2}</span>
               {hero.cardArt && (
-                <button
-                  type="button"
-                  data-testid="hero-detail-portrait-open"
-                  aria-label={interpolate(t.hero.cardArt.openAria, { name: hero.name })}
-                  onClick={() => setArtOpen(true)}
-                  className="absolute inset-0 z-[1] cursor-zoom-in bg-transparent"
-                />
+                <>
+                  <button
+                    type="button"
+                    data-testid="hero-detail-portrait-open"
+                    aria-label={interpolate(t.hero.cardArt.openAria, { name: hero.name })}
+                    onClick={() => setArtOpen(true)}
+                    className="absolute inset-0 z-[1] cursor-zoom-in bg-transparent"
+                  />
+                  <button
+                    type="button"
+                    data-testid="hero-card-art-trigger"
+                    aria-label={interpolate(t.hero.cardArt.openAria, { name: hero.name })}
+                    onClick={() => setArtOpen(true)}
+                    className="absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-white/25 bg-[#17212B]/88 px-2.5 py-1 text-[11px] font-bold leading-none text-[#FAF6EE] shadow-[0_2px_8px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-colors hover:bg-[#17212B] hover:text-[#F5C56B]"
+                  >
+                    <IconSearch size={12} />
+                    {t.hero.cardArt.open}
+                  </button>
+                </>
               )}
             </div>
-            {hero.cardArt && (
-              <button
-                type="button"
-                data-testid="hero-card-art-trigger"
-                aria-label={interpolate(t.hero.cardArt.openAria, { name: hero.name })}
-                onClick={() => setArtOpen(true)}
-                className="absolute bottom-2 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-white/25 bg-[#17212B]/88 px-2.5 py-1 text-[11px] font-bold leading-none text-[#FAF6EE] shadow-[0_2px_8px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-colors hover:bg-[#17212B] hover:text-[#F5C56B]"
+            {starsCount > 0 && (
+              <div
+                data-testid="hero-stars-rating"
+                data-stars={starsCount}
+                role="img"
+                aria-label={starsLabel}
+                title={starsLabel}
+                className="mt-2 flex select-none items-center justify-center gap-0.5 text-[17px] leading-none text-amber drop-shadow-[0_1px_1px_rgba(58,38,22,0.18)]"
               >
-                <IconSearch size={12} />
-                {t.hero.cardArt.open}
-              </button>
+                {Array.from({ length: starsCount }).map((_, index) => (
+                  <span key={index} aria-hidden="true">
+                    ★
+                  </span>
+                ))}
+              </div>
             )}
           </div>
 
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-borderwarm bg-cream px-2 py-0.5 text-[11.5px] font-semibold text-ink">
-                <span className="font-extrabold text-goldink">{meta.short}</span>
-                {meta.label[lang]}
-              </span>
-              <ElementBadge element={hero.element} size="md" />
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-amber/50 bg-amberwash px-2 py-0.5 text-[11.5px] font-bold text-goldink">
-                <IconShield size={12} />
-                {t.common.o2Badge}
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+              <h1 className="text-[28px] font-extrabold leading-tight tracking-tight text-ink sm:text-[36px]">
+                {hero.name}
+              </h1>
+              <span
+                data-testid="hero-attribute-badge"
+                data-attribute={hero.attribute}
+                title={meta.label[lang]}
+                className={cx(
+                  'inline-flex h-6 shrink-0 items-center rounded-md border px-2 text-[11.5px] font-extrabold tracking-[0.06em] shadow-[0_1px_2px_rgba(58,38,22,0.08)]',
+                  ATTRIBUTE_BADGE_CLASS[meta.key] ?? ATTRIBUTE_BADGE_CLASS.unknown,
+                )}
+              >
+                {meta.short}
               </span>
               {hero.upcoming && (
                 <span
@@ -307,51 +331,32 @@ export function HeroDetailPage() {
                   {t.card.upcoming}
                 </span>
               )}
+            </div>
+
+            <div
+              data-testid="hero-meta-line"
+              className="mt-2 flex flex-wrap items-center gap-2"
+            >
               {positionText && (
                 <span
                   data-testid="hero-position-pill"
                   title={`${t.hero.positionLabel}: ${positionText}`}
                   aria-label={`${t.hero.positionLabel}: ${positionText}`}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-teal/45 bg-tealwash/70 px-2 py-0.5 text-[11.5px] font-semibold text-tealdeep"
+                  className="inline-flex items-center rounded-md border border-teal/45 bg-tealwash/70 px-2 py-0.5 text-[11.5px] font-semibold leading-snug text-tealdeep"
                 >
-                  {positionIcon}
                   {positionText}
                 </span>
               )}
-              {starsText && (
+              {positionText && hero.element && (
                 <span
-                  data-testid="hero-stars-pill"
-                  title={`${t.hero.initialStarsLabel}: ${starsText}`}
-                  aria-label={`${t.hero.initialStarsLabel}: ${starsText}`}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-amber/55 bg-amberwash/80 px-2 py-0.5 text-[11.5px] font-semibold text-goldink"
-                >
-                  <IconStar size={11} className="text-amber" />
-                  {starsText}
-                </span>
+                  data-testid="hero-meta-separator"
+                  aria-hidden="true"
+                  className="h-1 w-1 shrink-0 rounded-full bg-separator/80"
+                />
               )}
-              {hero.tags
-                .filter((tag) => tag === 'anniversary')
-                .map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center gap-1 rounded-md border border-borderwarm bg-cream/70 px-2 py-0.5 text-[11.5px] font-semibold text-inksoft"
-                  >
-                    {tagLabel(tag, lang)}
-                  </span>
-                ))}
+              <ElementBadge element={hero.element} size="md" />
             </div>
 
-            <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-ink sm:text-[36px]">
-              {hero.name}
-            </h1>
-            {lang === 'vi' && hero.aliases && hero.aliases.length > 0 && (
-              <p
-                data-testid="hero-aliases"
-                className="mt-1.5 text-sm italic leading-snug text-muted"
-              >
-                {t.hero.alsoKnownAs}: {hero.aliases.join(', ')}
-              </p>
-            )}
             {hasIntroQuote && (
               <div
                 data-testid="hero-intro-quote"
@@ -375,6 +380,24 @@ export function HeroDetailPage() {
                 )}
               </div>
             )}
+            {lang === 'vi' && hero.aliases && hero.aliases.length > 0 && (
+              <p
+                data-testid="hero-aliases"
+                className="mt-2.5 text-sm italic leading-snug text-muted"
+              >
+                {t.hero.alsoKnownAs}: {hero.aliases.join(', ')}
+              </p>
+            )}
+            {hero.tags
+              .filter((tag) => tag === 'anniversary')
+              .map((tag) => (
+                <span
+                  key={tag}
+                  className="mt-3 inline-flex items-center gap-1 rounded-md border border-borderwarm bg-cream/70 px-2 py-0.5 text-[11.5px] font-semibold text-inksoft"
+                >
+                  {tagLabel(tag, lang)}
+                </span>
+              ))}
 
             <div className="mt-4 flex flex-wrap gap-2">
               <Link to="/heroes" className="btn">

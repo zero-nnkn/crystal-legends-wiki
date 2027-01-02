@@ -51,8 +51,8 @@
 | **Charm** | Mê hoặc | Mê hoặc | Mục tiêu quay sang tấn công chính đồng minh của mình trong thời gian hiệu lực. |
 | **Root / Bind** | Trói | Trói chân | Không thể di chuyển/nhảy vị trí, nhưng vẫn có thể đánh thường hoặc dùng chiêu tại chỗ. |
 | **Blind** | Mù | Mù | Giảm mạnh độ chính xác / tăng tỉ lệ đánh trượt (Miss) của đòn đánh vật lý. |
-| **Knockback** | Đẩy lùi | Đẩy lùi | Hất văng mục tiêu về phía sau, **ngắt chiêu** đang tung và làm xáo trộn đội hình (đẩy tuyến trước về tuyến giữa). |
-| **Pull / Hook** | Kéo | Kéo | Kéo mục tiêu về phía mình, ngắt chiêu và phá vỡ vị trí tuyến sau. |
+| **Knockback** | Đẩy lùi | Đẩy lùi | Hất văng mục tiêu về phía sau, **ngắt chiêu** đang tung và làm xáo trộn đội hình (đẩy hàng trước về hàng giữa). |
+| **Pull / Hook** | Kéo | Kéo | Kéo mục tiêu về phía mình, ngắt chiêu và phá vỡ vị trí hàng sau. |
 | **Fear** | Hoảng sợ | Sợ / Chạy loạn | Mục tiêu bỏ chạy mất kiểm soát, không thể tấn công hay tung chiêu. |
 | **Banish / Imprison** | Giam cầm | Ụp / Nhốt | Biến mất tạm thời khỏi chiến trường (không thể hành động và thường không bị chọn mục tiêu) trong vài giây (ví dụ Dark Raven / Destroyer). |
 | **Doom / Seal** | Khóa chiêu | Khóa / Câm lặng cứng | Khóa hoàn toàn kỹ năng (kể cả nội tại kích hoạt tùy chiêu) kèm rút máu theo thời gian (Doomsday Envoy). |

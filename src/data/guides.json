@@ -805,7 +805,7 @@
                     "en": "Physical"
                   },
                   "text": {
-                    "vi": "Ưu tiên giảm sát thương vật lý, giáp và hồi máu; xếp tuyến trước chắc để tuyến sau sống qua các vòng Ult.",
+                    "vi": "Ưu tiên giảm sát thương vật lý, giáp và hồi máu; xếp hàng trước chắc để hàng sau sống qua các vòng Ult.",
                     "en": "Prioritize physical damage reduction, armor and sustain; anchor the frontline so the backline survives ultimate cycles."
                   }
                 },
@@ -839,7 +839,7 @@
                   "en": "Check the boss's damage type before locking your formation."
                 },
                 {
-                  "vi": "Chọn 2–3 tướng chống chịu tuyến trước và 2–3 nguồn sát thương chính; tránh đội hình quá mỏng trước AoE.",
+                  "vi": "Chọn 2–3 tướng chống chịu hàng trước và 2–3 nguồn sát thương chính; tránh đội hình quá mỏng trước AoE.",
                   "en": "Bring 2–3 durable frontline heroes and 2–3 main damage dealers; avoid a formation too thin against AoE."
                 },
                 {
@@ -1712,7 +1712,7 @@
                   "en": "Mage teams: pair the Magic group with Magic Break II to amplify magic damage for the whole team."
                 },
                 {
-                  "vi": "Đội cần trụ lâu: nhóm Phòng thủ với Bất Khuất II giúp tuyến trước ổn định.",
+                  "vi": "Đội cần trụ lâu: nhóm Phòng thủ với Bất Khuất II giúp hàng trước ổn định.",
                   "en": "Teams that need to survive: the Defense group with Unyielding II stabilizes the frontline."
                 },
                 {
