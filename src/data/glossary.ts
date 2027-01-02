@@ -307,27 +307,37 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'damage_stats',
     termEn: 'Physical Armor',
     termVi: 'Giáp vật lý',
+    aliasesEn: ['Physical Armor', 'Armor', 'Physical Defense'],
+    aliasesVi: ['Giáp vật lý'],
+    meaningEn:
+      'Flat defense stat that reduces incoming physical damage. Can be reduced by Armor Penetration.',
+    meaningVi:
+      'Chỉ số giáp cơ bản giúp giảm sát thương vật lý nhận vào. Có thể bị giảm bởi Xuyên giáp.',
+    colorGroup: 'armor',
+  },
+  {
+    id: 'final-physical-dmg-resist',
+    category: 'damage_stats',
+    termEn: 'Final Physical DMG Resist',
+    termVi: 'Kháng sát thương vật lý cuối',
     aliasesEn: [
-      'Physical Armor',
       'Final Physical DMG Resist',
       'Final Physical Damage Resist',
       'Final Physical Damage',
       'Physical DMG Resist',
       'Physical Damage Resist',
-      'Armor',
-      'Physical Defense',
     ],
     aliasesVi: [
-      'Giáp vật lý',
-      'Sát thương vật lý cuối',
+      'Kháng sát thương vật lý cuối',
       'Giảm sát thương vật lý cuối',
+      'Sát thương vật lý cuối',
       'Kháng sát thương vật lý',
       'Miễn giảm sát thương vật lý',
     ],
     meaningEn:
-      'Reduces incoming physical damage. Final Physical DMG Resist applies percentage physical damage reduction on top.',
+      'Percentage reduction applied at the final step of physical damage calculation, after Physical Armor is applied.',
     meaningVi:
-      'Giảm sát thương vật lý nhận vào. Giảm sát thương vật lý cuối tiếp tục giảm theo tỷ lệ phần trăm.',
+      'Tỷ lệ phần trăm giảm sát thương vật lý áp dụng ở bước tính cuối cùng (sau khi đã trừ Giáp vật lý).',
     colorGroup: 'armor',
   },
   {
@@ -335,26 +345,37 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'damage_stats',
     termEn: 'Magic Resist',
     termVi: 'Kháng phép',
+    aliasesEn: ['Magic Resist', 'Magic Resistance', 'Magic Defense'],
+    aliasesVi: ['Kháng phép'],
+    meaningEn:
+      'Flat defense stat that reduces incoming magic damage. Can be reduced by Magic Penetration.',
+    meaningVi:
+      'Chỉ số kháng phép cơ bản giúp giảm sát thương phép nhận vào. Có thể bị giảm bởi Xuyên kháng phép.',
+    colorGroup: 'resist',
+  },
+  {
+    id: 'final-magic-dmg-resist',
+    category: 'damage_stats',
+    termEn: 'Final Magic DMG Resist',
+    termVi: 'Kháng sát thương phép cuối',
     aliasesEn: [
-      'Magic Resist',
       'Final Magic DMG Resist',
       'Final Magic Damage Resist',
       'Final Magic Damage',
       'Magic DMG Resist',
       'Magic Damage Resist',
-      'Magic Resistance',
-      'Magic Defense',
     ],
     aliasesVi: [
-      'Kháng phép',
-      'Sát thương phép cuối',
+      'Kháng sát thương phép cuối',
       'Giảm sát thương phép cuối',
+      'Sát thương phép cuối',
       'Kháng sát thương phép',
+      'Miễn giảm sát thương phép',
     ],
     meaningEn:
-      'Reduces incoming magic damage. Final Magic DMG Resist applies percentage magic damage reduction on top.',
+      'Percentage reduction applied at the final step of magic damage calculation, after Magic Resist is applied.',
     meaningVi:
-      'Giảm sát thương phép nhận vào. Giảm sát thương phép cuối tiếp tục giảm theo tỷ lệ phần trăm.',
+      'Tỷ lệ phần trăm giảm sát thương phép áp dụng ở bước tính cuối cùng (sau khi đã trừ Kháng phép).',
     colorGroup: 'resist',
   },
   {
