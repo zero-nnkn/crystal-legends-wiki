@@ -809,7 +809,7 @@ function AwakeningCostTool() {
         <div
           aria-hidden="true"
           data-testid="awakening-banner-scrim"
-          className="absolute inset-0 bg-gradient-to-r from-[#141A21]/92 via-[#141A21]/72 to-[#141A21]/18"
+          className="absolute inset-0 bg-gradient-to-r from-[#141A21]/92 via-[#141A21]/68 to-[#141A21]/25"
         />
         <div className="relative max-w-2xl">
           <span
@@ -820,13 +820,13 @@ function AwakeningCostTool() {
           </span>
           <h1
             data-testid="awakening-title"
-            className="mt-2 text-[24px] font-extrabold leading-tight tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-[32px]"
+            className="mt-2.5 text-[26px] font-extrabold leading-tight tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[36px]"
           >
             {t.tools.awakeningTitle}
           </h1>
           <p
             data-testid="awakening-subtitle"
-            className="mt-1 max-w-xl text-[13px] leading-relaxed text-slate-200/90 sm:text-[14px]"
+            className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-slate-100/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)] sm:text-[14px]"
           >
             {t.tools.awakeningSubtitle}
           </p>
