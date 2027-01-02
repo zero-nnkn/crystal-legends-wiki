@@ -92,6 +92,16 @@ export interface Hero {
   startDate?: string | null;
   /** Relative path such as "images/heroes/dome.jpg". */
   image?: string;
+  /** Optional verified in-game Detailed Stats intro (Vietnamese / English). */
+  introVi?: string;
+  introEn?: string;
+  /** Optional verified in-game Detailed Stats quote (Vietnamese / English). */
+  quoteVi?: string;
+  quoteEn?: string;
+  /** Optional extracted vertical card art, e.g. "images/cards/dome.jpg". */
+  cardArt?: string;
+  /** Optional transparent Chibi sprite, e.g. "images/chibi/dome.png". */
+  chibi?: string;
 }
 
 export interface DataMeta {

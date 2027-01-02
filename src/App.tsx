@@ -27,6 +27,7 @@ export default function App() {
               <Route index element={<HomePage />} />
               <Route path="heroes" element={<HeroesPage />} />
               <Route path="heroes/:slug" element={<HeroDetailPage />} />
+              <Route path="heroes/warlock" element={<Navigate to="/heroes/sorcerer" replace />} />
               <Route path="gear" element={<GearPage />} />
               <Route path="equipment" element={<Navigate to="/gear" replace />} />
               <Route path="releases" element={<ReleasesPage />} />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useParams } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
 import {
@@ -28,8 +29,10 @@ import {
   IconBow,
   IconShield,
   IconSparkles,
+  IconSearch,
   IconStar,
   IconSwords,
+  IconX,
 } from '../components/Icons';
 import type { Copy } from '../lib/i18n';
 
@@ -115,10 +118,26 @@ export function HeroDetailPage() {
   const hero = slug ? heroesBySlug.get(slug) : undefined;
 
   const [activeTab, setActiveTab] = useState<TabId>('skills');
+  const [artOpen, setArtOpen] = useState(false);
 
   useEffect(() => {
     setActiveTab('skills');
+    setArtOpen(false);
   }, [slug]);
+
+  useEffect(() => {
+    if (!artOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setArtOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [artOpen]);
 
   useEffect(() => {
     if (!hero) return undefined;
@@ -199,6 +218,9 @@ export function HeroDetailPage() {
     hero.initialStars !== null && hero.initialStars !== undefined
       ? interpolate(t.hero.initialStarsValue, { n: hero.initialStars })
       : '';
+  const intro = (lang === 'vi' ? hero.introVi : hero.introEn)?.trim() || '';
+  const quote = (lang === 'vi' ? hero.quoteVi : hero.quoteEn)?.trim() || '';
+  const hasIntroQuote = Boolean(intro || quote);
 
   const scrollToSection = (id: TabId) => {
     setActiveTab(id);
@@ -221,25 +243,48 @@ export function HeroDetailPage() {
       <header className="panel relative overflow-hidden p-4 sm:p-6">
         <span className="absolute inset-x-0 top-0 h-[3px] bg-amber" aria-hidden="true" />
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <div
-            data-testid="hero-detail-portrait-frame"
-            {...heroRarityDataAttrs(hero.initialStars)}
-            className={cx(
-              'relative w-[164px] shrink-0 overflow-hidden rounded-xl bg-[#2a1a0e] sm:w-[200px]',
-              heroRarityBorderClass(hero.initialStars),
+          <div className="relative w-[164px] shrink-0 sm:w-[200px]">
+            <div
+              data-testid="hero-detail-portrait-frame"
+              {...heroRarityDataAttrs(hero.initialStars)}
+              className={cx(
+                'relative w-full overflow-hidden rounded-xl bg-[#2a1a0e]',
+                heroRarityBorderClass(hero.initialStars),
+              )}
+              style={{ aspectRatio: '328 / 526' }}
+            >
+              <img
+                src={assetUrl(hero.image)}
+                alt={interpolate(t.common.heroPortrait, { name: hero.name })}
+                width={328}
+                height={526}
+                className={`h-full w-full ${HERO_PORTRAIT_CROP_CLASS}`}
+                decoding="async"
+                data-testid="hero-detail-portrait"
+              />
+              <span className="portrait-badge portrait-badge--o2 left-2 right-auto top-2">{t.card.o2}</span>
+              {hero.cardArt && (
+                <button
+                  type="button"
+                  data-testid="hero-detail-portrait-open"
+                  aria-label={interpolate(t.hero.cardArt.openAria, { name: hero.name })}
+                  onClick={() => setArtOpen(true)}
+                  className="absolute inset-0 z-[1] cursor-zoom-in bg-transparent"
+                />
+              )}
+            </div>
+            {hero.cardArt && (
+              <button
+                type="button"
+                data-testid="hero-card-art-trigger"
+                aria-label={interpolate(t.hero.cardArt.openAria, { name: hero.name })}
+                onClick={() => setArtOpen(true)}
+                className="absolute bottom-2 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border border-white/25 bg-[#17212B]/88 px-2.5 py-1 text-[11px] font-bold leading-none text-[#FAF6EE] shadow-[0_2px_8px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-colors hover:bg-[#17212B] hover:text-[#F5C56B]"
+              >
+                <IconSearch size={12} />
+                {t.hero.cardArt.open}
+              </button>
             )}
-            style={{ aspectRatio: '328 / 526' }}
-          >
-            <img
-              src={assetUrl(hero.image)}
-              alt={interpolate(t.common.heroPortrait, { name: hero.name })}
-              width={328}
-              height={526}
-              className={`h-full w-full ${HERO_PORTRAIT_CROP_CLASS}`}
-              decoding="async"
-              data-testid="hero-detail-portrait"
-            />
-            <span className="portrait-badge portrait-badge--o2 left-2 right-auto top-2">{t.card.o2}</span>
           </div>
 
           <div className="min-w-0 flex-1">
@@ -306,6 +351,29 @@ export function HeroDetailPage() {
               >
                 {t.hero.alsoKnownAs}: {hero.aliases.join(', ')}
               </p>
+            )}
+            {hasIntroQuote && (
+              <div
+                data-testid="hero-intro-quote"
+                className="mt-3 rounded-r-lg border-l-[2.5px] border-amber bg-amberwash/45 py-2 pl-3 pr-3"
+              >
+                {intro && (
+                  <p data-testid="hero-intro" className="text-[13px] font-medium leading-snug text-inksoft">
+                    {intro}
+                  </p>
+                )}
+                {quote && (
+                  <p
+                    data-testid="hero-quote"
+                    className={cx(
+                      'text-[13px] italic leading-snug text-muted',
+                      intro && 'mt-1',
+                    )}
+                  >
+                    {quote}
+                  </p>
+                )}
+              </div>
             )}
 
             <div className="mt-4 flex flex-wrap gap-2">
@@ -609,6 +677,60 @@ export function HeroDetailPage() {
           {t.hero.back}
         </Link>
       </nav>
+
+      {hero.cardArt &&
+        artOpen &&
+        createPortal(
+          <div
+            data-testid="card-art-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-label={interpolate(t.hero.cardArt.dialogLabel, { name: hero.name })}
+            onClick={() => setArtOpen(false)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0F161D]/88 p-3 backdrop-blur-sm sm:p-6"
+          >
+            <div
+              data-testid="card-art-lightbox-panel"
+              onClick={(event) => event.stopPropagation()}
+              className="relative flex max-h-[92vh] w-full max-w-[min(92vw,560px)] flex-col items-center"
+            >
+              <div className="relative max-h-[72vh] overflow-hidden rounded-2xl border border-[#E8A828]/60 bg-[#17212B] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]">
+                <img
+                  data-testid="card-art-lightbox-image"
+                  src={assetUrl(hero.cardArt)}
+                  alt={interpolate(t.hero.cardArt.imageAlt, { name: hero.name })}
+                  width={484}
+                  height={776}
+                  decoding="async"
+                  className="block max-h-[72vh] w-auto max-w-full object-contain"
+                />
+                <button
+                  type="button"
+                  data-testid="card-art-lightbox-close"
+                  aria-label={t.hero.cardArt.close}
+                  onClick={() => setArtOpen(false)}
+                  className="absolute right-2 top-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0F161D]/80 text-[#FAF6EE] shadow-lg transition-colors hover:bg-[#0F161D] hover:text-[#F5C56B]"
+                >
+                  <IconX size={18} />
+                </button>
+              </div>
+              <div className="mt-3 max-w-full px-2 text-center">
+                <h2 className="text-xl font-extrabold tracking-tight text-[#FAF6EE] sm:text-2xl">
+                  {hero.name}
+                </h2>
+                {quote && (
+                  <p
+                    data-testid="card-art-lightbox-quote"
+                    className="mt-1 text-[13px] italic leading-snug text-[#C9D6DF]"
+                  >
+                    {quote}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

@@ -874,29 +874,52 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                       {[0, 2, 4].map((slotIndex) => renderArenaSlot(detailItems[slotIndex], slotIndex))}
                     </div>
                     <div className="flex min-w-0 flex-col items-center">
-                      <div
-                        data-testid="promotion-arena-portrait-frame"
-                        className="relative w-full max-w-[164px] overflow-hidden rounded-xl shadow-[0_14px_30px_-18px_rgba(58,38,22,0.55)] sm:max-w-[186px]"
-                        style={{ aspectRatio: '3 / 4', border: `2.5px solid ${tierTheme.color}` }}
-                      >
-                        <img
-                          data-testid="promotion-arena-portrait"
-                          src={assetUrl(hero.image)}
-                          alt={interpolate(t.common.heroPortrait, { name: hero.name })}
-                          width={328}
-                          height={526}
-                          loading="eager"
-                          decoding="async"
-                          className="h-full w-full scale-[1.08] object-cover object-top"
-                        />
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                        <span
-                          data-testid="promotion-arena-hero-name"
-                          className="absolute inset-x-0 bottom-0 truncate px-1.5 pb-1.5 text-center text-[12px] font-extrabold leading-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] sm:text-[13px]"
+                      {hero.chibi ? (
+                        <div
+                          data-testid="promotion-arena-portrait-frame"
+                          data-has-chibi="true"
+                          className="relative flex w-full max-w-[196px] flex-col items-center justify-end pb-1 sm:max-w-[220px]"
                         >
-                          {hero.name}
-                        </span>
-                      </div>
+                          <div
+                            data-testid="promotion-arena-ground-shadow"
+                            aria-hidden="true"
+                            className="pointer-events-none absolute bottom-[2%] left-1/2 h-4 w-[70%] -translate-x-1/2 rounded-[50%] bg-black/25 blur-[5px] sm:h-5"
+                          />
+                          <img
+                            data-testid="promotion-arena-chibi"
+                            src={assetUrl(hero.chibi)}
+                            alt={interpolate(t.common.heroPortrait, { name: hero.name })}
+                            loading="eager"
+                            decoding="async"
+                            className="relative z-[1] h-auto max-h-[196px] w-auto max-w-full object-contain drop-shadow-[0_8px_10px_rgba(0,0,0,0.22)] sm:max-h-[226px]"
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          data-testid="promotion-arena-portrait-frame"
+                          data-has-chibi="false"
+                          className="relative w-full max-w-[164px] overflow-hidden rounded-xl shadow-[0_14px_30px_-18px_rgba(58,38,22,0.55)] sm:max-w-[186px]"
+                          style={{ aspectRatio: '3 / 4', border: `2.5px solid ${tierTheme.color}` }}
+                        >
+                          <img
+                            data-testid="promotion-arena-portrait"
+                            src={assetUrl(hero.image)}
+                            alt={interpolate(t.common.heroPortrait, { name: hero.name })}
+                            width={328}
+                            height={526}
+                            loading="eager"
+                            decoding="async"
+                            className="h-full w-full scale-[1.08] object-cover object-top"
+                          />
+                          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                          <span
+                            data-testid="promotion-arena-hero-name"
+                            className="absolute inset-x-0 bottom-0 truncate px-1.5 pb-1.5 text-center text-[12px] font-extrabold leading-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] sm:text-[13px]"
+                          >
+                            {hero.name}
+                          </span>
+                        </div>
+                      )}
                     </div>
                     <div className="flex flex-col items-center gap-3">
                       {[1, 3, 5].map((slotIndex) => renderArenaSlot(detailItems[slotIndex], slotIndex))}

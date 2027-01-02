@@ -915,6 +915,21 @@ async function jpegDimensions(relPath) {
   return null;
 }
 
+async function pngDimensions(relPath) {
+  const full = path.join(ROOT, 'public', relPath);
+  try {
+    const buf = await fs.readFile(full);
+    const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+    if (buf.length < 24 || !signature.every((byte, index) => buf[index] === byte)) return null;
+    return {
+      width: buf.readUInt32BE(16),
+      height: buf.readUInt32BE(20),
+    };
+  } catch {
+    return null;
+  }
+}
+
 const heroesFile = await readJson('heroes.json');
 const scheduleFile = await readJson('schedule.json');
 const forecastFile = await readJson('forecast.json');
@@ -3119,6 +3134,51 @@ check(
 for (const hero of heroes) {
   check(Boolean(hero.image) && hero.image.startsWith('images/heroes/'), `hero image path missing: ${hero.slug}`);
   check(await fileOk(hero.image), `hero image file missing: ${hero.slug} (${hero.image})`);
+}
+for (const hero of heroes) {
+  for (const [label, value] of [
+    ['introEn', hero.introEn],
+    ['quoteEn', hero.quoteEn],
+  ]) {
+    if (value === undefined) continue;
+    check(typeof value === 'string' && value.trim().length > 0, `hero ${hero.slug}: ${label} must be a non-empty string`);
+    check(
+      !VI_DIACRITIC_RE.test(value),
+      `hero ${hero.slug}: Vietnamese diacritics found in ${label}: ${JSON.stringify(value)}`,
+    );
+    check(!CJK_RE.test(value), `hero ${hero.slug}: CJK characters found in ${label}`);
+  }
+  for (const [label, value] of [
+    ['introVi', hero.introVi],
+    ['quoteVi', hero.quoteVi],
+  ]) {
+    if (value === undefined) continue;
+    check(typeof value === 'string' && value.trim().length > 0, `hero ${hero.slug}: ${label} must be a non-empty string`);
+    check(!CJK_RE.test(value), `hero ${hero.slug}: CJK characters found in ${label}`);
+  }
+  for (const field of ['intro', 'quote']) {
+    const viKey = `${field}Vi`;
+    const enKey = `${field}En`;
+    check(
+      (hero[viKey] === undefined) === (hero[enKey] === undefined),
+      `hero ${hero.slug}: ${viKey} and ${enKey} must be provided together`,
+    );
+  }
+  if (hero.cardArt !== undefined) {
+    const expected = `images/cards/${hero.slug}.jpg`;
+    check(hero.cardArt === expected, `hero ${hero.slug}: cardArt must be ${expected}, found ${JSON.stringify(hero.cardArt)}`);
+    const dims = await jpegDimensions(hero.cardArt);
+    check(
+      dims?.width === 484 && dims?.height === 776,
+      `hero ${hero.slug}: cardArt must be a 484x776 JPEG, found ${dims?.width}x${dims?.height}`,
+    );
+  }
+  if (hero.chibi !== undefined) {
+    const expected = `images/chibi/${hero.slug}.png`;
+    check(hero.chibi === expected, `hero ${hero.slug}: chibi must be ${expected}, found ${JSON.stringify(hero.chibi)}`);
+    const dims = await pngDimensions(hero.chibi);
+    check(Boolean(dims), `hero ${hero.slug}: chibi must be a valid PNG (${hero.chibi})`);
+  }
 }
 for (const item of equipment) {
   check(Boolean(item.image) && item.image.startsWith('images/equipment/'), `equipment image path missing: ${item.slug}`);

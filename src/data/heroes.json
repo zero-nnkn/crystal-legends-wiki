@@ -155,7 +155,13 @@
         "energy": null
       },
       "startDate": "2025-08-12",
-      "image": "images/heroes/mammoth.jpg"
+      "image": "images/heroes/mammoth.jpg",
+      "introVi": "Tướng đỡ đòn tiền tuyến chuyên phá vỡ đội hình kẻ địch, tạo điều kiện thuận lợi cho sát thương đầu ra của đồng đội.",
+      "introEn": "A frontline tank adept at disrupting enemy formations, establishing favorable conditions for heroes' output.",
+      "quoteVi": "Chào người bạn nhỏ của ta nào!",
+      "quoteEn": "Say hello to my little friend!",
+      "cardArt": "images/cards/mammoth.jpg",
+      "chibi": "images/chibi/mammoth.png"
     },
     {
       "id": "37919b6f-d193-81bc-b213-de3ef32a2518",
@@ -278,7 +284,13 @@
         "energy": null
       },
       "startDate": "2025-09-23",
-      "image": "images/heroes/chaos-knight.jpg"
+      "image": "images/heroes/chaos-knight.jpg",
+      "introVi": "Tướng gây sát thương vật lý tiền tuyến sở hữu kỹ năng khó đoán, tung ra sát thương hủy diệt bất ngờ.",
+      "introEn": "A frontline physical damage dealer, boasting unpredictable skills, delivers unexpectedly devastating damage.",
+      "quoteVi": "Cẩn thận cái lưỡi, đồ phàm nhân.",
+      "quoteEn": "Watch your tongue, poor mortals.",
+      "cardArt": "images/cards/chaos-knight.jpg",
+      "chibi": "images/chibi/chaos-knight.png"
     },
     {
       "id": "37919b6f-d193-8023-98be-e2018a303ffa",
@@ -432,7 +444,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/slaughterflower.jpg"
+      "image": "images/heroes/slaughterflower.jpg",
+      "introVi": "Tướng đỡ đòn tiền tuyến xuất sắc dùng móc kéo kẻ địch lại gần và khóa chặt chúng, khiến chúng không thể trốn thoát.",
+      "introEn": "A frontline tank excels at using a hook to draw enemies into close proximity and immobilize them, rendering escape impossible.",
+      "quoteVi": "Đấu một trận không?",
+      "quoteEn": "Fancy a duel?",
+      "cardArt": "images/cards/slaughterflower.jpg",
+      "chibi": "images/chibi/slaughterflower.png"
     },
     {
       "id": "37a19b6f-d193-8049-b3b4-c90d39c5b411",
@@ -585,7 +603,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/doomsday-envoy.jpg"
+      "image": "images/heroes/doomsday-envoy.jpg",
+      "introVi": "Chiến binh tiền tuyến, sứ giả của tử thần, cấm kẻ địch thi triển phép và gây chảy máu mục tiêu.",
+      "introEn": "A frontline warrior, serving as the harbinger of death, prohibits enemy spellcasting and inflicts bleeding in targets.",
+      "quoteVi": "Kẹo que sắt!",
+      "quoteEn": "Iron Pops",
+      "cardArt": "images/cards/doomsday-envoy.jpg",
+      "chibi": "images/chibi/doomsday-envoy.png"
     },
     {
       "id": "37b19b6f-d193-8012-8eaf-ff15da65eb51",
@@ -985,7 +1009,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/versatile-knight.jpg"
+      "image": "images/heroes/versatile-knight.jpg",
+      "introVi": "Tướng hồi máu tiền tuyến được trang bị kỹ năng giảm thiểu nhiều loại sát thương khác nhau.",
+      "introEn": "A frontline healer equipped with skills to mitigate diverse damage types.",
+      "quoteVi": "Khi chém đầu kẻ địch, hãy tạo dáng - đó là tinh hoa của một anh hùng gan dạ.",
+      "quoteEn": "When decapitating foes, strike a pose - the essence of a daring hero.",
+      "cardArt": "images/cards/versatile-knight.jpg",
+      "chibi": "images/chibi/versatile-knight.png"
     },
     {
       "id": "3c019b6f-d193-80a7-b4f2-d43a048e6837",
@@ -1750,7 +1780,13 @@
         "energy": null
       },
       "startDate": "2025-05-20",
-      "image": "images/heroes/sanguine.jpg"
+      "image": "images/heroes/sanguine.jpg",
+      "introVi": "Tướng đỡ đòn tiền tuyến có khả năng hút máu, chuyên khắc chế các tướng dịch chuyển, tung đòn chí mạng lên kẻ địch ít máu.",
+      "introEn": "A frontline tank with lifesteal ability, specializing in countering displacement heroes, delivers lethal blows to enemies with low HP.",
+      "quoteVi": "Ta ngửi thấy mùi máu.",
+      "quoteEn": "I detect the scent of blood.",
+      "cardArt": "images/cards/sanguine.jpg",
+      "chibi": "images/chibi/sanguine.png"
     },
     {
       "id": "37b19b6f-d193-80df-ba1e-c598cfd0e8c6",
@@ -1998,7 +2034,13 @@
         "energy": null
       },
       "startDate": "2025-10-14",
-      "image": "images/heroes/serpent.jpg"
+      "image": "images/heroes/serpent.jpg",
+      "introVi": "Tướng DPS trung tuyến liên tục xếp chồng Độc lên kẻ địch, gây sát thương theo thời gian.",
+      "introEn": "A midline DPS hero who continuously stacks Poison on enemies, dealing damage over time.",
+      "quoteVi": "Tất cả đều nằm trong tầm kiểm soát hoàn hảo của ta.",
+      "quoteEn": "All is under my flawless control.",
+      "cardArt": "images/cards/serpent.jpg",
+      "chibi": "images/chibi/serpent.png"
     },
     {
       "id": "3bb19b6f-d193-8064-b829-cdbb66960795",
@@ -2118,7 +2160,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/lil-deer.jpg"
+      "image": "images/heroes/lil-deer.jpg",
+      "introVi": "Tướng hỗ trợ hậu tuyến chữa trị đồng đội, mê hoặc và thôi miên kẻ địch để chúng quay sang chống lại nhau.",
+      "introEn": "A backline support, curing allies, charming and compelling enemies to turn against each other.",
+      "quoteVi": "Ta nhảy, ta nhảy, rồi ta lại nhảy nữa.",
+      "quoteEn": "I jump, I jump, and I jump again.",
+      "cardArt": "images/cards/lil-deer.jpg",
+      "chibi": "images/chibi/lil-deer.png"
     },
     {
       "id": "3bb19b6f-d193-8099-b911-db54d4298fa6",
@@ -2271,7 +2319,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/selena.jpg"
+      "image": "images/heroes/selena.jpg",
+      "introVi": "Tướng gây sát thương vật lý trung tuyến, dùng lưỡi dao tấn công nhiều mục tiêu và tận dụng ánh trăng để thiêu đốt kẻ địch.",
+      "introEn": "A midline physical damage dealer, wields blades to strike multiple targets, and harnesses moonlight to scorch enemies.",
+      "quoteVi": "Tắm mình trong ánh trăng dịu nhẹ.",
+      "quoteEn": "Basking in the gentle glow of moonlight.",
+      "cardArt": "images/cards/selena.jpg",
+      "chibi": "images/chibi/selena.png"
     },
     {
       "id": "3bb19b6f-d193-80ce-9101-c12d9a107cca",
@@ -2387,7 +2441,11 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/valkyrie.jpg"
+      "image": "images/heroes/valkyrie.jpg",
+      "introVi": "Tướng hỗ trợ hậu tuyến giỏi đảo vị trí, phá vỡ đội hình địch bằng cách hoán đổi chỗ đứng.",
+      "introEn": "A backline support hero adept at repositioning disrupts enemy formations by swapping positions.",
+      "quoteVi": "Hãy đón nhận một lối tư duy khác biệt.",
+      "quoteEn": "Let's embrace some unconventional thinking."
     },
     {
       "id": "3bb19b6f-d193-8052-a98e-cd29280dd60b",
@@ -2656,7 +2714,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/phantom-assassin.jpg"
+      "image": "images/heroes/phantom-assassin.jpg",
+      "introVi": "Tướng gây sát thương vật lý trung tuyến hồi Năng lượng nhanh chóng, lao vào kẻ địch và tung đòn chí mạng.",
+      "introEn": "A midline physical damage dealer rapidly restores Energy, swiftly closing in on enemies and delivering lethal blows.",
+      "quoteVi": "Ngươi không thể phát hiện ra ta.",
+      "quoteEn": "You can't spot me.",
+      "cardArt": "images/cards/phantom-assassin.jpg",
+      "chibi": "images/chibi/phantom-assassin.png"
     },
     {
       "id": "3c819b6f-d193-8030-ac75-d2bc602cc6fa",
@@ -2925,7 +2989,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/swordmaster.jpg"
+      "image": "images/heroes/swordmaster.jpg",
+      "introVi": "Tướng gây sát thương vật lý tiền tuyến, xuất sắc cả công lẫn thủ nhờ kiếm thuật bậc thầy.",
+      "introEn": "A frontline physical damage dealer excels in offense and defense with a masterful sword art.",
+      "quoteVi": "Những đường kiếm bất khả cản, biển kẻ địch phải quỳ dưới chân ta!",
+      "quoteEn": "Unstoppable slashes, and a sea of enemies bows before me!",
+      "cardArt": "images/cards/swordmaster.jpg",
+      "chibi": "images/chibi/swordmaster.png"
     },
     {
       "id": "37919b6f-d193-8191-8399-ca41bceecffc",
@@ -3050,7 +3120,13 @@
         "energy": null
       },
       "startDate": "2025-07-22",
-      "image": "images/heroes/frost-dragon.jpg"
+      "image": "images/heroes/frost-dragon.jpg",
+      "introVi": "Pháp sư hỗ trợ hậu tuyến dùng phép băng giá tạo mối đe dọa chết người cho kẻ địch.",
+      "introEn": "A backline support mage, uses frosty spells to pose a lethal threat to enemies.",
+      "quoteVi": "Điểm đặc biệt của ta? Kể được những câu đùa nhạt cực đỉnh.",
+      "quoteEn": "My specialty? Delivering top-notch cheesy jokes.",
+      "cardArt": "images/cards/frost-dragon.jpg",
+      "chibi": "images/chibi/frost-dragon.png"
     },
     {
       "id": "37919b6f-d193-81b5-b9d5-e962f8b1ba07",
@@ -3174,7 +3250,13 @@
         "energy": null
       },
       "startDate": "2025-06-10",
-      "image": "images/heroes/gemini.jpg"
+      "image": "images/heroes/gemini.jpg",
+      "introVi": "Tướng hậu tuyến toàn năng chuyên tấn công và bào mòn kẻ địch, sở hữu khả năng hồi máu và cường hóa đồng đội, đồng thời dùng ảo ảnh để phá vỡ đội hình địch.",
+      "introEn": "A versatile backline hero specializing in attacks and whittling down the enemies, possesses healing and buffing abilities for allies, and uses illusions to disrupt enemies.",
+      "quoteVi": "Ngươi là ta, và ta là ngươi.",
+      "quoteEn": "You are me, and I am you.",
+      "cardArt": "images/cards/gemini.jpg",
+      "chibi": "images/chibi/gemini.png"
     },
     {
       "id": "39d19b6f-d193-80e1-86f8-ec084be6090e",
@@ -3294,7 +3376,13 @@
         "energy": null
       },
       "startDate": "2023-09-26",
-      "image": "images/heroes/storm-mage.jpg"
+      "image": "images/heroes/storm-mage.jpg",
+      "introVi": "Pháp sư trung tuyến mạnh mẽ, gây sát thương AoE hủy diệt lên kẻ địch xung quanh.",
+      "introEn": "A potent midline mage, deals devastating AoE damage on nearby enemies.",
+      "quoteVi": "Gió đang nổi lên rồi. Hãy nắm chặt tay ta.",
+      "quoteEn": "The wind is picking up. Hold my hands tight.",
+      "cardArt": "images/cards/storm-mage.jpg",
+      "chibi": "images/chibi/storm-mage.png"
     },
     {
       "id": "37919b6f-d193-81de-bdd8-f5d885ff18d7",
@@ -3414,7 +3502,13 @@
         "energy": null
       },
       "startDate": "2025-11-04",
-      "image": "images/heroes/dome.jpg"
+      "image": "images/heroes/dome.jpg",
+      "introVi": "Pháp sư hỗ trợ trung tuyến chuyên nhanh chóng hồi máu đồng đội, cung cấp khiên và xóa bỏ hiệu ứng bất lợi cho đồng đội cũng như hiệu ứng có lợi của kẻ địch.",
+      "introEn": "A midline support mage specializes in swiftly healing allies, providing shields, and dispelling ally debuffs and enemy buffs.",
+      "quoteVi": "Năng lượng nắng ấm vô tận.",
+      "quoteEn": "Endless sunshine vibes.",
+      "cardArt": "images/cards/dome.jpg",
+      "chibi": "images/chibi/dome.png"
     },
     {
       "id": "3c819b6f-d193-810a-bea4-d91b9edf4381",
@@ -3683,7 +3777,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/lich-queen.jpg"
+      "image": "images/heroes/lich-queen.jpg",
+      "introVi": "Pháp sư hỗ trợ trung tuyến tận dụng sự sống vĩnh cửu để vun đắp phép thuật mạnh mẽ, gây sát thương phép AoE diện rộng.",
+      "introEn": "A midline support mage, harnessing eternal life to cultivate potent spells, deals wide-ranging AoE magic damage.",
+      "quoteVi": "Trong cõi vĩnh hằng, giới tính chẳng có ý nghĩa gì.",
+      "quoteEn": "In the realm of eternity, gender holds no significance.",
+      "cardArt": "images/cards/lich-queen.jpg",
+      "chibi": "images/chibi/lich-queen.png"
     },
     {
       "id": "37b19b6f-d193-80c7-8102-ee49887d54cc",
@@ -3831,7 +3931,11 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/bryrona.jpg"
+      "image": "images/heroes/bryrona.jpg",
+      "introVi": "Pháp sư hậu tuyến chuyên triệu hồi đệ tử chặn sát thương và tấn công kẻ địch, đồng thời tăng dần sức mạnh cho đệ tử theo thời gian.",
+      "introEn": "A backline mage, adept at summoning minions to block damage and attack enemies, progressively bolstering the minions' strength over time.",
+      "quoteVi": "Ta gieo mầm sự sống.",
+      "quoteEn": "I sow the seeds of life."
     },
     {
       "id": "37a19b6f-d193-80f0-b884-dafed4c88195",
@@ -3985,7 +4089,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/sorcerer.jpg"
+      "image": "images/heroes/sorcerer.jpg",
+      "introVi": "Pháp sư hỗ trợ trung tuyến triệu hồi địa ngục hỏa thiêu đốt kẻ địch.",
+      "introEn": "A midline support mage summons hellfire to incinerate enemies.",
+      "quoteVi": "Khi mệt mỏi, hãy ngước nhìn những vì sao.",
+      "quoteEn": "When tired, gaze up at the stars.",
+      "cardArt": "images/cards/sorcerer.jpg",
+      "chibi": "images/chibi/sorcerer.png"
     },
     {
       "id": "3f919b6f-d193-81d3-b70c-dbb28dde8116",
@@ -4108,7 +4218,13 @@
         "energy": null
       },
       "startDate": "2023-12-26",
-      "image": "images/heroes/necromancer.jpg"
+      "image": "images/heroes/necromancer.jpg",
+      "introVi": "Pháp sư đỡ đòn tiền tuyến có kỹ năng hồi máu, dùng Ultimate giáng đòn quyết định lên kẻ địch ít máu.",
+      "introEn": "A frontline tank mage with healing skills, uses the Ultimate to deliver a decisive blow to low-HP enemies.",
+      "quoteVi": "Đi chơi với lũ ma đói chán lắm...",
+      "quoteEn": "Hanging out with ghouls is seriously overrated...",
+      "cardArt": "images/cards/necromancer.jpg",
+      "chibi": "images/chibi/necromancer.png"
     },
     {
       "id": "37919b6f-d193-80f5-9b0f-e36577a3cff1",
@@ -4377,7 +4493,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/queen-of-pain.jpg"
+      "image": "images/heroes/queen-of-pain.jpg",
+      "introVi": "Pháp sư trung tuyến sở hữu kỹ năng dịch chuyển tức tới hàng sau của kẻ địch, gây sát thương AoE hủy diệt.",
+      "introEn": "A midline mage possesses the skill to swiftly teleport to the enemy's backline, dealing devastating AoE damage.",
+      "quoteVi": "Hãy gọi ta là Nữ Hoàng, nếu không có gì bất tiện!",
+      "quoteEn": "Address me as Queen, if you please!",
+      "cardArt": "images/cards/queen-of-pain.jpg",
+      "chibi": "images/chibi/queen-of-pain.png"
     },
     {
       "id": "37f19b6f-d193-80c3-b0b5-dc09a82bdcbb",
@@ -4616,7 +4738,13 @@
         "energy": null
       },
       "startDate": "2024-09-17",
-      "image": "images/heroes/dark-savant.jpg"
+      "image": "images/heroes/dark-savant.jpg",
+      "introVi": "Chiến binh tiền tuyến xuất sắc trong việc phá vỡ đội hình kẻ địch.",
+      "introEn": "A frontline fighter, excels at disrupting enemy formation.",
+      "quoteVi": "Hãy đối mặt với bóng tối của ngươi!",
+      "quoteEn": "Face your darkness!",
+      "cardArt": "images/cards/dark-savant.jpg",
+      "chibi": "images/chibi/dark-savant.png"
     },
     {
       "id": "44119b6f-d193-8199-890c-f69534cd3dfd",
@@ -4766,7 +4894,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/dark-knight.jpg"
+      "image": "images/heroes/dark-knight.jpg",
+      "introVi": "Tướng hỗ trợ tiền tuyến kiên cường, xuất sắc trong khả năng sống sót, chuyên bảo vệ đồng đội và gây sát thương kẻ địch.",
+      "introEn": "A resilient frontline support hero, excelling in survivability, adept at safeguarding allies while dealing damage to enemies.",
+      "quoteVi": "Ánh sáng và Bóng tối, thực chất đều từ một tấm vải mà ra.",
+      "quoteEn": "Light and Dark, practically cut from the same cloth.",
+      "cardArt": "images/cards/dark-knight.jpg",
+      "chibi": "images/chibi/dark-knight.png"
     },
     {
       "id": "44119b6f-d193-8181-a0d7-db602d39c389",
@@ -5008,7 +5142,13 @@
         "energy": null
       },
       "startDate": "2025-01-07",
-      "image": "images/heroes/bounty-hunter.jpg"
+      "image": "images/heroes/bounty-hunter.jpg",
+      "introVi": "Tướng hỗ trợ trung tuyến xuất sắc trong việc di chuyển tàng hình và tung đòn bất ngờ vào kẻ địch, đồng thời ban thưởng cho đồng đội theo mỗi đầu kẻ địch.",
+      "introEn": "A midline support hero, excelling in stealth movement and executing surprise attacks on enemies, while providing allies with bonus for each enemy head.",
+      "quoteVi": "Nguyên nhân cái chết: phát súng bí ẩn.",
+      "quoteEn": "The cause of death: unknown shot.",
+      "cardArt": "images/cards/bounty-hunter.jpg",
+      "chibi": "images/chibi/bounty-hunter.png"
     },
     {
       "id": "44119b6f-d193-8144-ae7e-f5ffdab196bd",
@@ -5131,7 +5271,13 @@
         "energy": null
       },
       "startDate": "2024-02-06",
-      "image": "images/heroes/sorceress-dragon.jpg"
+      "image": "images/heroes/sorceress-dragon.jpg",
+      "introVi": "Pháp sư hỗ trợ trung tuyến tạo ra Mộng Cảnh trên chiến trường, tăng cường khả năng của bản thân và giảm sát thương chí mạng phép từ kẻ địch.",
+      "introEn": "A midline support mage, creates a Dreamland on the battlefield, enhancing her abilities and diminishing magic critical damage from enemies.",
+      "quoteVi": "Chúc bạn những giấc mơ ngọt ngào nhất!",
+      "quoteEn": "Wishing you the sweetest dreams!",
+      "cardArt": "images/cards/sorceress-dragon.jpg",
+      "chibi": "images/chibi/sorceress-dragon.png"
     },
     {
       "id": "44119b6f-d193-813a-8e04-d14a569b9678",
@@ -5281,7 +5427,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/storm-bear.jpg"
+      "image": "images/heroes/storm-bear.jpg",
+      "introVi": "Tướng gây sát thương vật lý tiền tuyến tung ra sát thương hủy diệt bằng chuỗi đòn đánh năm phát.",
+      "introEn": "A frontline physical damage dealer deals devastating damage with a five-strike combo.",
+      "quoteVi": "Nghiêm túc đấy, tên Devourer đó biến đi đâu mất rồi?",
+      "quoteEn": "Seriously, where did that Devourer vanish to?",
+      "cardArt": "images/cards/storm-bear.jpg",
+      "chibi": "images/chibi/storm-bear.png"
     },
     {
       "id": "44119b6f-d193-81fc-b381-eab38beb925e",
@@ -5569,7 +5721,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/nemesis.jpg"
+      "image": "images/heroes/nemesis.jpg",
+      "introVi": "Chiến binh tiền tuyến, sức mạnh sát thương của cô tăng theo mỗi đòn đánh nhận vào. Ngoài ra, cô còn tăng uy lực tấn công khi hạ gục kẻ địch.",
+      "introEn": "A frontline warrior, her damage output escalates with each incoming attack. Additionally, she boosts her attack potency by defeating enemies.",
+      "quoteVi": "Tiến lên nào, tất cả mọi người! Xung phong!",
+      "quoteEn": "Onward, everyone! Charge!",
+      "cardArt": "images/cards/nemesis.jpg",
+      "chibi": "images/chibi/nemesis.png"
     },
     {
       "id": "44119b6f-d193-8193-9d21-f365c88d6542",
@@ -5722,7 +5880,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/shadow-fiend.jpg"
+      "image": "images/heroes/shadow-fiend.jpg",
+      "introVi": "Tướng gây sát thương vật lý trung tuyến gây sát thương vật lý AoE, với sức tấn công tăng dần theo thời gian.",
+      "introEn": "A midline physical damage dealer inflicts AoE physical damage, with increasing attack power over time.",
+      "quoteVi": "Chọn lớp sơn đen để khỏi bị so sánh với mấy con tôm hùm kỳ quặc.",
+      "quoteEn": "Going for the black paint job to avoid any awkward lobster comparisons.",
+      "cardArt": "images/cards/shadow-fiend.jpg",
+      "chibi": "images/chibi/shadow-fiend.png"
     },
     {
       "id": "44119b6f-d193-8164-b81a-f7dead3e9dcc",
@@ -5875,7 +6039,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/apespear.jpg"
+      "image": "images/heroes/apespear.jpg",
+      "introVi": "Chiến binh Nhanh nhẹn trung tuyến chuyên dùng ảo ảnh đánh lạc hướng kẻ địch và phá vỡ đội hình.",
+      "introEn": "A midline agility warrior adept at employing illusions to disorient enemies and disrupt enemy formation.",
+      "quoteVi": "Ai còn nhớ con người thật của ta?",
+      "quoteEn": "Who recalls the real me?",
+      "cardArt": "images/cards/apespear.jpg",
+      "chibi": "images/chibi/apespear.png"
     },
     {
       "id": "44119b6f-d193-81da-8c8e-d7c7bf8e7385",
@@ -5998,7 +6168,13 @@
         "energy": null
       },
       "startDate": "2024-08-06",
-      "image": "images/heroes/grim.jpg"
+      "image": "images/heroes/grim.jpg",
+      "introVi": "Sát thủ tiền tuyến gây sát thương lớn khi tàng hình.",
+      "introEn": "Frontline assassin, deals significant damage from stealth.",
+      "quoteVi": "Nghệ thuật là một vụ nổ có kiểm soát!",
+      "quoteEn": "Art is a controlled explosion!",
+      "cardArt": "images/cards/grim.jpg",
+      "chibi": "images/chibi/grim.png"
     },
     {
       "id": "44119b6f-d193-815f-8b46-dd860fcf3ff2",
@@ -6148,7 +6324,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/undead-lord.jpg"
+      "image": "images/heroes/undead-lord.jpg",
+      "introVi": "Tướng đỡ đòn tiền tuyến kiên cường, triệu hồi Tiểu Zombie hỗ trợ chiến đấu, thể hiện khả năng duy trì chiến trường vượt trội.",
+      "introEn": "A resilient frontline tank, summons Little Zombies for combat support, exhibiting outstanding sustainability.",
+      "quoteVi": "Đừng có ghi 'Ta từng ở đây' lên bia mộ của ta nhé!",
+      "quoteEn": "Resist the urge to etch 'I was here' on my tombstone!",
+      "cardArt": "images/cards/undead-lord.jpg",
+      "chibi": "images/chibi/undead-lord.png"
     },
     {
       "id": "44119b6f-d193-81ab-86f9-db64044873c0",
@@ -6301,7 +6483,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/dark-raven.jpg"
+      "image": "images/heroes/dark-raven.jpg",
+      "introVi": "Pháp sư trung tuyến chuyên gây sát thương lớn cho kẻ địch không thuộc hệ Trí tuệ.",
+      "introEn": "A midline mage specializes in dealing significant damage to non-intelligence enemies.",
+      "quoteVi": "Không gì sánh bằng cảm giác thích thú khi phân thân bất ngờ.",
+      "quoteEn": "Nothing beats the thrill of a surprise clone attack.",
+      "cardArt": "images/cards/dark-raven.jpg",
+      "chibi": "images/chibi/dark-raven.png"
     },
     {
       "id": "44119b6f-d193-81bf-871c-c0533541c1c1",
@@ -6686,7 +6874,13 @@
         "energy": null
       },
       "startDate": "2024-04-16",
-      "image": "images/heroes/void-nemesis.jpg"
+      "image": "images/heroes/void-nemesis.jpg",
+      "introVi": "Tướng gây sát thương vật lý tiền tuyến với khả năng lao vào và khống chế đám đông tuyệt vời, có thể nhanh chóng hạ gục mục tiêu.",
+      "introEn": "A frontline physical damage dealer with exceptional dive and crowd control skills, able to eliminate targets swiftly.",
+      "quoteVi": "Chứng kiến Hư Không đi.",
+      "quoteEn": "Witness the Void.",
+      "cardArt": "images/cards/void-nemesis.jpg",
+      "chibi": "images/chibi/void-nemesis.png"
     },
     {
       "id": "44119b6f-d193-813d-aaa3-dde75190ef5b",
@@ -6836,7 +7030,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/voodoo-doctor.jpg"
+      "image": "images/heroes/voodoo-doctor.jpg",
+      "introVi": "Pháp sư hỗ trợ hậu tuyến chuyên nghề phù thủy, nguyền rủa kẻ địch và chữa trị đồng đội.",
+      "introEn": "A backline support mage adept in witchcraft, casts curses on enemies and cures allies.",
+      "quoteVi": "Vẽ một vòng tròn và chuẩn bị nhận lời nguyền đi!",
+      "quoteEn": "Draw a circle and prepare for a hex!",
+      "cardArt": "images/cards/voodoo-doctor.jpg",
+      "chibi": "images/chibi/voodoo-doctor.png"
     },
     {
       "id": "44119b6f-d193-8199-b8e2-f0c68a2e8307",
@@ -7800,7 +8000,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/medusa.jpg"
+      "image": "images/heroes/medusa.jpg",
+      "introVi": "Tướng gây sát thương vật lý trung tuyến xuất sắc trong sát thương AoE, sở hữu khả năng sống sót mạnh mẽ và dùng Ultimate để Hóa Đá kẻ địch.",
+      "introEn": "A midline physical damage dealer excelling in AoE damage, possesses strong survivability, and employs an Ultimate to Petrify enemies.",
+      "quoteVi": "Đưa ta ba thanh kiếm huyền thoại, ta sẽ nhấc bổng một siêu lính như chuyện nhỏ!",
+      "quoteEn": "Get me three epic swords, and I'll lift a super minion like it's nothing!",
+      "cardArt": "images/cards/medusa.jpg",
+      "chibi": "images/chibi/medusa.png"
     },
     {
       "id": "44119b6f-d193-81df-ab0f-d1aeed91a27e",
@@ -7925,7 +8131,13 @@
         "energy": null
       },
       "startDate": "2025-02-25",
-      "image": "images/heroes/sand-lord.jpg"
+      "image": "images/heroes/sand-lord.jpg",
+      "introVi": "Pháp sư tiền tuyến xuất sắc trong việc triệu hồi đá và bụi để khống chế, gây sát thương AoE tầm rộng.",
+      "introEn": "A frontline mage excels at summoning stones and dust for crowd control, delivering wide-range AoE damage.",
+      "quoteVi": "Kẻ nào thèm ăn tôm hùm là kẻ thù không đội trời chung của ta!",
+      "quoteEn": "Anyone with a crayfish craving is my sworn foe!",
+      "cardArt": "images/cards/sand-lord.jpg",
+      "chibi": "images/chibi/sand-lord.png"
     },
     {
       "id": "44119b6f-d193-8107-8930-de8a95d1fc65",
@@ -8191,7 +8403,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/phoenix.jpg"
+      "image": "images/heroes/phoenix.jpg",
+      "introVi": "Pháp sư trung tuyến chuyên điều khiển ngọn lửa để gây sát thương AoE tầm rộng, sở hữu khả năng trỗi dậy từ tro tàn.",
+      "introEn": "A midline mage specializing in controlling flames for wide-reaching AoE damage, possesses the ability to rise again from the ashes.",
+      "quoteVi": "Mấy người chẳng hiểu tôi gì cả.",
+      "quoteEn": "You guys just don't get me.",
+      "cardArt": "images/cards/phoenix.jpg",
+      "chibi": "images/chibi/phoenix.png"
     },
     {
       "id": "44119b6f-d193-8180-a068-ce1458265c7e",
@@ -10096,7 +10314,13 @@
         "energy": null
       },
       "startDate": "2024-07-16",
-      "image": "images/heroes/spectre.jpg"
+      "image": "images/heroes/spectre.jpg",
+      "introVi": "Tướng DPS vật lý tiền tuyến với khả năng phản đòn và gây sát thương mạnh mẽ.",
+      "introEn": "Frontline physical DPS with strong counterattack and damage capabilities.",
+      "quoteVi": "Trong mắt ta, chỉ có con mồi.",
+      "quoteEn": "In my eyes, there's only prey.",
+      "cardArt": "images/cards/spectre.jpg",
+      "chibi": "images/chibi/spectre.png"
     },
     {
       "id": "44019b6f-d193-8171-a191-e09c052fe596",
@@ -12285,7 +12509,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/icy.jpg"
+      "image": "images/heroes/icy.jpg",
+      "introVi": "Pháp sư hỗ trợ trung tuyến sở hữu kỹ năng khống chế và Ultimate gây sát thương hủy diệt.",
+      "introEn": "A midline support mage possesses crowd control skills and an Ultimate that deals devastating damage.",
+      "quoteVi": "Ghét bị làm bia bắn vào đầu lắm!",
+      "quoteEn": "Dislike being the bullseye for headshots!",
+      "cardArt": "images/cards/icy.jpg",
+      "chibi": "images/chibi/icy.png"
     },
     {
       "id": "43f19b6f-d193-8117-88ff-e338a0c979b7",
@@ -12435,7 +12665,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/captain.jpg"
+      "image": "images/heroes/captain.jpg",
+      "introVi": "Tướng đỡ đòn tiền tuyến cân bằng với khả năng sống sót vượt trội, có thể gánh đội và vô hiệu hóa đối thủ, là người dẫn dắt không thể tranh cãi của đội.",
+      "introEn": "A well-rounded frontline tank with exceptional survivability, capable of carrying the team and disabling opponents, serves as the undisputed team leader.",
+      "quoteVi": "Lời chào từ phương xa! Nếu ta vẫy tay, hãy sẵn sàng cất cánh.",
+      "quoteEn": "A distant greeting! If I wave, brace yourself for liftoff.",
+      "cardArt": "images/cards/captain.jpg",
+      "chibi": "images/chibi/captain.png"
     },
     {
       "id": "43f19b6f-d193-81d7-a286-c9d9f6b2b1a5",
@@ -12585,7 +12821,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/shadow.jpg"
+      "image": "images/heroes/shadow.jpg",
+      "introVi": "Tướng gây sát thương vật lý hậu tuyến với kỹ năng đơn mục tiêu và AoE mạnh mẽ, nhưng dễ bị tổn thương khi bị cận chiến.",
+      "introEn": "A backline physical damage dealer with potent single-target and AoE damage skills, but vulnerable to melee attacks.",
+      "quoteVi": "Sao phải nhắm tới sự huy hoàng khi sự vĩ đại bị đánh giá thấp?",
+      "quoteEn": "Why aim for grandeur when greatness is overrated?",
+      "cardArt": "images/cards/shadow.jpg",
+      "chibi": "images/chibi/shadow.png"
     },
     {
       "id": "43f19b6f-d193-812b-8d5d-d14e517df54c",
@@ -12738,7 +12980,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/dark-prophet.jpg"
+      "image": "images/heroes/dark-prophet.jpg",
+      "introVi": "Là Pháp sư trung tuyến, cô dùng tà thuật gây sát thương kẻ địch và có khả năng sống sót tốt.",
+      "introEn": "As a Midline Mage, she uses dark sorcery to damage enemies and possesses good survivability.",
+      "quoteVi": "Muốn biết bí quyết mái tóc óng mượt không?",
+      "quoteEn": "Want the secret to luxurious hair?",
+      "cardArt": "images/cards/dark-prophet.jpg",
+      "chibi": "images/chibi/dark-prophet.png"
     },
     {
       "id": "43f19b6f-d193-817b-82bf-fc8f15c226cb",
@@ -12891,7 +13139,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/vulcano.jpg"
+      "image": "images/heroes/vulcano.jpg",
+      "introVi": "Pháp sư Nuker trung tuyến mang trong thân thể nhỏ bé lượng mana dồi dào, sở hữu những kỹ năng mạnh mẽ và tàn phá.",
+      "introEn": "A midline Nuker mage harboring formidable mana within her delicate frame, equipped with potent and destructive skills.",
+      "quoteVi": "Sẵn sàng cho một chút kích thích chứ?",
+      "quoteEn": "Prepared for a dash of excitement?",
+      "cardArt": "images/cards/vulcano.jpg",
+      "chibi": "images/chibi/vulcano.png"
     },
     {
       "id": "43f19b6f-d193-8107-ab88-c608109b5625",
@@ -13044,7 +13298,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/white-tiger.jpg"
+      "image": "images/heroes/white-tiger.jpg",
+      "introVi": "Cung thủ hỗ trợ hậu tuyến tăng cường sức mạnh cho đồng đội bằng các hiệu ứng cộng dồn, đồng thời gây cả sát thương vật lý lẫn phép.",
+      "introEn": "A backline support archer enhances the team with bonuses while dealing both physical and magic damage.",
+      "quoteVi": "Cây lau nhà là gì ư? Để ta khai sáng cho.",
+      "quoteEn": "What's a mop, you ask? Let me enlighten you.",
+      "cardArt": "images/cards/white-tiger.jpg",
+      "chibi": "images/chibi/white-tiger.png"
     },
     {
       "id": "43f19b6f-d193-81e2-8870-dd7dec92e9b5",
@@ -13197,7 +13457,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/centaur.jpg"
+      "image": "images/heroes/centaur.jpg",
+      "introVi": "Tướng đỡ đòn tiền tuyến sở hữu khả năng sống sót và khống chế tuyệt vời, là mối đe dọa lớn với các tướng có tốc độ đánh cao.",
+      "introEn": "A frontline tank, boasting excellent survivability and crowd control skills, poses a significant threat to high attack speed heroes.",
+      "quoteVi": "Một cú đánh, bảy nỗi đau - vì cả bảy kẻ đều sẽ thấy đau.",
+      "quoteEn": "One hit, seven hurts - because all seven will feel the pain.",
+      "cardArt": "images/cards/centaur.jpg",
+      "chibi": "images/chibi/centaur.png"
     },
     {
       "id": "43f19b6f-d193-81f8-b0a0-cc4dc32e6d50",
@@ -13351,7 +13617,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/swiftwind.jpg"
+      "image": "images/heroes/swiftwind.jpg",
+      "introVi": "Chiến binh hậu tuyến toàn năng gây lượng lớn cả sát thương vật lý lẫn phép thuật.",
+      "introEn": "A versatile backline fighter deals significant amounts of both physical and magical damage.",
+      "quoteVi": "Bắn vào trong gió, chính xác đúng 300 bộ!",
+      "quoteEn": "Fire into the breeze, precisely 300 feet!",
+      "cardArt": "images/cards/swiftwind.jpg",
+      "chibi": "images/chibi/swiftwind.png"
     },
     {
       "id": "43719b6f-d193-8171-b653-cdef51516eeb",
@@ -13505,7 +13777,13 @@
         "energy": null
       },
       "startDate": null,
-      "image": "images/heroes/electric-soul.jpg"
+      "image": "images/heroes/electric-soul.jpg",
+      "introVi": "Chiến binh tiền tuyến dùng kỹ năng Điện Kiếm đánh cắp sức tấn công của kẻ địch. Càng chiến đấu lâu trên chiến trường, hắn càng mạnh.",
+      "introEn": "A frontline fighter, uses Electroblade skill to steal the enemy's attack power. Grows stronger the longer he remains on the battlefield.",
+      "quoteVi": "Ai dám bảo ta giống ma? Gu thẩm mỹ của ta không ai sánh bằng.",
+      "quoteEn": "Who dares claim I resemble a ghost? My aesthetic is untouchable.",
+      "cardArt": "images/cards/electric-soul.jpg",
+      "chibi": "images/chibi/electric-soul.png"
     },
     {
       "id": "43719b6f-d193-8152-bdb3-ec939a4baba3",
