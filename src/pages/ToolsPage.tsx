@@ -803,26 +803,39 @@ function AwakeningCostTool() {
 
       <header
         data-testid="awakening-banner"
-        className="rounded-2xl border border-borderwarm/80 bg-white px-4 py-4 shadow-[0_12px_34px_-24px_rgba(58,38,22,0.55)] dark:border-[#2A394A] dark:bg-[#17212B] dark:shadow-[0_12px_34px_-24px_rgba(0,0,0,0.85)] sm:px-5"
+        className="relative flex min-h-[120px] items-center overflow-hidden rounded-2xl border border-[#3a4b5b] px-5 py-5 text-white shadow-[0_24px_55px_-30px_rgba(15,23,32,0.85)] sm:min-h-[144px] sm:px-8 sm:py-6"
       >
-        <span
-          data-testid="awakening-eyebrow"
-          className="inline-flex items-center rounded-full border border-amber/35 bg-amberwash/50 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-amberdeep sm:text-[11px]"
-        >
-          {t.tools.awakeningEyebrow}
-        </span>
-        <h1
-          data-testid="awakening-title"
-          className="mt-2 text-[24px] font-extrabold leading-tight tracking-tight text-ink sm:text-[30px]"
-        >
-          {t.tools.awakeningTitle}
-        </h1>
-        <p
-          data-testid="awakening-subtitle"
-          className="mt-1 max-w-2xl text-[13px] leading-relaxed text-muted sm:text-[14px]"
-        >
-          {t.tools.awakeningSubtitle}
-        </p>
+        <img
+          data-testid="awakening-banner-image"
+          src={assetUrl('images/tools/awakening-cost-banner.jpg')}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-right sm:object-center"
+        />
+        <div
+          aria-hidden="true"
+          data-testid="awakening-banner-scrim"
+          className="absolute inset-0 bg-gradient-to-r from-[#141A21]/92 via-[#141A21]/72 to-[#141A21]/18"
+        />
+        <div className="relative max-w-2xl">
+          <span
+            data-testid="awakening-eyebrow"
+            className="inline-flex items-center rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-amber-200 sm:text-[11px]"
+          >
+            {t.tools.awakeningEyebrow}
+          </span>
+          <h1
+            data-testid="awakening-title"
+            className="mt-2 text-[24px] font-extrabold leading-tight tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-[32px]"
+          >
+            {t.tools.awakeningTitle}
+          </h1>
+          <p
+            data-testid="awakening-subtitle"
+            className="mt-1 max-w-xl text-[13px] leading-relaxed text-slate-200/90 sm:text-[14px]"
+          >
+            {t.tools.awakeningSubtitle}
+          </p>
+        </div>
       </header>
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
