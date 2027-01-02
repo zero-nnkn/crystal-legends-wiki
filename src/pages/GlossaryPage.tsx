@@ -52,7 +52,6 @@ function GlossaryTermCard({
   const primaryName = lang === 'vi' ? term.termVi : term.termEn;
   const secondaryName = lang === 'vi' ? term.termEn : null;
   const primaryMeaning = lang === 'vi' ? term.meaningVi : term.meaningEn;
-  const secondaryMeaning = lang === 'vi' ? term.meaningEn : null;
 
   return (
     <article
@@ -80,11 +79,6 @@ function GlossaryTermCard({
         )}
       </div>
       <p className="mt-2 text-[13.5px] leading-relaxed text-inksoft">{primaryMeaning}</p>
-      {secondaryMeaning && (
-        <p lang="en" className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
-          {secondaryMeaning}
-        </p>
-      )}
     </article>
   );
 }

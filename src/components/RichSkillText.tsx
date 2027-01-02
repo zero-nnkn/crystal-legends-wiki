@@ -303,11 +303,6 @@ export function RichSkillText({ text, className }: { text: string; className?: s
             <p className="mt-2 text-[12.5px] leading-relaxed text-inksoft">
               {lang === 'vi' ? active.term.meaningVi : active.term.meaningEn}
             </p>
-            {lang === 'vi' && (
-              <p lang="en" className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
-                {active.term.meaningEn}
-              </p>
-            )}
             <Link
               to={`/guides/glossary#${active.term.id}`}
               onClick={() => setActive(null)}
