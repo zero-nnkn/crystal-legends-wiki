@@ -517,7 +517,7 @@ function GearTile({
                 data-testid="gear-tile-stars"
                 data-stars={displayStars}
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 -bottom-[1px] z-10 flex items-center justify-center gap-[1px] text-[10.5px] leading-none text-[#FFE259] [text-shadow:0_1px_2px_rgba(32,16,4,0.95),0_0_3px_rgba(32,16,4,0.75)] sm:text-[11.5px]"
+                className="pointer-events-none absolute inset-x-0 bottom-[1px] z-10 flex items-center justify-center gap-[1px] text-[10.5px] leading-none text-[#FFE259] [text-shadow:0_1px_2px_rgba(32,16,4,0.95),0_0_3px_rgba(32,16,4,0.75)] sm:text-[11.5px]"
               >
                 {'★'.repeat(displayStars)}
               </span>
