@@ -338,7 +338,7 @@ function EquipmentCard({
 }
 
 export function GearPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const location = useLocation();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
@@ -412,6 +412,100 @@ export function GearPage() {
         {category === 'common' && (
           <p className="text-[12px] text-muted">{t.equipment.commonNote}</p>
         )}
+
+        <details
+          data-testid="gear-starup-guide"
+          className="group rounded-xl border border-borderwarm/80 bg-paper/75 transition-colors dark:border-[#2A394A] dark:bg-[#17212B]/80"
+        >
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2.5 text-[12.5px] font-bold text-ink select-none [&::-webkit-details-marker]:hidden">
+            <span className="flex items-center gap-2">
+              <span className="text-amber" aria-hidden="true">★</span>
+              <span>
+                {lang === 'vi'
+                  ? 'Chi phí nâng sao Gear (số bản sao cần thiết)'
+                  : 'Gear Star-Up Cost (duplicate copies required)'}
+              </span>
+            </span>
+            <IconChevronDown
+              size={15}
+              className="shrink-0 text-muted transition-transform group-open:rotate-180"
+            />
+          </summary>
+
+          <div className="grid gap-3 border-t border-borderwarm/60 p-3.5 sm:grid-cols-2 dark:border-[#2A394A]">
+            <div className="rounded-lg border border-[#DF6714]/40 bg-[#FFF0E5]/45 p-3 dark:border-[#EE7621]/40 dark:bg-[#3A2010]/35">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-[12.5px] font-extrabold text-[#B84E0A] dark:text-[#EE7621]">
+                  {lang === 'vi' ? 'Unique Gear (Khởi điểm 3★)' : 'Unique Gear (Starts at 3★)'}
+                </h3>
+                <span className="rounded-full bg-[#DF6714]/15 px-2 py-0.5 text-[10.5px] font-bold text-[#B84E0A] dark:bg-[#EE7621]/20 dark:text-[#FDBA8C]">
+                  {lang === 'vi' ? 'Tổng 11 bản' : '11 copies total'}
+                </span>
+              </div>
+              <ul className="mt-2 space-y-1 text-[12px] text-inksoft">
+                <li className="flex items-center justify-between gap-2">
+                  <span>3★ → 4★</span>
+                  <span className="font-bold text-ink">
+                    {lang === 'vi' ? '+4 bản sao' : '+4 copies'}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between gap-2">
+                  <span>4★ → 5★</span>
+                  <span className="font-bold text-ink">
+                    {lang === 'vi' ? '+6 bản sao' : '+6 copies'}
+                  </span>
+                </li>
+              </ul>
+              <p className="mt-2 border-t border-[#DF6714]/20 pt-1.5 text-[11px] text-muted dark:border-[#EE7621]/20">
+                {lang === 'vi'
+                  ? 'Gồm 1 bản gốc 3★ + 10 bản phôi để lên Max 5★.'
+                  : '1 base 3★ copy + 10 fodder copies for Max 5★.'}
+              </p>
+            </div>
+
+            <div className="rounded-lg border border-[#B6913B]/40 bg-[#FBF3DC]/50 p-3 dark:border-[#CCA954]/40 dark:bg-[#302815]/40">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-[12.5px] font-extrabold text-[#7A5B14] dark:text-[#CCA954]">
+                  {lang === 'vi' ? 'Common Gear (Khởi điểm 1★)' : 'Common Gear (Starts at 1★)'}
+                </h3>
+                <span className="rounded-full bg-[#B6913B]/15 px-2 py-0.5 text-[10.5px] font-bold text-[#7A5B14] dark:bg-[#CCA954]/20 dark:text-[#E7CA7E]">
+                  {lang === 'vi' ? 'Tổng 14 bản' : '14 copies total'}
+                </span>
+              </div>
+              <ul className="mt-2 space-y-1 text-[12px] text-inksoft">
+                <li className="flex items-center justify-between gap-2">
+                  <span>1★ → 2★</span>
+                  <span className="font-bold text-ink">
+                    {lang === 'vi' ? '+1 bản 1★' : '+1 (1★ copy)'}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between gap-2">
+                  <span>2★ → 3★</span>
+                  <span className="font-bold text-ink">
+                    {lang === 'vi' ? '+2 bản 1★' : '+2 (1★ copies)'}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between gap-2">
+                  <span>3★ → 4★</span>
+                  <span className="font-bold text-ink">
+                    {lang === 'vi' ? '+4 bản 1★' : '+4 (1★ copies)'}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between gap-2">
+                  <span>4★ → 5★</span>
+                  <span className="font-bold text-ink">
+                    {lang === 'vi' ? '+6 bản 1★' : '+6 (1★ copies)'}
+                  </span>
+                </li>
+              </ul>
+              <p className="mt-2 border-t border-[#B6913B]/20 pt-1.5 text-[11px] text-muted dark:border-[#CCA954]/20">
+                {lang === 'vi'
+                  ? 'Gồm 1 bản gốc 1★ + 13 bản 1★ phôi để lên Max 5★.'
+                  : '1 base 1★ copy + 13 fodder 1★ copies for Max 5★.'}
+              </p>
+            </div>
+          </div>
+        </details>
       </div>
 
       {filtered.length === 0 ? (
