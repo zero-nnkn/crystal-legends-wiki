@@ -389,25 +389,30 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     colorGroup: 'resist',
   },
   {
-    id: 'armor-magic-penetration',
+    id: 'armor-penetration',
     category: 'damage_stats',
-    termEn: 'Armor / Magic Penetration',
-    termVi: 'Xuyên giáp / Xuyên kháng phép',
-    aliasesEn: [
-      'Armor / Magic Penetration',
-      'Armor Penetration',
-      'Magic Penetration',
-      'Physical Penetration',
-      'Armor Pen',
-      'Magic Pen',
-      'Penetration',
-    ],
-    aliasesVi: ['Xuyên giáp', 'Xuyên giáp vật lý', 'Xuyên kháng phép', 'Xuyên phép'],
+    termEn: 'Armor Penetration',
+    termVi: 'Xuyên giáp',
+    aliasesEn: ['Armor Penetration', 'Physical Penetration', 'Armor Pen'],
+    aliasesVi: ['Xuyên giáp', 'Xuyên giáp vật lý'],
     meaningEn:
-      'Armor Penetration and Magic Penetration bypass a portion of the target\'s Physical Armor or Magic Resist when damage is calculated.',
+      'Bypasses a portion of the target\'s Physical Armor when calculating physical damage.',
     meaningVi:
-      'Xuyên giáp và xuyên kháng phép bỏ qua một phần Giáp vật lý hoặc Kháng phép của mục tiêu khi tính sát thương.',
+      'Bỏ qua một phần Giáp vật lý của mục tiêu khi tính sát thương vật lý.',
     colorGroup: 'armor',
+  },
+  {
+    id: 'magic-penetration',
+    category: 'damage_stats',
+    termEn: 'Magic Penetration',
+    termVi: 'Xuyên kháng phép',
+    aliasesEn: ['Magic Penetration', 'Magic Pen'],
+    aliasesVi: ['Xuyên kháng phép', 'Xuyên phép'],
+    meaningEn:
+      'Bypasses a portion of the target\'s Magic Resist when calculating magic damage.',
+    meaningVi:
+      'Bỏ qua một phần Kháng phép của mục tiêu khi tính sát thương phép.',
+    colorGroup: 'resist',
   },
   {
     id: 'physical-magic-crit',
@@ -461,14 +466,14 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     id: 'lifesteal',
     category: 'damage_stats',
-    termEn: 'Lifesteal',
-    termVi: 'Hút máu',
-    aliasesEn: ['Lifesteal', 'Life Steal', 'Lifesteal Rate', 'Lifesteal Level'],
-    aliasesVi: ['Hút máu', 'Cấp hút máu'],
+    termEn: 'Lifesteal Level',
+    termVi: 'Cấp hút máu',
+    aliasesEn: ['Lifesteal Level', 'Lifesteal Rate', 'Lifesteal', 'Life Steal'],
+    aliasesVi: ['Cấp hút máu', 'Hút máu'],
     meaningEn:
-      'Heals a percentage of physical damage (or skills marked as able to lifesteal) dealt to enemies.',
+      'Lifesteal Level determines the healing ratio from physical damage (or skills marked as able to lifesteal) dealt to enemies.',
     meaningVi:
-      'Hồi máu theo tỷ lệ phần trăm sát thương vật lý (hoặc kỹ năng có ghi chú hút máu) gây ra lên kẻ địch.',
+      'Cấp hút máu quyết định tỷ lệ hồi máu theo lượng sát thương vật lý (hoặc kỹ năng có ghi chú hút máu) gây ra lên kẻ địch.',
     colorGroup: 'lifesteal',
   },
   {
