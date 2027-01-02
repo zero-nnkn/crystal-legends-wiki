@@ -271,7 +271,6 @@ const vi = {
     empty: 'Không tìm thấy trang bị phù hợp.',
     emptyHint: 'Thử từ khoá khác hoặc xoá tìm kiếm.',
     status: 'Trạng thái',
-    cutoffChip: '7 Unique + 5 Common',
     heroPortrait: 'Chân dung tướng',
     filterAll: 'Tất cả ({count})',
     filterUnique: 'Unique Gear ({count})',
@@ -434,8 +433,6 @@ const vi = {
     title: 'Cẩm nang Crystal Legends',
     subtitle:
       'Hướng dẫn Global đầy đủ về triệu hồi, chế độ chơi, thành tựu và lộ trình — song ngữ, rõ ràng và dễ tra cứu.',
-    meta: '{count} cẩm nang · {categories} nhóm',
-    metaSingle: '{count} cẩm nang đang xuất bản',
     searchPlaceholder: 'Tìm cẩm nang, chế độ, mẹo...',
     searchLabel: 'Tìm cẩm nang',
     filterLabel: 'Lọc theo nhóm cẩm nang',
@@ -843,7 +840,6 @@ const en: typeof vi = {
     empty: 'No gear matches your search.',
     emptyHint: 'Try another keyword or clear the search.',
     status: 'Status',
-    cutoffChip: '7 Unique + 5 Common',
     heroPortrait: 'Hero portrait',
     filterAll: 'All ({count})',
     filterUnique: 'Unique Gear ({count})',
@@ -1006,8 +1002,6 @@ const en: typeof vi = {
     title: 'Crystal Legends Guides',
     subtitle:
       'Complete Global guides for summoning, game modes, achievements and progression — bilingual, clear and easy to browse.',
-    meta: '{count} guides · {categories} categories',
-    metaSingle: '{count} published guide',
     searchPlaceholder: 'Search guides, modes, tips...',
     searchLabel: 'Search guides',
     filterLabel: 'Filter guides by category',

@@ -83,11 +83,6 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "Kỹ năng & Rune",
-          "items": [],
-          "titleEn": "Skills & Runes"
-        },
-        {
           "title": "3★ Kỹ năng: Hồi Máu",
           "items": [
             {
@@ -166,17 +161,12 @@
             },
             {
               "kind": "bullet",
-              "text": "Sức mạnh phép thuật: 300",
+              "text": "Cường độ phép: 300",
               "depth": 0,
-              "textEn": "Magic Power: 300"
+              "textEn": "Magic Intensity: 300"
             }
           ],
           "titleEn": "Basic Stats"
-        },
-        {
-          "title": "Kỹ năng & Rune",
-          "items": [],
-          "titleEn": "Skills & Runes"
         },
         {
           "title": "3★ Kỹ năng: Đòn Băng Giá",
@@ -195,9 +185,9 @@
             },
             {
               "kind": "bullet",
-              "text": "Phát ra làn sóng lạnh, gây sát thương phép 6000 + 0.6 × Sức mạnh phép thuật của người đeo lên địch ở gần.",
+              "text": "Phát ra làn sóng lạnh, gây sát thương phép 6000 + 0.6 × Cường độ phép của người đeo lên địch ở gần.",
               "depth": 1,
-              "textEn": "Emits a cold wave that deals 6,000 + 0.6 × the wearer's Magic Power as Magic Damage to nearby enemies."
+              "textEn": "Emits a cold wave that deals 6,000 + 0.6 × the wearer's Magic Intensity as Magic Damage to nearby enemies."
             },
             {
               "kind": "bullet",
@@ -287,11 +277,6 @@
             }
           ],
           "titleEn": "Basic Stats"
-        },
-        {
-          "title": "Kỹ năng & Rune",
-          "items": [],
-          "titleEn": "Skills & Runes"
         },
         {
           "title": "3★ Kỹ năng: Phân Thân",
@@ -409,11 +394,6 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "Kỹ năng & Rune",
-          "items": [],
-          "titleEn": "Skills & Runes"
-        },
-        {
           "title": "3★ Kỹ năng: Phản Đòn I",
           "items": [
             {
@@ -504,11 +484,6 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "Kỹ năng & Rune",
-          "items": [],
-          "titleEn": "Skills & Runes"
-        },
-        {
           "title": "3★ Kỹ năng: Hào Quang Thiêu Đốt",
           "items": [
             {
@@ -594,11 +569,6 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "Kỹ năng & Rune",
-          "items": [],
-          "titleEn": "Skills & Runes"
-        },
-        {
           "title": "3★ Kỹ năng: Tia Sét Liên Hoàn",
           "items": [
             {
@@ -675,17 +645,12 @@
             },
             {
               "kind": "bullet",
-              "text": "Sức mạnh phép thuật: 400",
+              "text": "Cường độ phép: 400",
               "depth": 0,
-              "textEn": "Magic Power: 400"
+              "textEn": "Magic Intensity: 400"
             }
           ],
           "titleEn": "Basic Stats"
-        },
-        {
-          "title": "Kỹ năng & Rune",
-          "items": [],
-          "titleEn": "Skills & Runes"
         },
         {
           "title": "3★ Kỹ năng: Đòn Năng Lượng",
@@ -698,9 +663,9 @@
             },
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Gây sát thương phép 10000 + 0.75 × Sức mạnh phép thuật lên mục tiêu, tối đa 2 lần mỗi trận.",
+              "text": "Hiệu ứng: Gây sát thương phép 10000 + 0.75 × Cường độ phép lên mục tiêu, tối đa 2 lần mỗi trận.",
               "depth": 0,
-              "textEn": "Effect: Deals 10,000 + 0.75 × Magic Power as Magic Damage to the target, up to twice per battle."
+              "textEn": "Effect: Deals 10,000 + 0.75 × Magic Intensity as Magic Damage to the target, up to twice per battle."
             }
           ],
           "titleEn": "3★ Skill: Energy Strike"
@@ -710,9 +675,9 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận, mỗi giây nhận 10 Năng lượng trong 10 giây. Sát thương Đòn Năng Lượng thành 10000 + 0.9 × Sức mạnh phép thuật.",
+              "text": "Hiệu ứng: Khi vào trận, mỗi giây nhận 10 Năng lượng trong 10 giây. Sát thương Đòn Năng Lượng thành 10000 + 0.9 × Cường độ phép.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, gain 10 Energy every second for 10 seconds. Energy Strike's damage becomes 10,000 + 0.9 × Magic Power."
+              "textEn": "Effect: On entering battle, gain 10 Energy every second for 10 seconds. Energy Strike's damage becomes 10,000 + 0.9 × Magic Intensity."
             }
           ],
           "titleEn": "4★ Rune - Energy Accumulation"
@@ -722,9 +687,9 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Người dùng hồi máu bằng 60% sát thương gây ra. Sát thương thành 10000 + 1.1 × Sức mạnh phép thuật.",
+              "text": "Hiệu ứng: Người dùng hồi máu bằng 60% sát thương gây ra. Sát thương thành 10000 + 1.1 × Cường độ phép.",
               "depth": 0,
-              "textEn": "Effect: The wearer heals for 60% of damage dealt. Damage becomes 10,000 + 1.1 × Magic Power."
+              "textEn": "Effect: The wearer heals for 60% of damage dealt. Damage becomes 10,000 + 1.1 × Magic Intensity."
             }
           ],
           "titleEn": "5★ Rune - Energy Drain"
@@ -765,11 +730,6 @@
             }
           ],
           "titleEn": "Basic Stats"
-        },
-        {
-          "title": "Kỹ năng & Rune",
-          "items": [],
-          "titleEn": "Skills & Runes"
         },
         {
           "title": "3★ Kỹ năng: Đỡ Đòn",
@@ -856,17 +816,12 @@
             },
             {
               "kind": "bullet",
-              "text": "Sức mạnh phép thuật: 100",
+              "text": "Cường độ phép: 100",
               "depth": 0,
-              "textEn": "Magic Power: 100"
+              "textEn": "Magic Intensity: 100"
             }
           ],
           "titleEn": "Basic Stats"
-        },
-        {
-          "title": "Kỹ năng & Rune",
-          "items": [],
-          "titleEn": "Skills & Runes"
         },
         {
           "title": "3★ Kỹ năng: Tiên Tri",
@@ -942,26 +897,21 @@
             },
             {
               "kind": "bullet",
-              "text": "Sức mạnh phép thuật: 100",
+              "text": "Cường độ phép: 100",
               "depth": 0,
-              "textEn": "Magic Power: 100"
+              "textEn": "Magic Intensity: 100"
             }
           ],
           "titleEn": "Basic Stats"
-        },
-        {
-          "title": "Kỹ năng & Rune",
-          "items": [],
-          "titleEn": "Skills & Runes"
         },
         {
           "title": "3★ Kỹ năng: Ma Lực",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận nhận 350 Sức mạnh phép thuật trong 15 giây.",
+              "text": "Hiệu ứng: Khi vào trận nhận 350 Cường độ phép trong 15 giây.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, gain 350 Magic Power for 15 seconds."
+              "textEn": "Effect: On entering battle, gain 350 Magic Intensity for 15 seconds."
             }
           ],
           "titleEn": "3★ Skill: Mana Surge"
@@ -992,8 +942,8 @@
         }
       ],
       "image": "images/equipment/oblivion-staff.jpg",
-      "summary": "Cây trượng khởi đầu tăng mạnh Sức mạnh phép thuật và Né tránh vật lý.",
-      "summaryEn": "A starter staff that boosts Magic Power and Physical Dodge."
+      "summary": "Cây trượng khởi đầu tăng mạnh Cường độ phép và Né tránh vật lý.",
+      "summaryEn": "A starter staff that boosts Magic Intensity and Physical Dodge."
     },
     {
       "id": "3a419b6f-d193-8058-9b58-c149cf3e6768",
@@ -1033,11 +983,6 @@
             }
           ],
           "titleEn": "Basic Stats"
-        },
-        {
-          "title": "Kỹ năng & Rune",
-          "items": [],
-          "titleEn": "Skills & Runes"
         },
         {
           "title": "3★ Kỹ năng: Sắc Bén",
@@ -1111,11 +1056,6 @@
             }
           ],
           "titleEn": "Basic Stats"
-        },
-        {
-          "title": "Kỹ năng & Rune",
-          "items": [],
-          "titleEn": "Skills & Runes"
         },
         {
           "title": "3★ Kỹ năng: Khắc Chế Ngắt Chiêu",

@@ -105,14 +105,6 @@ export function GuidesPage() {
 
       <PageHeader
         title={t.guides.title}
-        meta={
-          showFilters
-            ? interpolate(t.guides.meta, {
-                count: filtered.length,
-                categories: visibleGuideCategories.length,
-              })
-            : interpolate(t.guides.metaSingle, { count: filtered.length })
-        }
         description={t.guides.subtitle}
       />
 

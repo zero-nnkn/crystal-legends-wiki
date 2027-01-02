@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { interpolate, useI18n } from '../lib/i18n';
+import { interpolate, useI18n, type Lang } from '../lib/i18n';
 import {
   equipmentDisplayName,
   equipmentNodeText,
@@ -12,14 +12,135 @@ import {
   localizedStatus,
 } from '../lib/data';
 import { isAsciiAlias } from '../lib/search';
-import type { EquipmentItem } from '../lib/types';
+import type { EquipmentDetailNode, EquipmentItem, EquipmentSection } from '../lib/types';
 import { cx } from '../lib/utils';
-import { Breadcrumbs, DetailNodes, EmptyState, PageHeader, Pill } from '../components/ui';
+import { Breadcrumbs, EmptyState, PageHeader } from '../components/ui';
 import { GearFilterBar } from '../components/Filters';
 import { GearArtwork } from '../components/GearArtwork';
+import { RichSkillText } from '../components/RichSkillText';
 import { IconChevronDown, IconShield } from '../components/Icons';
 
 type CategoryFilter = 'all' | 'unique' | 'common';
+
+const STAR_BADGE_CLASS: Record<3 | 4 | 5, string> = {
+  3: 'from-[#F7D98D] via-[#E9B64C] to-[#CE9529]',
+  4: 'from-[#F9DF9A] via-[#EDBD54] to-[#D49A2B]',
+  5: 'from-[#FCE7A8] via-[#EFC15C] to-[#D79C25]',
+};
+
+function isBasicStatsSection(section: EquipmentSection): boolean {
+  return /thuộc tính cơ bản|basic stats/i.test(`${section.title} ${section.titleEn}`);
+}
+
+function parseStarHeading(
+  section: EquipmentSection,
+  lang: Lang,
+): { star: 3 | 4 | 5; title: string } | null {
+  const title = equipmentSectionTitle(section, lang).trim();
+  const match = /^([3-5])\s*★\s*(.*)$/.exec(title);
+  if (!match) return null;
+  return {
+    star: Number(match[1]) as 3 | 4 | 5,
+    title: match[2].trim() || title,
+  };
+}
+
+function GearNodeList({
+  nodes,
+  lang,
+  className,
+}: {
+  nodes: EquipmentDetailNode[];
+  lang: Lang;
+  className?: string;
+}) {
+  if (!nodes.length) return null;
+  let numberedIndex = 0;
+  return (
+    <div className={cx('space-y-1.5', className)}>
+      {nodes.map((node, index) => {
+        const text = equipmentNodeText(node, lang);
+        const indent = node.depth > 0 ? { paddingLeft: `${node.depth * 0.9}rem` } : undefined;
+        if (node.kind === 'heading') {
+          numberedIndex = 0;
+          return (
+            <h4
+              key={`${index}-${text}`}
+              style={indent}
+              className={cx(
+                'pt-1 font-bold first:pt-0',
+                node.depth > 0 ? 'text-xs text-inksoft' : 'text-[12.5px] text-ink',
+              )}
+            >
+              <RichSkillText text={text} />
+            </h4>
+          );
+        }
+        if (node.kind === 'bullet' || node.kind === 'numbered') {
+          if (node.kind === 'numbered') numberedIndex += 1;
+          else numberedIndex = 0;
+          return (
+            <div
+              key={`${index}-${text}`}
+              style={indent}
+              className="flex gap-2 text-[12.5px] leading-relaxed text-inksoft"
+            >
+              {node.kind === 'numbered' ? (
+                <span className="mt-[2px] w-4 shrink-0 text-right text-[11px] font-bold text-teal" aria-hidden="true">
+                  {numberedIndex}.
+                </span>
+              ) : (
+                <span
+                  className={cx(
+                    'mt-[6px] h-1 w-1 shrink-0 rounded-full',
+                    node.depth > 0 ? 'bg-teal/70' : 'bg-amber',
+                  )}
+                  aria-hidden="true"
+                />
+              )}
+              <span className="min-w-0">
+                <RichSkillText text={text} />
+              </span>
+            </div>
+          );
+        }
+        numberedIndex = 0;
+        return (
+          <p key={`${index}-${text}`} style={indent} className="text-[12.5px] leading-relaxed text-inksoft">
+            <RichSkillText text={text} />
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
+function GearStatsGrid({
+  nodes,
+  lang,
+  testId,
+}: {
+  nodes: EquipmentDetailNode[];
+  lang: Lang;
+  testId?: string;
+}) {
+  if (!nodes.length) return null;
+  return (
+    <ul className="grid grid-cols-2 gap-1.5 sm:gap-2" data-testid={testId}>
+      {nodes.map((node, index) => (
+        <li
+          key={`${index}-${node.text}`}
+          className="flex min-w-0 items-start gap-1.5 rounded-lg border border-borderwarm/55 bg-cream/35 px-2 py-1.5 text-[12px] leading-snug text-inksoft"
+        >
+          <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-amber" aria-hidden="true" />
+          <span className="min-w-0 break-words">
+            <RichSkillText text={equipmentNodeText(node, lang)} />
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function EquipmentCard({
   item,
@@ -87,37 +208,82 @@ function EquipmentCard({
         )}
 
         {!expanded && previewItems.length > 0 && (
-          <ul className="mt-3 space-y-1">
-            {previewItems.map((node, index) => (
-              <li key={index} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-inksoft">
-                <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-amber" aria-hidden="true" />
-                <span>{equipmentNodeText(node, lang)}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-3">
+            <GearStatsGrid nodes={previewItems} lang={lang} testId="gear-stats-grid" />
+          </div>
+        )}
+
+        {!expanded && summary && (
+          <p
+            data-testid="gear-summary-preview"
+            title={summary}
+            className="mt-2.5 line-clamp-1 rounded-lg border border-amber/25 bg-amberwash/35 px-2.5 py-1.5 text-[12px] font-medium leading-snug text-inksoft"
+          >
+            <RichSkillText text={summary} />
+          </p>
         )}
 
         {expanded && (
-          <div className="mt-3 space-y-3.5 border-t border-borderwarm/60 pt-3">
-            {summary && <p className="text-[12.5px] leading-relaxed text-muted">{summary}</p>}
-            {item.sections.map((section, index) => (
-              <div key={`${section.title}-${index}`}>
-                {section.title && (
-                  <h3 className="mb-1.5 text-[13px] font-bold text-ink">
-                    {equipmentSectionTitle(section, lang)}
-                  </h3>
-                )}
-                {section.items.length > 0 && (
-                  <DetailNodes
-                    nodes={section.items.map((node) => ({
-                      kind: node.kind,
-                      text: equipmentNodeText(node, lang),
-                      depth: node.depth,
-                    }))}
-                  />
-                )}
-              </div>
-            ))}
+          <div className="mt-3 space-y-3 border-t border-borderwarm/60 pt-3" data-testid="gear-detail">
+            {summary && (
+              <p className="rounded-lg border border-amber/30 bg-amberwash/35 px-3 py-2 text-[12.5px] font-medium leading-relaxed text-inksoft">
+                <RichSkillText text={summary} />
+              </p>
+            )}
+            {item.sections.map((section, index) => {
+              const star = parseStarHeading(section, lang);
+              if (star) {
+                return (
+                  <article
+                    key={`${section.title}-${index}`}
+                    data-testid="gear-star-block"
+                    data-star={star.star}
+                    className="overflow-hidden rounded-xl border border-borderwarm/75 bg-paper/80 shadow-[0_1px_2px_rgba(58,38,22,0.04)]"
+                  >
+                    <div className="flex items-start gap-2 border-b border-borderwarm/55 bg-cream/40 px-3 py-2">
+                      <span
+                        data-testid="gear-star-badge"
+                        className={cx(
+                          'inline-flex shrink-0 items-center justify-center rounded-md border border-[#B77A18]/65 bg-gradient-to-b px-1.5 py-[3px] text-[11px] font-extrabold leading-none text-[#35210A] shadow-[inset_0_1px_0_rgba(255,247,214,0.75),0_1px_2px_rgba(58,38,22,0.2)]',
+                          STAR_BADGE_CLASS[star.star],
+                        )}
+                      >
+                        {star.star}★
+                      </span>
+                      <h3 className="min-w-0 pt-[1px] text-[13px] font-extrabold leading-snug tracking-tight text-ink">
+                        {star.title}
+                      </h3>
+                    </div>
+                    <div className="px-3 py-2.5">
+                      <GearNodeList nodes={section.items} lang={lang} />
+                    </div>
+                  </article>
+                );
+              }
+              const isBasic = section === statsSection || isBasicStatsSection(section);
+              return (
+                <div key={`${section.title}-${index}`}>
+                  {section.title && (
+                    <h3
+                      className={cx(
+                        'mb-1.5 font-bold',
+                        isBasic
+                          ? 'text-[11.5px] uppercase tracking-[0.06em] text-muted'
+                          : 'text-[13px] text-ink',
+                      )}
+                    >
+                      {equipmentSectionTitle(section, lang)}
+                    </h3>
+                  )}
+                  {section.items.length > 0 &&
+                    (isBasic ? (
+                      <GearStatsGrid nodes={section.items} lang={lang} testId="gear-detail-stats" />
+                    ) : (
+                      <GearNodeList nodes={section.items} lang={lang} />
+                    ))}
+                </div>
+              );
+            })}
             {item.sections.length === 0 && <p className="text-xs text-muted">{t.hero.statsPending}</p>}
           </div>
         )}
@@ -197,17 +363,14 @@ export function GearPage() {
       />
 
       <div className="space-y-3">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <GearFilterBar
-            query={query}
-            onQueryChange={setQuery}
-            category={category}
-            onCategoryChange={setCategory}
-            onReset={resetFilters}
-            testId="gear-filter-bar"
-          />
-          <Pill className="border-amber/45 bg-amberwash text-goldink">{t.equipment.cutoffChip}</Pill>
-        </div>
+        <GearFilterBar
+          query={query}
+          onQueryChange={setQuery}
+          category={category}
+          onCategoryChange={setCategory}
+          onReset={resetFilters}
+          testId="gear-filter-bar"
+        />
         {category === 'unique' && (
           <p className="text-[12px] text-muted">{t.equipment.uniqueNote}</p>
         )}
