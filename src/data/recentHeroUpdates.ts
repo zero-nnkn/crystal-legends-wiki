@@ -7,6 +7,12 @@
  * and remove the temporary ordering block from HeroesPage.tsx.
  */
 export const RECENTLY_UPDATED_HERO_SLUGS: readonly string[] = [
+  'brewmaster',
+  'crimson-mars',
+  'mageblade',
+  'beast-king',
+  'blue-pudge',
+  'wolfy',
   'phantom-assassin',
   'sorcerer',
   'dark-prophet',

@@ -1248,5 +1248,30 @@
     "zh": "巫师之冠",
     "en": null,
     "rarity": "purple"
+  },
+  "promo-251": {
+    "zh": "短棍",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-252": {
+    "zh": "混沌之石",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-253": {
+    "zh": "沙漠之心",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-254": {
+    "zh": "空明禅杖",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-255": {
+    "zh": "狂热信徒",
+    "en": null,
+    "rarity": "orange"
   }
 }
