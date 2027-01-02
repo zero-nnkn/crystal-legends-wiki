@@ -18,8 +18,10 @@ export interface TierListPosterItem {
   image?: string;
   /** Verified base-star tier (1-3) used for the hero rarity border stroke. */
   initialStars?: 1 | 2 | 3 | null;
-  /** Gear category used for the verified Unique (red) / Common (silver-white) border stroke. */
+  /** Gear category used for the verified Unique (orange) / Common (warm gold) border stroke. */
   category?: EquipmentCategory;
+  /** Star count drawn along the bottom edge of Gear tiles (Unique = board star, Common = 5). */
+  displayStars?: number;
 }
 
 export interface TierListPosterTier {
@@ -443,6 +445,19 @@ export async function renderTierListPosterToCanvas(
             tileHeight,
             isHero ? HERO_PORTRAIT_CROP_SCALE : 1,
           );
+          if (!isHero && item.displayStars && item.displayStars > 0) {
+            const scrimH = Math.round(tileHeight * 0.34);
+            const scrim = ctx.createLinearGradient(0, tileY + tileHeight - scrimH, 0, tileY + tileHeight);
+            scrim.addColorStop(0, 'rgba(0, 0, 0, 0)');
+            scrim.addColorStop(1, 'rgba(0, 0, 0, 0.78)');
+            ctx.fillStyle = scrim;
+            ctx.fillRect(tileX, tileY + tileHeight - scrimH, tileWidth, scrimH);
+            ctx.fillStyle = '#F5C542';
+            ctx.font = '700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText('★'.repeat(item.displayStars), tileX + tileWidth / 2, tileY + tileHeight - 3);
+          }
           ctx.restore();
           roundedRectPath(ctx, tileX, tileY, tileWidth, tileHeight, 10);
           ctx.lineWidth = 2;

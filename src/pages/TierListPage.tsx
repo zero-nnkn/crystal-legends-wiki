@@ -443,6 +443,7 @@ function HeroTile({
 
 function GearTile({
   item,
+  displayStars,
   selected,
   onSelect,
   onRemove,
@@ -455,6 +456,7 @@ function GearTile({
   onTouchStart,
 }: {
   item: EquipmentItem;
+  displayStars?: number;
   selected?: boolean;
   onSelect?: () => void;
   onRemove?: () => void;
@@ -509,7 +511,18 @@ function GearTile({
               'rounded-md transition',
               selected && 'ring-2 ring-teal/60 ring-offset-1 ring-offset-paper',
             )}
-          />
+          >
+            {displayStars && displayStars > 0 && (
+              <span
+                data-testid="gear-tile-stars"
+                data-stars={displayStars}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-center justify-center gap-[1px] bg-gradient-to-t from-black/75 via-black/35 to-transparent pb-0.5 pt-2 text-[10px] leading-none text-[#F5C542] drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)] sm:text-[11px]"
+              >
+                {'★'.repeat(displayStars)}
+              </span>
+            )}
+          </GearArtwork>
         </button>
         {removable && (
           <button
@@ -1254,6 +1267,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
               name: equipmentDisplayName(item, lang),
               image: item.image,
               category: item.category,
+              displayStars: item.category === 'unique' ? Number(gearStar) : 5,
             });
           }
         }
@@ -1584,6 +1598,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
                       <GearTile
                         key={item.id}
                         item={item}
+                        displayStars={item.category === 'unique' ? Number(gearStar) : 5}
                         t={t}
                         lang={lang}
                         removable
@@ -1715,6 +1730,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
                   <GearTile
                     key={item.id}
                     item={item}
+                    displayStars={item.category === 'unique' ? Number(gearStar) : 5}
                     t={t}
                     lang={lang}
                     selected={selectedGearId === item.id}
