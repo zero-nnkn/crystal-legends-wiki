@@ -12,7 +12,7 @@ export const ELEMENT_ICON: Record<HeroElement, string> = {
 
 const SIZE_CLASS = {
   sm: 'h-5 w-5 p-[1px]',
-  md: 'h-7 w-7 p-[2px]',
+  md: 'h-[23px] w-[23px] p-[1.5px]',
 } as const;
 
 const RING_CLASS: Record<HeroElement, string> = {
