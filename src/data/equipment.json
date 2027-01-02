@@ -59,13 +59,13 @@
               "kind": "bullet",
               "text": "Máu tối đa: 3000",
               "depth": 0,
-              "textEn": "Max HP: 3000"
+              "textEn": "Max HP: 3,000"
             },
             {
               "kind": "bullet",
-              "text": "Tiềm năng Sức mạnh: 14%",
+              "text": "Tiềm năng Sức mạnh: 12%",
               "depth": 0,
-              "textEn": "STR Potential: 14%"
+              "textEn": "STR Potential: 12%"
             },
             {
               "kind": "bullet",
@@ -148,7 +148,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2000"
+              "textEn": "Max HP: 2,000"
             },
             {
               "kind": "bullet",
@@ -237,7 +237,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2000"
+              "textEn": "Max HP: 2,000"
             },
             {
               "kind": "bullet",
@@ -261,7 +261,7 @@
               "kind": "bullet",
               "text": "Công vật lý: 250",
               "depth": 0,
-              "textEn": "Physical ATK: 250"
+              "textEn": "Physical Attack: 250"
             }
           ],
           "titleEn": "Basic Stats"
@@ -331,7 +331,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2500",
               "depth": 0,
-              "textEn": "Max HP: 2500"
+              "textEn": "Max HP: 2,500"
             },
             {
               "kind": "bullet",
@@ -341,21 +341,21 @@
             },
             {
               "kind": "bullet",
-              "text": "Giáp vật lý: 50",
-              "depth": 0,
-              "textEn": "Physical Armor: 50"
-            },
-            {
-              "kind": "bullet",
               "text": "Tiềm năng Trí tuệ: 3%",
               "depth": 0,
               "textEn": "INT Potential: 3%"
             },
             {
               "kind": "bullet",
+              "text": "Giáp vật lý: 50",
+              "depth": 0,
+              "textEn": "Physical Armor: 50"
+            },
+            {
+              "kind": "bullet",
               "text": "Công vật lý: 250",
               "depth": 0,
-              "textEn": "Physical ATK: 250"
+              "textEn": "Physical Attack: 250"
             }
           ],
           "titleEn": "Basic Stats"
@@ -424,7 +424,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2000"
+              "textEn": "Max HP: 2,000"
             },
             {
               "kind": "bullet",
@@ -448,7 +448,7 @@
               "kind": "bullet",
               "text": "Công vật lý: 300",
               "depth": 0,
-              "textEn": "Physical ATK: 300"
+              "textEn": "Physical Attack: 300"
             }
           ],
           "titleEn": "Basic Stats"
@@ -516,33 +516,27 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Máu tối đa: 2500",
+              "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2500"
+              "textEn": "Max HP: 2,000"
             },
             {
               "kind": "bullet",
-              "text": "Tiềm năng Nhanh nhẹn: 15%",
+              "text": "Tiềm năng Nhanh nhẹn: 10%",
               "depth": 0,
-              "textEn": "AGI Potential: 15%"
+              "textEn": "AGI Potential: 10%"
             },
             {
               "kind": "bullet",
-              "text": "Công vật lý: 350",
+              "text": "Công vật lý: 250",
               "depth": 0,
-              "textEn": "Physical ATK: 350"
+              "textEn": "Physical Attack: 250"
             },
             {
               "kind": "bullet",
-              "text": "Chính xác vật lý: 30",
+              "text": "Chính xác vật lý: 20",
               "depth": 0,
-              "textEn": "Physical Accuracy: 30"
-            },
-            {
-              "kind": "bullet",
-              "text": "Kháng phép: 30",
-              "depth": 0,
-              "textEn": "Magic Resist: 30"
+              "textEn": "Physical Accuracy: 20"
             }
           ],
           "titleEn": "Basic Stats"
@@ -611,7 +605,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2000"
+              "textEn": "Max HP: 2,000"
             },
             {
               "kind": "bullet",
@@ -697,21 +691,15 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Máu tối đa: 4500",
+              "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 4500"
+              "textEn": "Max HP: 2,000"
             },
             {
               "kind": "bullet",
-              "text": "Tiềm năng Sức mạnh: 16%",
+              "text": "Tiềm năng Sức mạnh: 5%",
               "depth": 0,
-              "textEn": "STR Potential: 16%"
-            },
-            {
-              "kind": "bullet",
-              "text": "Giáp vật lý: 60",
-              "depth": 0,
-              "textEn": "Physical Armor: 60"
+              "textEn": "STR Potential: 5%"
             }
           ],
           "titleEn": "Basic Stats"
@@ -780,39 +768,33 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Máu tối đa: 2500",
+              "text": "Máu tối đa: 1000",
               "depth": 0,
-              "textEn": "Max HP: 2500"
+              "textEn": "Max HP: 1,000"
             },
             {
               "kind": "bullet",
-              "text": "Tiềm năng Sức mạnh: 4%",
+              "text": "Tiềm năng Sức mạnh: 1%",
               "depth": 0,
-              "textEn": "STR Potential: 4%"
+              "textEn": "STR Potential: 1%"
             },
             {
               "kind": "bullet",
-              "text": "Tiềm năng Trí tuệ: 4%",
+              "text": "Tiềm năng Trí tuệ: 2%",
               "depth": 0,
-              "textEn": "INT Potential: 4%"
+              "textEn": "INT Potential: 2%"
             },
             {
               "kind": "bullet",
-              "text": "Tiềm năng Nhanh nhẹn: 4%",
+              "text": "Tiềm năng Nhanh nhẹn: 1%",
               "depth": 0,
-              "textEn": "AGI Potential: 4%"
+              "textEn": "AGI Potential: 1%"
             },
             {
               "kind": "bullet",
-              "text": "Cường độ phép: 500",
+              "text": "Cường độ phép: 100",
               "depth": 0,
-              "textEn": "Magic Intensity: 500"
-            },
-            {
-              "kind": "bullet",
-              "text": "Giáp vật lý: 60",
-              "depth": 0,
-              "textEn": "Physical Armor: 60"
+              "textEn": "Magic Intensity: 100"
             }
           ],
           "titleEn": "Basic Stats"
@@ -882,27 +864,21 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Máu tối đa: 3000",
+              "text": "Máu tối đa: 1000",
               "depth": 0,
-              "textEn": "Max HP: 3000"
+              "textEn": "Max HP: 1,000"
             },
             {
               "kind": "bullet",
-              "text": "Tiềm năng Trí tuệ: 12%",
+              "text": "Tiềm năng Trí tuệ: 3%",
               "depth": 0,
-              "textEn": "INT Potential: 12%"
+              "textEn": "INT Potential: 3%"
             },
             {
               "kind": "bullet",
-              "text": "Cường độ phép: 500",
+              "text": "Cường độ phép: 100",
               "depth": 0,
-              "textEn": "Magic Intensity: 500"
-            },
-            {
-              "kind": "bullet",
-              "text": "Tăng hồi máu: 10%",
-              "depth": 0,
-              "textEn": "Healing Bonus: 10%"
+              "textEn": "Magic Intensity: 100"
             }
           ],
           "titleEn": "Basic Stats"
@@ -971,27 +947,21 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Máu tối đa: 2500",
+              "text": "Máu tối đa: 1200",
               "depth": 0,
-              "textEn": "Max HP: 2500"
+              "textEn": "Max HP: 1,200"
             },
             {
               "kind": "bullet",
-              "text": "Tiềm năng Sức mạnh: 4%",
+              "text": "Tiềm năng Sức mạnh: 2%",
               "depth": 0,
-              "textEn": "STR Potential: 4%"
+              "textEn": "STR Potential: 2%"
             },
             {
               "kind": "bullet",
-              "text": "Tiềm năng Nhanh nhẹn: 7.5%",
+              "text": "Tiềm năng Nhanh nhẹn: 4%",
               "depth": 0,
-              "textEn": "AGI Potential: 7.5%"
-            },
-            {
-              "kind": "bullet",
-              "text": "Công vật lý: 400",
-              "depth": 0,
-              "textEn": "Physical ATK: 400"
+              "textEn": "AGI Potential: 4%"
             }
           ],
           "titleEn": "Basic Stats"
@@ -1059,27 +1029,15 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Máu tối đa: 3000",
+              "text": "Máu tối đa: 1200",
               "depth": 0,
-              "textEn": "Max HP: 3000"
+              "textEn": "Max HP: 1,200"
             },
             {
               "kind": "bullet",
-              "text": "Tiềm năng Sức mạnh: 12.5%",
+              "text": "Tiềm năng Sức mạnh: 6%",
               "depth": 0,
-              "textEn": "STR Potential: 12.5%"
-            },
-            {
-              "kind": "bullet",
-              "text": "Giáp vật lý: 90",
-              "depth": 0,
-              "textEn": "Physical Armor: 90"
-            },
-            {
-              "kind": "bullet",
-              "text": "Kháng phép: 70",
-              "depth": 0,
-              "textEn": "Magic Resist: 70"
+              "textEn": "STR Potential: 6%"
             }
           ],
           "titleEn": "Basic Stats"
