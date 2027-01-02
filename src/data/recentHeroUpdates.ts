@@ -1,12 +1,42 @@
 /**
  * TEMPORARY — "Recently Updated First" ordering for /heroes.
  *
- * Lists the newly extracted Batch 2 Global heroes (38, newest first) followed by
- * earlier video-extracted, Promotion Gear and skill-extracted heroes in
- * newest-first order, deduplicated. Once all 111 heroes have updated data,
- * delete this file and remove the temporary ordering block from HeroesPage.tsx.
+ * Lists the newly extracted Batch 3 Global heroes (29 visited: 27 new + revisited
+ * Jammer and Ancient Stag, newest first) followed by earlier video-extracted,
+ * Promotion Gear and skill-extracted heroes in newest-first order, deduplicated.
+ * Once all 111 heroes have updated data, delete this file and remove the
+ * temporary ordering block from HeroesPage.tsx.
  */
 export const RECENTLY_UPDATED_HERO_SLUGS: readonly string[] = [
+  'jammer',
+  'ancient-stag',
+  'frost-spirit',
+  'tidal-wave',
+  'fishfolk',
+  'demon-warlock',
+  'warrior-monk',
+  'brewmaster',
+  'dark-shepherd',
+  'blue-pudge',
+  'timbernatic',
+  'light-mage',
+  'crimson-count',
+  'gearwork',
+  'night-overlord',
+  'bone-mage',
+  'silencer',
+  'gallant-assassin',
+  'tinker',
+  'beast-king',
+  'alice',
+  'python',
+  'echidna',
+  'misty-shaman',
+  'guardian-treant',
+  'prophet',
+  'ronin-blade',
+  'seafarer',
+  'stoutback',
   'lil-naga',
   'mecha-racoon',
   'soul-guard',
@@ -43,11 +73,6 @@ export const RECENTLY_UPDATED_HERO_SLUGS: readonly string[] = [
   'pixie-sprite',
   'bone-archer',
   'spirit-of-ashes',
-  'jammer',
-  'ancient-stag',
-  'brewmaster',
-  'beast-king',
-  'blue-pudge',
   'phantom-assassin',
   'sorcerer',
   'dark-prophet',
@@ -93,11 +118,5 @@ export const RECENTLY_UPDATED_HERO_SLUGS: readonly string[] = [
   'storm-bear',
   'lil-deer',
   'queen-of-pain',
-  'guardian-treant',
-  'timbernatic',
-  'crimson-count',
-  'warrior-monk',
-  'gearwork',
-  'stoutback',
-  'tidal-wave',
+
 ];

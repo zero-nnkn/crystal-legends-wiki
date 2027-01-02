@@ -291,8 +291,8 @@ const EXPECTED_ELEMENT_SLUGS = {
   ],
 };
 const EXPECTED_NULL_ELEMENT_SLUGS = ['enchanter', 'morphling'];
-// 83 heroes visited in the Crystal Legends Global videos (45 in the 15m53s video +
-// 38 in the Batch 2 14m55s video), with all four
+// 110 heroes visited in the Crystal Legends Global videos (45 in the 15m53s video +
+// 38 in the Batch 2 14m55s video + 27 in the Batch 3 video), with all four
 // skill icons + official Lvl 80 Details (and ①②③ upgrades) extracted from it.
 const VIDEO_SKILL_HERO_SLUGS = [
   'phantom-assassin',
@@ -378,8 +378,35 @@ const VIDEO_SKILL_HERO_SLUGS = [
   'spirit-of-ashes',
   'jammer',
   'ancient-stag',
+  'frost-spirit',
+  'tidal-wave',
+  'fishfolk',
+  'demon-warlock',
+  'warrior-monk',
+  'brewmaster',
+  'dark-shepherd',
+  'blue-pudge',
+  'timbernatic',
+  'light-mage',
+  'crimson-count',
+  'gearwork',
+  'night-overlord',
+  'bone-mage',
+  'silencer',
+  'gallant-assassin',
+  'tinker',
+  'beast-king',
+  'alice',
+  'python',
+  'echidna',
+  'misty-shaman',
+  'guardian-treant',
+  'prophet',
+  'ronin-blade',
+  'seafarer',
+  'stoutback',
 ];
-// 32 live-awakened heroes whose Awaken tab was shown in the video (24 + 8 Batch 2).
+// 37 live-awakened heroes whose Awaken tab was shown in the video (24 + 8 Batch 2 + 5 Batch 3).
 const VIDEO_AWAKEN_ICON_SLUGS = [
   'phantom-assassin',
   'sorcerer',
@@ -413,6 +440,11 @@ const VIDEO_AWAKEN_ICON_SLUGS = [
   'mageblade',
   'sniper',
   'divine-bull',
+  'demon-warlock',
+  'brewmaster',
+  'blue-pudge',
+  'bone-mage',
+  'silencer',
 ];
 const SKILL_ICON_SIZE = 112;
 const AWAKEN_ICON_SIZE = 128;
@@ -639,10 +671,10 @@ const EXPECTED_AWAKENING_HEROES = {
   'mageblade': { vi: "Kẻ Chặn Phép", en: "Spell Blocker", upcoming: false },
   'demon-warlock': { vi: "Pháp Trượng Vịt Đen", en: "Black Duck Staff", upcoming: false },
   'lil-naga': { vi: "Lưỡi Dao Hải Ca", en: "Seasong Edge", upcoming: false },
-  'bone-mage': { vi: "Quyền Trượng Bất Hủ", en: "Immortal Scepter", upcoming: false },
-  'blue-pudge': { vi: "Huỳnh Quang Trí Tuệ", en: "Luminescent Wisdom", upcoming: false },
+  'bone-mage': { vi: "Quyền Trượng Vĩnh Hằng", en: "Staff of Eternity", upcoming: false },
+  'blue-pudge': { vi: "Hào Quang Trí Tuệ", en: "Aura of Wisdom", upcoming: false },
   'silencer': { vi: "Lưỡi Dao Vô Ngôn", en: "Silent Blade", upcoming: false },
-  'brewmaster': { vi: "Nét Bút Thần", en: "Divine Brush", upcoming: false },
+  'brewmaster': { vi: "Bút Trời", en: "Heaven Brush", upcoming: false },
   'icy': { vi: "Trượng Hoàng Kim", en: "Golden Staff", upcoming: false },
   'captain': { vi: "Đao Chém Chiến Hạm", en: "Shipbreaker Blade", upcoming: false },
   'shadow': { vi: "Trường Cung Du Hiệp", en: "Ranger Longbow", upcoming: false },
