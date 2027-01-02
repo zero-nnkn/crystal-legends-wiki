@@ -85,6 +85,7 @@ const STATIC_ROUTES = [
   'forecast',
   'schedule',
   'guides',
+  'guides/glossary',
   ...guideSlugs.map((slug) => `guides/${slug}`),
   'codes',
   'tools',

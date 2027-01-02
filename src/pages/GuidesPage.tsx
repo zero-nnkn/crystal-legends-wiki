@@ -2,11 +2,12 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
 import { guides, visibleGuideCategories } from '../lib/data';
+import { GLOSSARY_TERMS } from '../data/glossary';
 import type { Guide, GuideBlock, GuideCategoryId } from '../lib/types';
 import { cx, normalizeText } from '../lib/utils';
 import { Breadcrumbs, EmptyState, PageHeader, SearchInput } from '../components/ui';
 import { GuideCategoryPill } from '../components/GuidePill';
-import { IconArrowRight, IconSearch } from '../components/Icons';
+import { IconArrowRight, IconBook, IconSearch } from '../components/Icons';
 
 function localizedPair(vi: string, en: string): string {
   return `${vi} ${en}`;
@@ -114,6 +115,39 @@ export function GuidesPage() {
         }
         description={t.guides.subtitle}
       />
+
+      <Link
+        to="/guides/glossary"
+        data-testid="guides-glossary-link"
+        className="panel group flex flex-col gap-3 border-amber/60 p-4 transition-colors hover:border-amber sm:flex-row sm:items-center sm:justify-between sm:p-5"
+      >
+        <span className="flex min-w-0 items-start gap-3">
+          <span
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber/55 bg-amberwash text-goldink"
+            aria-hidden="true"
+          >
+            <IconBook size={18} />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[10.5px] font-bold uppercase tracking-[0.08em] text-goldink">
+              {t.glossary.guideCardEyebrow}
+            </span>
+            <span className="mt-0.5 block text-[18px] font-extrabold leading-snug tracking-tight text-ink group-hover:text-tealdeep sm:text-[20px]">
+              {t.glossary.guideCardTitle}
+            </span>
+            <span className="mt-1 block max-w-[62ch] text-[13px] leading-relaxed text-muted">
+              {interpolate(t.glossary.guideCardDesc, { count: GLOSSARY_TERMS.length })}
+            </span>
+            <span className="mt-1.5 inline-flex items-center rounded-md border border-borderwarm/80 bg-cream/60 px-2 py-0.5 text-[11px] font-semibold text-inksoft">
+              {interpolate(t.glossary.guideCardMeta, { count: GLOSSARY_TERMS.length })}
+            </span>
+          </span>
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-teal/45 bg-tealwash/70 px-3 py-1.5 text-[12.5px] font-bold text-tealdeep transition-colors group-hover:bg-teal group-hover:text-ivory sm:self-center">
+          {t.glossary.guideCardCta}
+          <IconArrowRight size={13} />
+        </span>
+      </Link>
 
       {showFilters && (
         <div className="flex flex-col gap-3 pb-1 lg:flex-row lg:items-center lg:justify-between">

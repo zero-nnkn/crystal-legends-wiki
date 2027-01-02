@@ -15,6 +15,7 @@ import { assetUrl, cx, formatDate, formatNumber } from '../lib/utils';
 import { Breadcrumbs, EmptyState } from '../components/ui';
 import { ElementBadge } from '../components/ElementBadge';
 import { PromotionGear } from '../components/PromotionGear';
+import { RichSkillText } from '../components/RichSkillText';
 import { hasPromotionGear } from '../data/promotionGear';
 import {
   IconArrowLeft,
@@ -386,7 +387,7 @@ export function HeroDetailPage() {
                     <div className="mt-2.5 space-y-2">
                       {description.map((line, index) => (
                         <p key={index} className="text-[13.5px] leading-relaxed text-inksoft">
-                          {line}
+                          <RichSkillText text={line} />
                         </p>
                       ))}
                     </div>
@@ -403,7 +404,9 @@ export function HeroDetailPage() {
                             <span className="upgrade-chip">
                               {interpolate(t.hero.upgradeChip, { n: index + 1 })}
                             </span>
-                            <span className="min-w-0 text-[13px] leading-relaxed text-inksoft">{upgrade}</span>
+                            <span className="min-w-0 text-[13px] leading-relaxed text-inksoft">
+                              <RichSkillText text={upgrade} />
+                            </span>
                           </div>
                         ))}
                       </div>
@@ -512,7 +515,9 @@ export function HeroDetailPage() {
                     <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-solid text-[10px] font-extrabold tabular-nums text-onsolid">
                       {index + 1}
                     </span>
-                    <span className="min-w-0">{effect[lang]}</span>
+                    <span className="min-w-0">
+                      <RichSkillText text={effect[lang]} />
+                    </span>
                   </li>
                 ))}
               </ul>

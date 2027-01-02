@@ -8,11 +8,30 @@ import { HeroFilterBar } from '../components/Filters';
 import { HeroCard } from '../components/HeroCard';
 import { HERO_ELEMENTS } from '../components/ElementBadge';
 import { IconSwords } from '../components/Icons';
+import { RECENTLY_UPDATED_HERO_SLUGS } from '../data/recentHeroUpdates';
 
 const VALID_ATTRIBUTES = new Set<string>(['strength', 'agility', 'intelligence']);
 const VALID_ELEMENTS = new Set<string>(HERO_ELEMENTS);
 const VALID_POSITIONS = new Set<string>(HERO_POSITIONS);
 const VALID_STARS = new Set<string>(['1', '2', '3']);
+
+// TEMPORARY — "Recently Updated First" default sort. Delete this block and
+// import RECENTLY_UPDATED_HERO_SLUGS (src/data/recentHeroUpdates.ts) once all
+// 111 heroes have updated Promotion Gear.
+const RECENT_HERO_RANK = new Map(
+  RECENTLY_UPDATED_HERO_SLUGS.map((slug, index) => [slug, index]),
+);
+const heroesDefaultOrder = heroesOrdered
+  .map((hero, index) => ({ hero, index }))
+  .sort((a, b) => {
+    const aRank = RECENT_HERO_RANK.get(a.hero.slug);
+    const bRank = RECENT_HERO_RANK.get(b.hero.slug);
+    if (aRank !== undefined && bRank !== undefined) return aRank - bRank;
+    if (aRank !== undefined) return -1;
+    if (bRank !== undefined) return 1;
+    return a.index - b.index;
+  })
+  .map((entry) => entry.hero);
 
 export function HeroesPage() {
   const { t } = useI18n();
@@ -66,7 +85,7 @@ export function HeroesPage() {
 
   const filtered = useMemo(
     () =>
-      heroesOrdered.filter((hero) => {
+      heroesDefaultOrder.filter((hero) => {
         if (attributeFilter !== 'all' && hero.attribute !== attributeFilter) return false;
         if (elementFilter !== 'all' && hero.element !== elementFilter) return false;
         if (positionFilter !== 'all' && hero.position !== positionFilter) return false;
