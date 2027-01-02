@@ -398,13 +398,6 @@ export function HeroDetailPage() {
                   {tagLabel(tag, lang)}
                 </span>
               ))}
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/heroes" className="btn">
-                <IconArrowLeft size={14} />
-                {t.hero.back}
-              </Link>
-            </div>
           </div>
         </div>
       </header>
@@ -671,7 +664,7 @@ export function HeroDetailPage() {
 
       {hasPromotion && <PromotionGear hero={hero} />}
 
-      <nav className="grid grid-cols-2 gap-x-2.5 gap-y-3 border-t border-borderwarm/60 pt-4 text-[12.5px] sm:grid-cols-3 sm:items-center sm:gap-2">
+      <nav className="grid grid-cols-2 items-center gap-2 border-t border-borderwarm/60 pt-4 text-[12.5px]">
         {prevHero && (
           <Link
             to={`/heroes/${prevHero.slug}`}
@@ -686,19 +679,12 @@ export function HeroDetailPage() {
           <Link
             to={`/heroes/${nextHero.slug}`}
             data-testid="hero-footer-next"
-            className="btn col-start-2 row-start-1 w-full min-w-0 justify-end text-right sm:col-start-3 sm:w-auto sm:max-w-full sm:justify-self-end"
+            className="btn col-start-2 row-start-1 w-full min-w-0 justify-end text-right sm:w-auto sm:max-w-full sm:justify-self-end"
           >
             <span className="truncate">{nextHero.name}</span>
             <IconArrowRight size={14} className="shrink-0" />
           </Link>
         )}
-        <Link
-          to="/heroes"
-          data-testid="hero-footer-back"
-          className="col-span-2 col-start-1 row-start-2 inline-flex items-center justify-center gap-1 justify-self-center font-semibold text-muted transition hover:text-ink sm:col-span-1 sm:col-start-2 sm:row-start-1"
-        >
-          {t.hero.back}
-        </Link>
       </nav>
 
       {hero.cardArt &&
