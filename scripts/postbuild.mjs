@@ -78,6 +78,8 @@ const STATIC_ROUTES = [
   ...releaseSlugs.map((slug) => `releases/${slug}`),
   'heroes',
   ...heroSlugs.map((slug) => `heroes/${slug}`),
+  // Legacy / community alias for Sorcerer (Warlock) deep links.
+  'heroes/warlock',
   'gear',
   'tier-list',
   'tier-list/heroes',
