@@ -454,7 +454,7 @@ export function HeroDetailPage() {
                         className={cx(
                           'inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold',
                           tagKind === 'ultimate'
-                            ? 'border-amber/60 bg-amberwash text-goldink'
+                            ? 'border-[#DF5418]/60 bg-[#FFF0E8] text-[#C2410C] dark:border-[#F97316]/55 dark:bg-[#3A1C0E] dark:text-[#FDBA74]'
                             : tagKind === 'buff'
                               ? 'border-[#CCA954]/60 bg-[#FBF3DC]/75 text-[#8A6112] dark:border-[#E5C158]/50 dark:bg-[#332914] dark:text-[#F5D67A]'
                               : 'border-[#8B5CF6]/45 bg-[#F3EEFF]/80 text-[#6D28D9] dark:border-[#A78BFA]/45 dark:bg-[#241B38] dark:text-[#C4B5FD]',
