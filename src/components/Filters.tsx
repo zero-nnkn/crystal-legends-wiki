@@ -342,8 +342,8 @@ export function GearFilterBar({
           className={cx(
             'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12px] font-bold transition-colors',
             category === 'unique'
-              ? 'border-amber bg-amber text-[#2b1a0e] ring-2 ring-amber/30 shadow-[inset_0_1px_0_rgba(245,216,150,0.6)]'
-              : 'border-borderwarm bg-amber/15 text-goldink hover:border-amber hover:bg-amber/25',
+              ? 'border-[#DF6714] bg-[#DF6714] text-white ring-2 ring-[#DF6714]/30 shadow-[0_2px_8px_-3px_rgba(223,103,20,0.55)] dark:border-[#EE7621] dark:bg-[#EE7621] dark:text-[#1D0D03] dark:ring-[#EE7621]/30'
+              : 'border-[#DF6714]/45 bg-[#DF6714]/12 text-[#B84E0A] hover:border-[#DF6714] hover:bg-[#DF6714]/20 dark:border-[#EE7621]/45 dark:bg-[#EE7621]/14 dark:text-[#FDBA8C] dark:hover:border-[#EE7621] dark:hover:bg-[#EE7621]/24',
           )}
         >
           <IconCrown size={15} />
@@ -359,8 +359,8 @@ export function GearFilterBar({
           className={cx(
             'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12px] font-bold transition-colors',
             category === 'common'
-              ? 'border-borderwarm bg-paper text-ink ring-2 ring-borderwarm/50 shadow-[0_2px_8px_-4px_rgba(58,38,22,0.4)]'
-              : 'border-borderwarm/70 bg-transparent text-muted hover:border-borderwarm hover:bg-soft',
+              ? 'border-[#B6913B] bg-[#B6913B] text-white ring-2 ring-[#B6913B]/30 shadow-[0_2px_8px_-3px_rgba(182,145,59,0.55)] dark:border-[#CCA954] dark:bg-[#CCA954] dark:text-[#1F1605] dark:ring-[#CCA954]/30'
+              : 'border-[#B6913B]/45 bg-[#B6913B]/12 text-[#7A5B14] hover:border-[#B6913B] hover:bg-[#B6913B]/20 dark:border-[#CCA954]/45 dark:bg-[#CCA954]/14 dark:text-[#E7CA7E] dark:hover:border-[#CCA954] dark:hover:bg-[#CCA954]/24',
           )}
         >
           <IconGem size={15} />
