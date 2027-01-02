@@ -453,9 +453,9 @@ export async function renderTierListPosterToCanvas(
             ctx.lineJoin = 'round';
             ctx.lineWidth = 2.6;
             ctx.strokeStyle = 'rgba(32, 16, 4, 0.9)';
-            ctx.strokeText(starsStr, tileX + tileWidth / 2, tileY + tileHeight - 3);
+            ctx.strokeText(starsStr, tileX + tileWidth / 2, tileY + tileHeight - 1);
             ctx.fillStyle = '#FFE259';
-            ctx.fillText(starsStr, tileX + tileWidth / 2, tileY + tileHeight - 3);
+            ctx.fillText(starsStr, tileX + tileWidth / 2, tileY + tileHeight - 1);
           }
           ctx.restore();
           roundedRectPath(ctx, tileX, tileY, tileWidth, tileHeight, 10);
