@@ -84,26 +84,20 @@ const NUMBER_FIELDS: Array<{
 const CRYPT_LV20_COINS = 19200;
 const CRYPT_LV25_COINS = 28800;
 
-type CryptHero1Level = 'lv20' | 'lv25';
-type CryptHero2Level = 'none' | 'lv20' | 'lv25';
+type CryptHeroLevel = 'lv20' | 'lv25';
 
-const CRYPT_HERO1_LEVELS: readonly CryptHero1Level[] = ['lv20', 'lv25'];
-const CRYPT_HERO2_LEVELS: readonly CryptHero2Level[] = ['none', 'lv20', 'lv25'];
-const CRYPT_HERO1_COINS: Record<CryptHero1Level, number> = {
-  lv20: CRYPT_LV20_COINS,
-  lv25: CRYPT_LV25_COINS,
-};
-const CRYPT_HERO2_COINS: Record<CryptHero2Level, number> = {
-  none: 0,
+const CRYPT_HERO_LEVELS: readonly CryptHeroLevel[] = ['lv20', 'lv25'];
+const CRYPT_HERO_COINS: Record<CryptHeroLevel, number> = {
   lv20: CRYPT_LV20_COINS,
   lv25: CRYPT_LV25_COINS,
 };
 
 function cryptPresetForCoins(
   targetCoins: number,
-): { hero1: CryptHero1Level; hero2: CryptHero2Level } | null {
-  if (targetCoins === CRYPT_LV20_COINS) return { hero1: 'lv20', hero2: 'none' };
-  if (targetCoins === CRYPT_LV25_COINS) return { hero1: 'lv25', hero2: 'none' };
+): { hero1: CryptHeroLevel | null; hero2: CryptHeroLevel | null } | null {
+  if (targetCoins === 0) return { hero1: null, hero2: null };
+  if (targetCoins === CRYPT_LV20_COINS) return { hero1: 'lv20', hero2: null };
+  if (targetCoins === CRYPT_LV25_COINS) return { hero1: 'lv25', hero2: null };
   if (targetCoins === CRYPT_LV20_COINS * 2) return { hero1: 'lv20', hero2: 'lv20' };
   if (targetCoins === CRYPT_LV20_COINS + CRYPT_LV25_COINS) {
     return { hero1: 'lv20', hero2: 'lv25' };
@@ -181,11 +175,11 @@ function CryptStaminaTool() {
   const [targetMode, setTargetMode] = useState<'preset' | 'custom'>(() =>
     cryptPresetForCoins(inputs.targetCoins) ? 'preset' : 'custom',
   );
-  const [hero1Level, setHero1Level] = useState<CryptHero1Level>(
+  const [hero1Level, setHero1Level] = useState<CryptHeroLevel | null>(
     () => cryptPresetForCoins(inputs.targetCoins)?.hero1 ?? 'lv20',
   );
-  const [hero2Level, setHero2Level] = useState<CryptHero2Level>(
-    () => cryptPresetForCoins(inputs.targetCoins)?.hero2 ?? 'none',
+  const [hero2Level, setHero2Level] = useState<CryptHeroLevel | null>(
+    () => cryptPresetForCoins(inputs.targetCoins)?.hero2 ?? null,
   );
   const [defaultsOpen, setDefaultsOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -215,31 +209,37 @@ function CryptStaminaTool() {
     setInputs(next);
     setTargetMode('preset');
     setHero1Level('lv20');
-    setHero2Level('none');
+    setHero2Level(null);
     saveCryptInputs(next);
     setDefaultsOpen(false);
     setDetailsOpen(false);
   };
 
-  const applyHeroTarget = (nextHero1: CryptHero1Level, nextHero2: CryptHero2Level) => {
+  const applyHeroTarget = (nextHero1: CryptHeroLevel | null, nextHero2: CryptHeroLevel | null) => {
     setHero1Level(nextHero1);
     setHero2Level(nextHero2);
     setTargetMode('preset');
-    setField('targetCoins', CRYPT_HERO1_COINS[nextHero1] + CRYPT_HERO2_COINS[nextHero2]);
+    const sum =
+      (nextHero1 ? CRYPT_HERO_COINS[nextHero1] : 0) +
+      (nextHero2 ? CRYPT_HERO_COINS[nextHero2] : 0);
+    setField('targetCoins', sum);
   };
 
-  const handleSelectHero1 = (level: CryptHero1Level) => {
-    applyHeroTarget(level, hero2Level);
+  const handleSelectHero1 = (level: CryptHeroLevel) => {
+    applyHeroTarget(hero1Level === level ? null : level, hero2Level);
   };
 
-  const handleSelectHero2 = (level: CryptHero2Level) => {
-    applyHeroTarget(hero1Level, level);
+  const handleSelectHero2 = (level: CryptHeroLevel) => {
+    applyHeroTarget(hero1Level, hero2Level === level ? null : level);
   };
 
   const handleToggleCustom = () => {
     if (targetMode === 'custom') {
       setTargetMode('preset');
-      setField('targetCoins', CRYPT_HERO1_COINS[hero1Level] + CRYPT_HERO2_COINS[hero2Level]);
+      const sum =
+        (hero1Level ? CRYPT_HERO_COINS[hero1Level] : 0) +
+        (hero2Level ? CRYPT_HERO_COINS[hero2Level] : 0);
+      setField('targetCoins', sum);
     } else {
       focusTargetRef.current = true;
       setTargetMode('custom');
@@ -377,7 +377,7 @@ function CryptStaminaTool() {
                       aria-label={t.tools.hero1GroupLabel}
                       className="grid grid-cols-2 gap-1.5"
                     >
-                      {CRYPT_HERO1_LEVELS.map((level) => {
+                      {CRYPT_HERO_LEVELS.map((level) => {
                         const active = hero1Level === level;
                         return (
                           <button
@@ -402,7 +402,7 @@ function CryptStaminaTool() {
                                 active ? 'text-ink/70' : 'text-muted',
                               )}
                             >
-                              ({formatNumber(CRYPT_HERO1_COINS[level], lang)})
+                              ({formatNumber(CRYPT_HERO_COINS[level], lang)})
                             </span>
                           </button>
                         );
@@ -417,11 +417,11 @@ function CryptStaminaTool() {
                     <div
                       role="group"
                       aria-label={t.tools.hero2GroupLabel}
-                      className="grid grid-cols-3 gap-1.5"
+                      className="grid grid-cols-2 gap-1.5"
                     >
-                      {CRYPT_HERO2_LEVELS.map((level) => {
+                      {CRYPT_HERO_LEVELS.map((level) => {
                         const active = hero2Level === level;
-                        const coins = CRYPT_HERO2_COINS[level];
+                        const coins = CRYPT_HERO_COINS[level];
                         return (
                           <button
                             key={level}
@@ -437,21 +437,16 @@ function CryptStaminaTool() {
                             )}
                           >
                             <span className="text-[11.5px] font-extrabold leading-tight sm:text-[12px]">
-                              {level === 'none' ? t.tools.hero2None : heroLevelLabel[level]}
+                              {heroLevelLabel[level]}
+                            </span>{' '}
+                            <span
+                              className={cx(
+                                'text-[9.5px] font-bold leading-tight sm:text-[10px]',
+                                active ? 'text-ink/70' : 'text-muted',
+                              )}
+                            >
+                              ({formatNumber(coins, lang)})
                             </span>
-                            {level !== 'none' && (
-                              <>
-                                {' '}
-                                <span
-                                  className={cx(
-                                    'text-[9.5px] font-bold leading-tight sm:text-[10px]',
-                                    active ? 'text-ink/70' : 'text-muted',
-                                  )}
-                                >
-                                  (+{formatNumber(coins, lang)})
-                                </span>
-                              </>
-                            )}
                           </button>
                         );
                       })}
