@@ -556,21 +556,13 @@ export function HeroDetailPage() {
               </h2>
               <p className="mt-1 text-[13px] text-muted">{t.hero.awakeningSub}</p>
             </div>
-            {awakening.upcoming ? (
+            {awakening.upcoming && (
               <span
                 data-testid="hero-awakening-upcoming"
                 className="inline-flex items-center gap-1.5 rounded-md border border-teal/45 bg-tealwash/70 px-2.5 py-1 text-[11px] font-bold leading-tight text-tealdeep"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
                 {interpolate(t.hero.awakeningUpcoming, { date: awakeningDateText })}
-              </span>
-            ) : (
-              <span
-                data-testid="hero-awakening-live"
-                className="inline-flex items-center gap-1.5 rounded-md border border-amber/55 bg-amberwash/75 px-2.5 py-1 text-[11px] font-extrabold leading-tight text-goldink"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" />
-                {t.hero.awakeningLive}
               </span>
             )}
           </div>
