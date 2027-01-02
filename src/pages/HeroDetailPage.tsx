@@ -281,30 +281,12 @@ export function HeroDetailPage() {
                 role="img"
                 aria-label={starsLabel}
                 title={starsLabel}
-                className="mt-2.5 flex select-none items-center justify-center gap-1.5"
+                className="mt-2.5 flex select-none items-center justify-center gap-1.5 text-[22px] leading-none text-amber drop-shadow-[0_1px_2px_rgba(58,38,22,0.22)] sm:text-[24px]"
               >
                 {Array.from({ length: starsCount }).map((_, index) => (
-                  <svg
-                    key={index}
-                    aria-hidden="true"
-                    viewBox="0 0 28 28"
-                    className="h-[24px] w-[24px] drop-shadow-[0_2px_3px_rgba(120,53,15,0.45)] sm:h-[26px] sm:w-[26px]"
-                  >
-                    <defs>
-                      <linearGradient id={`hero-star-fill-${index}`} x1="50%" y1="0%" x2="50%" y2="100%">
-                        <stop offset="0%" stopColor="#FFFBE0" />
-                        <stop offset="48%" stopColor="#FFE15A" />
-                        <stop offset="100%" stopColor="#F5A623" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M14 2.4l3.35 6.8 7.5 1.08-5.42 5.29 1.28 7.47L14 19.51l-6.71 3.53 1.28-7.47-5.42-5.29 7.5-1.08L14 2.4z"
-                      fill={`url(#hero-star-fill-${index})`}
-                      stroke="#B85A0A"
-                      strokeWidth="1.75"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <span key={index} aria-hidden="true">
+                    ★
+                  </span>
                 ))}
               </div>
             )}
