@@ -84,15 +84,6 @@ function formatAwakeningDate(iso: string, lang: 'vi' | 'en'): string {
   });
 }
 
-function skillTagLabel(tag: string, t: Copy): string {
-  const norm = tag.trim().toLowerCase();
-  if (!norm) return '';
-  if (norm === 'ultimate') return t.hero.ultimate;
-  if (norm === 'bị động' || norm === 'passive') return t.hero.passive;
-  if (norm === 'aura' || norm === 'hào quang') return t.hero.aura;
-  return tag;
-}
-
 function HeroNotFound({ t }: { t: Copy }) {
   return (
     <div className="space-y-4">
@@ -414,8 +405,7 @@ export function HeroDetailPage() {
         ) : (
           <div className="space-y-3">
             {hero.skills.map((skill) => {
-              const isUltimate = skill.tag.trim().toLowerCase() === 'ultimate';
-              const tagLabelText = skillTagLabel(skill.tag, t);
+              const isUltimate = skill.slot === 1;
               const displayName = skillName(skill, lang);
               const description = skillDescription(skill, lang);
               const upgrades = skillUpgrades(skill, lang);
@@ -442,16 +432,9 @@ export function HeroDetailPage() {
                     <span className="text-[11.5px] font-semibold text-muted">
                       {interpolate(t.hero.skillLabel, { n: skill.slot })}
                     </span>
-                    {tagLabelText && (
-                      <span
-                        className={cx(
-                          'inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold',
-                          isUltimate
-                            ? 'border-amber/60 bg-amberwash text-goldink'
-                            : 'border-borderwarm bg-paper text-inksoft',
-                        )}
-                      >
-                        {tagLabelText}
+                    {isUltimate && (
+                      <span className="inline-flex items-center rounded-md border border-amber/60 bg-amberwash px-2 py-0.5 text-[11px] font-bold text-goldink">
+                        {t.hero.ultimate}
                       </span>
                     )}
                   </div>
