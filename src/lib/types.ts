@@ -21,6 +21,8 @@ export interface Skill {
   slot: number;
   /** e.g. "Ultimate", "Bị động", "Aura", "Hào quang" (may be empty). */
   tag: string;
+  /** Repo-relative icon path such as "images/skills/dome-1.jpg". */
+  icon?: string;
   /** Vietnamese skill name. */
   name: string;
   /** English skill name. */
@@ -57,6 +59,8 @@ export type AwakeningStatKey =
 
 export interface HeroAwakening {
   name: LocalizedText;
+  /** Repo-relative Awakening item icon path such as "images/awaken/dome.jpg". */
+  icon?: string;
   level: number;
   upcoming?: boolean;
   /** YYYY-MM-DD date when the awakening arrives (e.g. Morphling release). */

@@ -278,6 +278,84 @@ const EXPECTED_ELEMENT_SLUGS = {
   ],
 };
 const EXPECTED_NULL_ELEMENT_SLUGS = ['enchanter', 'morphling'];
+// 45 heroes visited in the 15m53s Crystal Legends Global video, with all four
+// skill icons + official Lvl 80 Details (and ①②③ upgrades) extracted from it.
+const VIDEO_SKILL_HERO_SLUGS = [
+  'phantom-assassin',
+  'sorcerer',
+  'dark-prophet',
+  'frost-dragon',
+  'centaur',
+  'icy',
+  'vulcano',
+  'white-tiger',
+  'chaos-knight',
+  'spectre',
+  'doomsday-envoy',
+  'apespear',
+  'sanguine',
+  'undead-lord',
+  'electric-soul',
+  'swordmaster',
+  'dark-raven',
+  'swiftwind',
+  'grim',
+  'dark-knight',
+  'sand-lord',
+  'sorceress-dragon',
+  'nemesis',
+  'versatile-knight',
+  'shadow',
+  'slaughterflower',
+  'gemini',
+  'selena',
+  'storm-mage',
+  'captain',
+  'voodoo-doctor',
+  'void-nemesis',
+  'necromancer',
+  'serpent',
+  'bounty-hunter',
+  'dark-savant',
+  'dome',
+  'lich-queen',
+  'phoenix',
+  'shadow-fiend',
+  'mammoth',
+  'medusa',
+  'storm-bear',
+  'lil-deer',
+  'queen-of-pain',
+];
+// 24 live-awakened heroes whose Awaken tab was shown in the video.
+const VIDEO_AWAKEN_ICON_SLUGS = [
+  'phantom-assassin',
+  'sorcerer',
+  'dark-prophet',
+  'centaur',
+  'icy',
+  'vulcano',
+  'white-tiger',
+  'apespear',
+  'undead-lord',
+  'electric-soul',
+  'swordmaster',
+  'dark-raven',
+  'swiftwind',
+  'dark-knight',
+  'nemesis',
+  'shadow',
+  'slaughterflower',
+  'selena',
+  'captain',
+  'voodoo-doctor',
+  'phoenix',
+  'shadow-fiend',
+  'storm-bear',
+  'queen-of-pain',
+];
+const SKILL_ICON_SIZE = 112;
+const AWAKEN_ICON_SIZE = 128;
 const EXPECTED_ELEMENT_OVERRIDES = {
   alchemist: 'fire',
   'beast-king': 'fire',
@@ -474,25 +552,25 @@ const EXPECTED_GUIDE_CATEGORIES = ['newbie', 'modes', 'achievements', 'progressi
 const EXPECTED_AWAKENING_HEROES = {
   'doomsday-envoy': { vi: "Phán Quyết Hỏa Viêm", en: "Blazing Judgment", upcoming: true, releaseDate: '2027-01-04' },
   'zeus': { vi: "Quyền Năng Thần Sấm", en: "Power of Thunder", upcoming: true, releaseDate: '2027-01-04' },
-  'slaughterflower': { vi: "Rìu Xé Hồn", en: "Soul Splitter Axe", upcoming: false },
+  'slaughterflower': { vi: "Rìu Xé Hồn", en: "Soulrend Axe", upcoming: false },
   'little': { vi: "Gậy Hồi Âm", en: "Echo Staff", upcoming: false },
   'axe-monarch': { vi: "Rìu Xẻ Núi", en: "Mountain Splitter Axe", upcoming: false },
   'divine-bull': { vi: "Đại Địa Chi Chùy", en: "Earthshaker Hammer", upcoming: false },
-  'selena': { vi: "Vòng Trăng Bạc", en: "Silver Moon Ring", upcoming: false },
-  'swordmaster': { vi: "Nanh Lửa", en: "Flame Fang", upcoming: false },
-  'sorcerer': { vi: "Gậy Phép Tà Niệm", en: "Staff of Malevolence", upcoming: false },
-  'queen-of-pain': { vi: "Đoản Đao Đau Đớn", en: "Dagger of Pain", upcoming: false },
-  'dark-knight': { vi: "Nỗi Đau Băng Giá", en: "Frozen Pain", upcoming: false },
-  'storm-bear': { vi: "Vuốt Ánh Kim", en: "Golden Gleam Claw", upcoming: false },
-  'nemesis': { vi: "Thương Chiến Thần", en: "War God Spear", upcoming: false },
-  'shadow-fiend': { vi: "Sừng Ảnh Ma", en: "Demon Shadow Horn", upcoming: false },
-  'apespear': { vi: "Thương Hầu Vương", en: "Monkey King Spear", upcoming: false },
-  'undead-lord': { vi: "Khóa Trấn Hồn", en: "Soul Suppressing Lock", upcoming: false },
-  'dark-raven': { vi: "Trượng Trói Hồn", en: "Soul Binding Staff", upcoming: false },
+  'selena': { vi: "Luân Xa Ánh Trăng", en: "Luna Chakram", upcoming: false },
+  'swordmaster': { vi: "Nanh Lửa", en: "Fiery Fang", upcoming: false },
+  'sorcerer': { vi: "Trượng Ác Ý", en: "Staff of Malice", upcoming: false },
+  'queen-of-pain': { vi: "Đoản Đao Nhức Nhối", en: "Sore Dagger", upcoming: false },
+  'dark-knight': { vi: "Băng Hống", en: "Glacier Wail", upcoming: false },
+  'storm-bear': { vi: "Vuốt Ánh Kim", en: "Auric Claw", upcoming: false },
+  'nemesis': { vi: "Thương Chiến Thần", en: "Mars Lance", upcoming: false },
+  'shadow-fiend': { vi: "Sừng Ma Ảnh", en: "Shadow Fiend Horn", upcoming: false },
+  'apespear': { vi: "Thương Hầu Vương", en: "Monkey King's Spear", upcoming: false },
+  'undead-lord': { vi: "Khóa Hồn", en: "Soulbinder", upcoming: false },
+  'dark-raven': { vi: "Trượng Trói Hồn", en: "Staff of Soulbinding", upcoming: false },
   'enchantress': { vi: "Tinh Xoáy", en: "Star Swirl", upcoming: false },
-  'voodoo-doctor': { vi: "Trượng Bí Dược", en: "Mystic Potion Staff", upcoming: false },
+  'voodoo-doctor': { vi: "Trượng Tiên Dược", en: "Elixir Staff", upcoming: false },
   'medusa': { vi: "Cung Rắn Hoàng Kim", en: "Golden Serpent Bow", upcoming: false },
-  'phoenix': { vi: "Kim Quan Bất Diệt", en: "Immortal Golden Crown", upcoming: false },
+  'phoenix': { vi: "Vương Miện Bất Diệt", en: "Undying Crown", upcoming: false },
   'mageblade': { vi: "Khắc Tinh Pháp Sư", en: "Mage Bane", upcoming: false },
   'demon-warlock': { vi: "Pháp Trượng Vịt Đen", en: "Black Duck Staff", upcoming: false },
   'lil-naga': { vi: "Lưỡi Dao Hải Thần", en: "Sea God’s Blade", upcoming: false },
@@ -500,18 +578,18 @@ const EXPECTED_AWAKENING_HEROES = {
   'blue-pudge': { vi: "Huỳnh Quang Trí Tuệ", en: "Luminescent Wisdom", upcoming: false },
   'silencer': { vi: "Lưỡi Dao Vô Ngôn", en: "Silent Blade", upcoming: false },
   'brewmaster': { vi: "Nét Bút Thần", en: "Divine Brush", upcoming: false },
-  'icy': { vi: "Quyền Trượng Hoàng Kim", en: "Golden Scepter", upcoming: false },
-  'captain': { vi: "Đao Chém Chiến Hạm", en: "Warship Cleaver", upcoming: false },
+  'icy': { vi: "Trượng Hoàng Kim", en: "Golden Staff", upcoming: false },
+  'captain': { vi: "Đao Chém Chiến Hạm", en: "Shipbreaker Blade", upcoming: false },
   'shadow': { vi: "Trường Cung Du Hiệp", en: "Ranger Longbow", upcoming: false },
-  'dark-prophet': { vi: "Lời Thì Thầm Cõi Chết", en: "Whispers of the Dead", upcoming: false },
-  'vulcano': { vi: "Quạt Ráng Chiều", en: "Sunset Fan", upcoming: false },
-  'white-tiger': { vi: "Cung Lướt Gió", en: "Windstride Bow", upcoming: false },
-  'centaur': { vi: "Rìu Xẻ Đất", en: "Earth Splitter Axe", upcoming: false },
+  'dark-prophet': { vi: "Lời Thì Thầm Địa Ngục", en: "Hellwhisper", upcoming: false },
+  'vulcano': { vi: "Quạt Lửa", en: "Fiery Fan", upcoming: false },
+  'white-tiger': { vi: "Cuồng Phong", en: "Stormwind", upcoming: false },
+  'centaur': { vi: "Rìu Xẻ Đất", en: "Earthshatter Axe", upcoming: false },
   'swiftwind': { vi: "Cung Đại Bàng", en: "Eagle Bow", upcoming: false },
-  'electric-soul': { vi: "Tia Chớp", en: "Lightning Bolt", upcoming: false },
+  'electric-soul': { vi: "Tia Chớp", en: "Thunderbolt", upcoming: false },
   'sniper': { vi: "Súng Huyền Thoại", en: "Legendary Gun", upcoming: false },
   'venom-dragon': { vi: "Cánh Kịch Độc", en: "Venomous Wings", upcoming: false },
-  'phantom-assassin': { vi: "Liệt Ảnh Song Phong", en: "Fierce Shadow Twin Blades", upcoming: false },
+  'phantom-assassin': { vi: "Song Ảnh Đao", en: "Dual Shadowblades", upcoming: false },
 };
 const EXPECTED_UNSPOILED_UPCOMING_AWAKENING_SLUGS = [
   'lil-deer',
@@ -1790,6 +1868,7 @@ for (const hero of heroes) {
     );
   }
   check(!VI_DIACRITIC_RE.test(hero.name), `hero proper name must stay English: ${hero.name}`);
+  const hasVideoSkillIcons = VIDEO_SKILL_HERO_SLUGS.includes(hero.slug);
   for (const skill of hero.skills) {
     check(Boolean(skill.nameEn), `missing English skill name on ${hero.name}: ${skill.name}`);
     check(
@@ -1805,6 +1884,24 @@ for (const hero of heroes) {
       check(
         !VI_DIACRITIC_RE.test(line || ''),
         `Vietnamese text leaked into English skill on ${hero.name}: ${line}`,
+      );
+    }
+    if (hasVideoSkillIcons) {
+      const iconPath = `images/skills/${hero.slug}-${skill.slot}.jpg`;
+      check(
+        skill.icon === iconPath,
+        `hero ${hero.slug} skill ${skill.slot}: expected icon ${iconPath}, found ${skill.icon}`,
+      );
+      check(await fileOk(iconPath), `hero ${hero.slug} skill ${skill.slot}: missing icon file ${iconPath}`);
+      const dims = await jpegDimensions(iconPath);
+      check(
+        dims?.width === SKILL_ICON_SIZE && dims?.height === SKILL_ICON_SIZE,
+        `hero ${hero.slug} skill ${skill.slot}: icon must be ${SKILL_ICON_SIZE}x${SKILL_ICON_SIZE} JPEG, found ${dims?.width}x${dims?.height}`,
+      );
+    } else {
+      check(
+        skill.icon === undefined,
+        `hero ${hero.slug} skill ${skill.slot}: unexpected icon for hero not extracted from the video`,
       );
     }
   }
@@ -1966,21 +2063,77 @@ for (const [slug, expected] of Object.entries(EXPECTED_AWAKENING_HEROES)) {
     check(
       viEffects.includes('30% Công vật lý') &&
         viEffects.includes('6 giây') &&
-        viEffects.includes('3 lần siêu né tránh') &&
-        viEffects.includes('100 điểm Năng lượng') &&
-        viEffects.includes('chắc chắn bạo kích'),
-      'heroes/phantom-assassin: Awakening VI effects must include the verified Notion values',
+        viEffects.includes('3 lần Siêu Né') &&
+        viEffects.includes('100 Năng lượng') &&
+        viEffects.includes('Chí mạng'),
+      'heroes/phantom-assassin: Awakening VI effects must include the verified video values',
     );
     check(
-      enEffects.includes('30% Physical Attack') &&
-        enEffects.includes('6 seconds') &&
-        enEffects.includes('3 Enhanced Dodges') &&
-        enEffects.includes('100 points of Energy') &&
-        enEffects.includes('guaranteed critical hits'),
-      'heroes/phantom-assassin: Awakening EN effects must include the verified Notion values',
+      enEffects.includes('30% Physical ATK') &&
+        enEffects.includes('6s') &&
+        enEffects.includes('3 Super Dodges') &&
+        enEffects.includes('100 Energy') &&
+        enEffects.includes('result in a Crit'),
+      'heroes/phantom-assassin: Awakening EN effects must include the verified video values',
     );
   }
 }
+
+// ---- Video-extracted Awakening icons (live Awaken tabs shown in video) -----
+for (const hero of heroes) {
+  const hasAwakenIcon = VIDEO_AWAKEN_ICON_SLUGS.includes(hero.slug);
+  if (hasAwakenIcon) {
+    const iconPath = `images/awaken/${hero.slug}.jpg`;
+    check(
+      Boolean(hero.awakening) && hero.awakening?.upcoming === false,
+      `hero ${hero.slug}: Awakening icon requires a live Awakening`,
+    );
+    check(
+      hero.awakening?.icon === iconPath,
+      `hero ${hero.slug}: expected Awakening icon ${iconPath}, found ${hero.awakening?.icon}`,
+    );
+    check(await fileOk(iconPath), `hero ${hero.slug}: missing Awakening icon file ${iconPath}`);
+    const dims = await jpegDimensions(iconPath);
+    check(
+      dims?.width === AWAKEN_ICON_SIZE && dims?.height === AWAKEN_ICON_SIZE,
+      `hero ${hero.slug}: Awakening icon must be ${AWAKEN_ICON_SIZE}x${AWAKEN_ICON_SIZE} JPEG, found ${dims?.width}x${dims?.height}`,
+    );
+  } else if (hero.awakening) {
+    check(
+      hero.awakening.icon === undefined,
+      `hero ${hero.slug}: unexpected Awakening icon (Awaken tab not shown in video)`,
+    );
+  }
+}
+for (const slug of VIDEO_SKILL_HERO_SLUGS) {
+  check(heroes.some((hero) => hero.slug === slug), `video skill icon hero missing from heroes.json: ${slug}`);
+}
+for (const slug of VIDEO_AWAKEN_ICON_SLUGS) {
+  check(
+    VIDEO_SKILL_HERO_SLUGS.includes(slug),
+    `video awakening icon hero must also be a skill-extracted hero: ${slug}`,
+  );
+}
+const expectedSkillIconFiles = new Set(
+  VIDEO_SKILL_HERO_SLUGS.flatMap((slug) => [1, 2, 3, 4].map((slot) => `${slug}-${slot}.jpg`)),
+);
+const actualSkillIconFiles = (await fs.readdir(path.join(IMAGES_DIR, 'skills')).catch(() => []))
+  .filter((file) => file.endsWith('.jpg'))
+  .sort();
+check(
+  actualSkillIconFiles.length === expectedSkillIconFiles.size &&
+    actualSkillIconFiles.every((file) => expectedSkillIconFiles.has(file)),
+  `public/images/skills must contain exactly ${expectedSkillIconFiles.size} extracted skill icons, found ${actualSkillIconFiles.length}`,
+);
+const expectedAwakenIconFiles = new Set(VIDEO_AWAKEN_ICON_SLUGS.map((slug) => `${slug}.jpg`));
+const actualAwakenIconFiles = (await fs.readdir(path.join(IMAGES_DIR, 'awaken')).catch(() => []))
+  .filter((file) => file.endsWith('.jpg'))
+  .sort();
+check(
+  actualAwakenIconFiles.length === expectedAwakenIconFiles.size &&
+    actualAwakenIconFiles.every((file) => expectedAwakenIconFiles.has(file)),
+  `public/images/awaken must contain exactly ${expectedAwakenIconFiles.size} extracted Awakening icons, found ${actualAwakenIconFiles.length}`,
+);
 
 // ---- Hero position & initial stars ---------------------------------------
 const VALID_POSITIONS = ['front', 'mid', 'back'];

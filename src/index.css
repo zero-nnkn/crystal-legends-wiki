@@ -704,6 +704,13 @@ html.dark {
     line-height: 1.35;
   }
 
+  .upgrade-chip--circled {
+    min-width: 1.9rem;
+    padding: 0.14rem 0.34rem;
+    font-size: 0.95rem;
+    line-height: 1.05;
+  }
+
   .section-anchor {
     scroll-margin-top: 7rem;
   }

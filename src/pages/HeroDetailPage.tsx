@@ -391,7 +391,31 @@ export function HeroDetailPage() {
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-2 text-lg font-extrabold tracking-tight text-ink sm:text-xl">{displayName}</h3>
+                  <div className="mt-2 flex items-center gap-3">
+                    {skill.icon ? (
+                      <img
+                        src={assetUrl(skill.icon)}
+                        alt=""
+                        width={52}
+                        height={52}
+                        loading="lazy"
+                        decoding="async"
+                        data-testid="skill-icon"
+                        className="h-[52px] w-[52px] shrink-0 rounded-lg border border-amber/45 bg-[#241c14] object-cover shadow-[0_2px_8px_-3px_rgba(21,13,7,0.65)]"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        data-testid="skill-icon-fallback"
+                        className="inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-lg border border-borderwarm bg-cream text-[13px] font-extrabold text-inksoft"
+                      >
+                        S{skill.slot}
+                      </span>
+                    )}
+                    <h3 className="min-w-0 text-lg font-extrabold leading-tight tracking-tight text-ink sm:text-xl">
+                      {displayName}
+                    </h3>
+                  </div>
 
                   {description.length > 0 && (
                     <div className="mt-2.5 space-y-2">
@@ -411,8 +435,13 @@ export function HeroDetailPage() {
                       <div className="space-y-1.5">
                         {upgrades.map((upgrade, index) => (
                           <div key={index} className="upgrade-row">
-                            <span className="upgrade-chip">
-                              {interpolate(t.hero.upgradeChip, { n: index + 1 })}
+                            <span
+                              className="upgrade-chip upgrade-chip--circled"
+                              title={interpolate(t.hero.upgradeChip, { n: index + 1 })}
+                              aria-label={interpolate(t.hero.upgradeChip, { n: index + 1 })}
+                              data-testid="skill-upgrade-milestone"
+                            >
+                              {['①', '②', '③'][index] ?? index + 1}
                             </span>
                             <span className="min-w-0 text-[13px] leading-relaxed text-inksoft">
                               <RichSkillText text={upgrade} />
@@ -464,12 +493,25 @@ export function HeroDetailPage() {
 
           <article className="panel overflow-hidden p-4 sm:p-5">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber/55 bg-amberwash/70 text-goldink"
-                aria-hidden="true"
-              >
-                <IconSparkles size={17} />
-              </span>
+              {awakening.icon ? (
+                <img
+                  src={assetUrl(awakening.icon)}
+                  alt=""
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  decoding="async"
+                  data-testid="awaken-icon"
+                  className="h-12 w-12 shrink-0 rounded-lg border border-amber/55 bg-[#162230] object-cover shadow-[0_2px_8px_-3px_rgba(21,13,7,0.65)]"
+                />
+              ) : (
+                <span
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber/55 bg-amberwash/70 text-goldink"
+                  aria-hidden="true"
+                >
+                  <IconSparkles size={17} />
+                </span>
+              )}
               <div className="min-w-0">
                 <h3 className="text-lg font-extrabold leading-tight tracking-tight text-ink sm:text-xl">
                   {awakening.name[lang]}
