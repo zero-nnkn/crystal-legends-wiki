@@ -27,7 +27,6 @@ import {
   IconArrowLeft,
   IconArrowRight,
   IconSparkles,
-  IconSearch,
   IconSwords,
   IconX,
 } from '../components/Icons';
@@ -267,25 +266,14 @@ export function HeroDetailPage() {
               />
               <span className="portrait-badge portrait-badge--o2 left-2 right-auto top-2">{t.card.o2}</span>
               {hero.cardArt && (
-                <>
-                  <button
-                    type="button"
-                    data-testid="hero-detail-portrait-open"
-                    aria-label={interpolate(t.hero.cardArt.openAria, { name: hero.name })}
-                    onClick={() => setArtOpen(true)}
-                    className="absolute inset-0 z-[1] cursor-zoom-in bg-transparent"
-                  />
-                  <button
-                    type="button"
-                    data-testid="hero-card-art-trigger"
-                    aria-label={interpolate(t.hero.cardArt.openAria, { name: hero.name })}
-                    onClick={() => setArtOpen(true)}
-                    className="absolute bottom-2 right-2 z-10 inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-white/25 bg-[#17212B]/88 px-2.5 py-1 text-[11px] font-bold leading-none text-[#FAF6EE] shadow-[0_2px_8px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-colors hover:bg-[#17212B] hover:text-[#F5C56B]"
-                  >
-                    <IconSearch size={12} />
-                    {t.hero.cardArt.open}
-                  </button>
-                </>
+                <button
+                  type="button"
+                  data-testid="hero-detail-portrait-open"
+                  aria-label={interpolate(t.hero.cardArt.openAria, { name: hero.name })}
+                  title={interpolate(t.hero.cardArt.openAria, { name: hero.name })}
+                  onClick={() => setArtOpen(true)}
+                  className="absolute inset-0 z-[1] cursor-zoom-in bg-transparent"
+                />
               )}
             </div>
             {starsCount > 0 && (
