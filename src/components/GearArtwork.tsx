@@ -38,7 +38,7 @@ export function GearCategoryBadge({
 
 /**
  * Shared landscape Gear artwork frame: always aspect-[16/10] with object-cover
- * and the top-left Unique/Common pill, so no Gear artwork ever letterboxes.
+ * and an optional top-left Unique/Common pill, so no Gear artwork ever letterboxes.
  */
 export function GearArtwork({
   image,
@@ -51,6 +51,7 @@ export function GearArtwork({
   compact,
   loading = 'eager',
   badgeClassName,
+  hideBadge = false,
   children,
 }: {
   image?: string;
@@ -63,6 +64,8 @@ export function GearArtwork({
   compact?: boolean;
   loading?: 'eager' | 'lazy';
   badgeClassName?: string;
+  /** Hide the category pill where the 2px rarity border already communicates Unique vs Common. */
+  hideBadge?: boolean;
   children?: ReactNode;
 }) {
   return (
@@ -85,11 +88,13 @@ export function GearArtwork({
         loading={loading}
         decoding="async"
       />
-      <GearCategoryBadge
-        category={category}
-        compact={compact}
-        placementClassName={badgeClassName}
-      />
+      {!hideBadge && (
+        <GearCategoryBadge
+          category={category}
+          compact={compact}
+          placementClassName={badgeClassName}
+        />
+      )}
       {children}
     </span>
   );

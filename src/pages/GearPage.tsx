@@ -39,9 +39,13 @@ function parseStarHeading(
   const title = equipmentSectionTitle(section, lang).trim();
   const match = /^([3-5])\s*★\s*(.*)$/.exec(title);
   if (!match) return null;
+  const star = Number(match[1]) as 3 | 4 | 5;
+  const rawTitle = match[2].trim();
+  const cleanTitle =
+    star === 3 ? rawTitle.replace(/^(?:Kỹ năng|Skill)\s*:\s*/i, '').trim() : rawTitle;
   return {
-    star: Number(match[1]) as 3 | 4 | 5,
-    title: match[2].trim() || title,
+    star,
+    title: cleanTitle || rawTitle || title,
   };
 }
 
@@ -225,16 +229,6 @@ function EquipmentCard({
           <div className="mt-3">
             <GearStatsGrid nodes={previewItems} lang={lang} testId="gear-stats-grid" />
           </div>
-        )}
-
-        {!expanded && summary && (
-          <p
-            data-testid="gear-summary-preview"
-            title={summary}
-            className="mt-2.5 line-clamp-1 rounded-lg border border-amber/25 bg-amberwash/35 px-2.5 py-1.5 text-[12px] font-medium leading-snug text-inksoft"
-          >
-            {summary}
-          </p>
         )}
 
         {expanded && (

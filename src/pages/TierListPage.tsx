@@ -504,7 +504,7 @@ function GearTile({
             name={name}
             category={item.category}
             compact
-            badgeClassName={removable ? 'left-5 top-1' : undefined}
+            hideBadge
             className={cx(
               'rounded-md transition',
               selected && 'ring-2 ring-teal/60 ring-offset-1 ring-offset-paper',
