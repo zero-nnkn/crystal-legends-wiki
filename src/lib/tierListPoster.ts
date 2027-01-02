@@ -446,17 +446,16 @@ export async function renderTierListPosterToCanvas(
             isHero ? HERO_PORTRAIT_CROP_SCALE : 1,
           );
           if (!isHero && item.displayStars && item.displayStars > 0) {
-            const scrimH = Math.round(tileHeight * 0.34);
-            const scrim = ctx.createLinearGradient(0, tileY + tileHeight - scrimH, 0, tileY + tileHeight);
-            scrim.addColorStop(0, 'rgba(0, 0, 0, 0)');
-            scrim.addColorStop(1, 'rgba(0, 0, 0, 0.78)');
-            ctx.fillStyle = scrim;
-            ctx.fillRect(tileX, tileY + tileHeight - scrimH, tileWidth, scrimH);
-            ctx.fillStyle = '#F5C542';
+            const starsStr = '★'.repeat(item.displayStars);
             ctx.font = '700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'bottom';
-            ctx.fillText('★'.repeat(item.displayStars), tileX + tileWidth / 2, tileY + tileHeight - 3);
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 2.6;
+            ctx.strokeStyle = 'rgba(32, 16, 4, 0.9)';
+            ctx.strokeText(starsStr, tileX + tileWidth / 2, tileY + tileHeight - 3);
+            ctx.fillStyle = '#FFE259';
+            ctx.fillText(starsStr, tileX + tileWidth / 2, tileY + tileHeight - 3);
           }
           ctx.restore();
           roundedRectPath(ctx, tileX, tileY, tileWidth, tileHeight, 10);
