@@ -3,12 +3,17 @@ import { Link } from 'react-router-dom';
 import { interpolate, useI18n, type Copy } from '../lib/i18n';
 import {
   currentReleases,
+  heroesBySlug,
   releaseText,
   releases,
   upcomingReleases,
 } from '../lib/data';
 import type { ReleaseEntry, ReleaseStatus } from '../lib/types';
 import { assetUrl, cx, normalizeText } from '../lib/utils';
+import {
+  heroRarityBorderClass,
+  heroRarityDataAttrs,
+} from '../lib/heroRarityBorder';
 import { Breadcrumbs, PageHeader, SearchInput } from '../components/ui';
 import {
   IconArrowLeft,
@@ -198,6 +203,9 @@ function ReleaseRow({ item }: { item: ReleaseListItem }) {
   const title = releaseText(release.title, lang);
   const image = release.heroBanner?.image ?? '';
   const imageAlt = release.heroBanner?.heroName ?? title;
+  const bannerStars = release.heroBanner?.heroSlug
+    ? heroesBySlug.get(release.heroBanner.heroSlug)?.initialStars
+    : null;
   const highlights = releaseHighlights(release, t);
   const metaText = releaseText(release.maintenanceWindow, lang);
 
@@ -208,8 +216,12 @@ function ReleaseRow({ item }: { item: ReleaseListItem }) {
       data-release-id={item.id}
       data-release-slug={item.slug}
       data-release-status={item.status}
+      {...heroRarityDataAttrs(bannerStars)}
       aria-label={`${title} — ${t.common.viewDetails}`}
-      className="group panel flex flex-col overflow-hidden transition duration-150 hover:-translate-y-0.5 hover:border-teal/55 hover:bg-paper hover:shadow-[0_14px_32px_-22px_rgba(58,38,22,0.55)]"
+      className={cx(
+        'group panel flex flex-col overflow-hidden transition duration-150 hover:-translate-y-0.5 hover:bg-paper hover:shadow-[0_14px_32px_-22px_rgba(58,38,22,0.55)]',
+        heroRarityBorderClass(bannerStars),
+      )}
     >
       <div
         data-testid="release-card-banner"

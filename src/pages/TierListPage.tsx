@@ -61,6 +61,10 @@ import {
   type TierListPosterTier,
 } from '../lib/tierListPoster';
 import { assetUrl, cx } from '../lib/utils';
+import {
+  heroRarityBorderClass,
+  heroRarityDataAttrs,
+} from '../lib/heroRarityBorder';
 import { Pill } from '../components/ui';
 import { GearFilterBar, HeroFilterBar } from '../components/Filters';
 import { GearArtwork } from '../components/GearArtwork';
@@ -392,11 +396,13 @@ function HeroTile({
           data-element={hero.element ?? undefined}
           data-selected={selected ? 'true' : undefined}
           data-dragging={dragging ? 'true' : undefined}
+          {...heroRarityDataAttrs(hero.initialStars)}
           className={cx(
-            'relative block aspect-[328/526] w-full cursor-grab select-none overflow-hidden rounded-md border-2 bg-[#2a1a0e] transition active:cursor-grabbing',
+            'relative block aspect-[328/526] w-full cursor-grab select-none overflow-hidden rounded-md bg-[#2a1a0e] transition active:cursor-grabbing',
+            heroRarityBorderClass(hero.initialStars),
             selected
-              ? 'border-teal ring-2 ring-teal/60 ring-offset-1 ring-offset-paper'
-              : 'border-amber/70 hover:border-teal',
+              ? 'ring-2 ring-teal/60 ring-offset-1 ring-offset-paper'
+              : 'hover:brightness-105',
             dragging && 'scale-95 opacity-45',
           )}
         >
@@ -1235,7 +1241,14 @@ export function TierListPage({ mode }: { mode: Mode }) {
       for (const id of assignments[tier] ?? []) {
         if (isHeroes) {
           const hero = heroesById.get(id);
-          if (hero) items.push({ id, name: hero.name, image: hero.image });
+          if (hero) {
+            items.push({
+              id,
+              name: hero.name,
+              image: hero.image,
+              initialStars: hero.initialStars ?? null,
+            });
+          }
         } else {
           const item = gearById.get(id);
           if (item) items.push({ id, name: equipmentDisplayName(item, lang), image: item.image });

@@ -11,6 +11,7 @@ import {
   getAttributeMeta,
   giftcodes,
   guides,
+  heroesBySlug,
   heroesOrdered,
   heroSearchMatch,
   upcomingReleases,
@@ -19,6 +20,10 @@ import type { EquipmentSearchMatch } from '../lib/data';
 import type { EquipmentCategory, EquipmentItem, Hero } from '../lib/types';
 import { isAsciiAlias, type HeroSearchMatch } from '../lib/search';
 import { assetUrl, cx } from '../lib/utils';
+import {
+  heroRarityBorderClass,
+  heroRarityDataAttrs,
+} from '../lib/heroRarityBorder';
 import { SearchInput } from '../components/ui';
 import { GuideCategoryPill } from '../components/GuidePill';
 import {
@@ -88,7 +93,14 @@ function HeroResultRow({ hero, match }: HeroResult) {
         data-result-type="hero"
         className="flex items-center gap-2.5 bg-paper px-3.5 py-2 transition-colors hover:bg-cream"
       >
-        <span className="h-11 w-7 shrink-0 overflow-hidden rounded border border-amber/70 bg-[#2a1a0e]">
+        <span
+          data-testid="home-search-hero-avatar"
+          {...heroRarityDataAttrs(hero.initialStars)}
+          className={cx(
+            'h-11 w-7 shrink-0 overflow-hidden rounded bg-[#2a1a0e]',
+            heroRarityBorderClass(hero.initialStars),
+          )}
+        >
           <img
             src={assetUrl(hero.image)}
             alt={hero.name}
@@ -195,6 +207,12 @@ export function HomePage() {
 
   const latestRelease = currentReleases[0];
   const upcomingRelease = upcomingReleases[0];
+  const latestReleaseStars = latestRelease?.heroBanner?.heroSlug
+    ? heroesBySlug.get(latestRelease.heroBanner.heroSlug)?.initialStars
+    : null;
+  const upcomingReleaseStars = upcomingRelease?.heroBanner?.heroSlug
+    ? heroesBySlug.get(upcomingRelease.heroBanner.heroSlug)?.initialStars
+    : null;
 
   const trimmedQuery = query.trim();
 
@@ -379,7 +397,11 @@ export function HomePage() {
           {upcomingRelease && (
             <Link
               to={`/releases/${upcomingRelease.slug}`}
-              className="panel group flex h-full flex-col overflow-hidden transition-colors hover:border-teal/55 hover:bg-paper"
+              {...heroRarityDataAttrs(upcomingReleaseStars)}
+              className={cx(
+                'panel group flex h-full flex-col overflow-hidden transition-colors hover:bg-paper',
+                heroRarityBorderClass(upcomingReleaseStars),
+              )}
               data-testid="home-upcoming-release"
               data-release-id={upcomingRelease.id}
               data-release-status={upcomingRelease.status}
@@ -421,7 +443,11 @@ export function HomePage() {
           {latestRelease && (
             <Link
               to={`/releases/${latestRelease.slug}`}
-              className="panel group flex h-full flex-col overflow-hidden transition-colors hover:border-amber/60 hover:bg-paper"
+              {...heroRarityDataAttrs(latestReleaseStars)}
+              className={cx(
+                'panel group flex h-full flex-col overflow-hidden transition-colors hover:bg-paper',
+                heroRarityBorderClass(latestReleaseStars),
+              )}
               data-testid="home-latest-release"
               data-release-id={latestRelease.id}
               data-release-status={latestRelease.status}

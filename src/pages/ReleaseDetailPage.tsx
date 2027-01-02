@@ -4,6 +4,10 @@ import { interpolate, useI18n, type Copy, type Lang } from '../lib/i18n';
 import { heroesBySlug, releaseText, releases } from '../lib/data';
 import type { HeroPosition, ReleaseEntry } from '../lib/types';
 import { assetUrl, cx } from '../lib/utils';
+import {
+  heroRarityBorderClass,
+  heroRarityDataAttrs,
+} from '../lib/heroRarityBorder';
 import { AttributeBadge, Breadcrumbs, Pill } from '../components/ui';
 import {
   IconArrowRight,
@@ -463,7 +467,11 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                 <div className="mt-4 space-y-4">
                   <div
                     data-testid="release-banner-frame"
-                    className="relative aspect-video overflow-hidden rounded-xl border border-amber/50 bg-[#20140b] shadow-[0_12px_28px_-20px_rgba(58,38,22,0.65)]"
+                    {...heroRarityDataAttrs(bannerHero?.initialStars)}
+                    className={cx(
+                      'relative aspect-video overflow-hidden rounded-xl bg-[#20140b]',
+                      heroRarityBorderClass(bannerHero?.initialStars),
+                    )}
                   >
                     {heroExists && bannerHeroSlug ? (
                       <Link
@@ -597,7 +605,13 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                             {t.releases.quickPreview}
                           </p>
                           <div className="mt-2.5 flex items-center gap-2.5">
-                            <span className="h-[54px] w-[34px] shrink-0 overflow-hidden rounded-md border border-amber/70 bg-[#2a1a0e]">
+                            <span
+                              {...heroRarityDataAttrs(bannerHero?.initialStars)}
+                              className={cx(
+                                'h-[54px] w-[34px] shrink-0 overflow-hidden rounded-md bg-[#2a1a0e]',
+                                heroRarityBorderClass(bannerHero?.initialStars),
+                              )}
+                            >
                               <img
                                 src={assetUrl(bannerHero?.image ?? banner.image)}
                                 alt={banner.heroName}
@@ -680,7 +694,8 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                 <div className="mt-4 grid gap-3 md:grid-cols-2">
                   {release.awakenings.map((awakening) => {
                     const heroSlug = awakening.heroSlug;
-                    const linkedHeroExists = Boolean(heroSlug && heroesBySlug.has(heroSlug));
+                    const linkedHero = heroSlug ? heroesBySlug.get(heroSlug) : undefined;
+                    const linkedHeroExists = Boolean(linkedHero);
                     return (
                       <div
                         key={awakening.id}
@@ -690,7 +705,13 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                       >
                         <div className="flex items-center gap-3">
                           {awakening.image && (
-                            <span className="h-[78px] w-[49px] shrink-0 overflow-hidden rounded-md border border-amber/70 bg-[#2a1a0e]">
+                            <span
+                              {...heroRarityDataAttrs(linkedHero?.initialStars)}
+                              className={cx(
+                                'h-[78px] w-[49px] shrink-0 overflow-hidden rounded-md bg-[#2a1a0e]',
+                                heroRarityBorderClass(linkedHero?.initialStars),
+                              )}
+                            >
                               {linkedHeroExists && heroSlug ? (
                                 <Link
                                   to={`/heroes/${heroSlug}`}
@@ -788,7 +809,13 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                       >
                         <div className="flex items-center gap-2.5">
                           {portrait && (
-                            <span className="h-[54px] w-[34px] shrink-0 overflow-hidden rounded-md border border-amber/70 bg-[#2a1a0e]">
+                            <span
+                              {...heroRarityDataAttrs(hero?.initialStars)}
+                              className={cx(
+                                'h-[54px] w-[34px] shrink-0 overflow-hidden rounded-md bg-[#2a1a0e]',
+                                heroRarityBorderClass(hero?.initialStars),
+                              )}
+                            >
                               <img
                                 src={assetUrl(portrait)}
                                 alt={change.heroName}

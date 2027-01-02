@@ -1,4 +1,5 @@
 import { assetUrl } from './utils';
+import { heroRarityCanvasStroke } from './heroRarityBorder';
 
 export const TIER_LIST_POSTER_WIDTH = 1200;
 export const TIER_LIST_POSTER_EXPORT_SCALE = 2;
@@ -10,6 +11,8 @@ export interface TierListPosterItem {
   name: string;
   /** Repo-relative image path, resolved through `assetUrl(...)` on load. */
   image?: string;
+  /** Verified base-star tier (1-3) used for the hero rarity border stroke. */
+  initialStars?: 1 | 2 | 3 | null;
 }
 
 export interface TierListPosterTier {
@@ -406,6 +409,9 @@ export async function renderTierListPosterToCanvas(
 
         const source = imageSources.get(`${tier.key}:${item.id}`);
         const image = source ? loaded.get(source) : undefined;
+        const tileStroke = isHero
+          ? (heroRarityCanvasStroke(item.initialStars) ?? tileBorder)
+          : tileBorder;
         if (image) {
           ctx.save();
           roundedRectPath(ctx, tileX, tileY, tileWidth, tileHeight, 10);
@@ -414,10 +420,10 @@ export async function renderTierListPosterToCanvas(
           ctx.restore();
           roundedRectPath(ctx, tileX, tileY, tileWidth, tileHeight, 10);
           ctx.lineWidth = 2;
-          ctx.strokeStyle = tileBorder;
+          ctx.strokeStyle = tileStroke;
           ctx.stroke();
         } else {
-          drawPlaceholderTile(ctx, tileX, tileY, tileWidth, tileHeight, item.name, tileBorder);
+          drawPlaceholderTile(ctx, tileX, tileY, tileWidth, tileHeight, item.name, tileStroke);
         }
 
         // Localized display name, crisp 1-2 lines below the tile.

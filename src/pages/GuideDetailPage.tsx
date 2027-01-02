@@ -4,6 +4,10 @@ import { interpolate, useI18n } from '../lib/i18n';
 import { bosses, bossDisplayName, damageTypeLabel, getAttributeMeta, guideBySlug, heroesBySlug } from '../lib/data';
 import type { Guide, GuideBlock, GuideSection } from '../lib/types';
 import { assetUrl, cx } from '../lib/utils';
+import {
+  heroRarityBorderClass,
+  heroRarityDataAttrs,
+} from '../lib/heroRarityBorder';
 import { Breadcrumbs, EmptyState } from '../components/ui';
 import { GuideCategoryPill } from '../components/GuidePill';
 import {
@@ -151,7 +155,13 @@ function HeroChips({ block }: { block: Extract<GuideBlock, { kind: 'hero-chips' 
               className="group inline-flex items-center gap-2 rounded-full border border-borderwarm/85 bg-paper/80 py-1 pl-1 pr-3 text-[12.5px] font-bold text-ink shadow-[0_1px_2px_rgba(58,38,22,0.05)] transition-colors hover:border-teal/55 hover:bg-tealwash/40 hover:text-tealdeep"
             >
               {hero?.image && (
-                <span className="h-7 w-5 shrink-0 overflow-hidden rounded-full border border-amber/60 bg-[#2a1a0e]">
+                <span
+                  {...heroRarityDataAttrs(hero.initialStars)}
+                  className={cx(
+                    'h-7 w-5 shrink-0 overflow-hidden rounded-full bg-[#2a1a0e]',
+                    heroRarityBorderClass(hero.initialStars),
+                  )}
+                >
                   <img
                     src={assetUrl(hero.image)}
                     alt=""

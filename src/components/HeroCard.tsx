@@ -3,6 +3,7 @@ import { useI18n } from '../lib/i18n';
 import { getAttributeMeta } from '../lib/data';
 import type { Hero } from '../lib/types';
 import { assetUrl } from '../lib/utils';
+import { heroRarityBorderClass, heroRarityDataAttrs } from '../lib/heroRarityBorder';
 import { ElementBadge } from './ElementBadge';
 
 export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean }) {
@@ -16,7 +17,8 @@ export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean 
       data-element={hero.element ?? undefined}
       data-badge-kind="o2"
       data-upcoming={hero.upcoming ? 'true' : undefined}
-      className="portrait-card aspect-[328/526]"
+      {...heroRarityDataAttrs(hero.initialStars)}
+      className={`portrait-card aspect-[328/526] ${heroRarityBorderClass(hero.initialStars)}`}
       aria-label={`${hero.name} — ${t.card.o2}`}
     >
       <img

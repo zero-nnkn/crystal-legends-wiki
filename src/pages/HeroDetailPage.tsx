@@ -12,6 +12,7 @@ import {
 } from '../lib/data';
 import type { AwakeningStatKey } from '../lib/types';
 import { assetUrl, cx, formatDate, formatNumber } from '../lib/utils';
+import { heroRarityBorderClass, heroRarityDataAttrs } from '../lib/heroRarityBorder';
 import { Breadcrumbs, EmptyState } from '../components/ui';
 import { ElementBadge } from '../components/ElementBadge';
 import { PromotionGear } from '../components/PromotionGear';
@@ -217,7 +218,12 @@ export function HeroDetailPage() {
         <span className="absolute inset-x-0 top-0 h-[3px] bg-amber" aria-hidden="true" />
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
           <div
-            className="relative w-[164px] shrink-0 overflow-hidden rounded-xl border-2 border-amber bg-[#2a1a0e] shadow-[0_14px_30px_-18px_rgba(21,13,7,0.8)] sm:w-[200px]"
+            data-testid="hero-detail-portrait-frame"
+            {...heroRarityDataAttrs(hero.initialStars)}
+            className={cx(
+              'relative w-[164px] shrink-0 overflow-hidden rounded-xl bg-[#2a1a0e] sm:w-[200px]',
+              heroRarityBorderClass(hero.initialStars),
+            )}
             style={{ aspectRatio: '328 / 526' }}
           >
             <img

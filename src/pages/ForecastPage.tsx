@@ -18,6 +18,11 @@ import type {
   ScheduleEntry,
 } from '../lib/types';
 import { assetUrl, cx, formatDate } from '../lib/utils';
+import {
+  heroRarityBorderClass,
+  heroRarityDataAttrs,
+  type HeroRarityBorderInput,
+} from '../lib/heroRarityBorder';
 import { Breadcrumbs } from '../components/ui';
 import { GearArtwork } from '../components/GearArtwork';
 
@@ -65,6 +70,7 @@ function VisualTile({
   pill,
   pillTone = 'teal',
   gearCategory,
+  baseStars,
   dateAttr,
   categoryAttr,
   featuredAttr,
@@ -79,6 +85,8 @@ function VisualTile({
   pill?: string;
   pillTone?: PillTone;
   gearCategory?: EquipmentCategory;
+  /** Base stars when the hero exists in heroes.json / has known base stars. */
+  baseStars?: HeroRarityBorderInput;
   dateAttr?: string;
   categoryAttr?: string;
   featuredAttr?: boolean;
@@ -107,7 +115,14 @@ function VisualTile({
           loading="eager"
         />
       ) : (
-        <span className="relative block aspect-square w-full overflow-hidden rounded-lg border border-amber/35 bg-[#2a1a0e]">
+        <span
+          data-testid="forecast-tile-frame"
+          {...heroRarityDataAttrs(baseStars)}
+          className={cx(
+            'relative block aspect-square w-full overflow-hidden rounded-lg bg-[#2a1a0e]',
+            heroRarityBorderClass(baseStars),
+          )}
+        >
           <img
             data-testid="forecast-tile-image"
             src={assetUrl(image)}
@@ -311,6 +326,7 @@ export function ForecastPage() {
                 name={hero.name}
                 image={hero.image}
                 href={hero.href}
+                baseStars={heroesBySlug.get(hero.slug)?.initialStars}
                 highlight={index === 0 ? 'teal' : 'none'}
                 pill={index === 0 ? t.forecast.pillUpcoming : undefined}
                 pillTone="teal"
@@ -341,6 +357,7 @@ export function ForecastPage() {
                 name={entry.name}
                 image={entry.image}
                 href={entry.href}
+                baseStars={heroesBySlug.get(entry.slug)?.initialStars}
                 highlight={index === 0 ? 'gold' : 'none'}
                 pill={index === 0 ? t.forecast.pillNext : undefined}
                 pillTone="gold"
@@ -378,6 +395,7 @@ export function ForecastPage() {
                 name={item.name}
                 image={item.image}
                 href={heroesBySlug.has(item.slug) ? `/heroes/${item.slug}` : null}
+                baseStars={heroesBySlug.get(item.slug)?.initialStars}
                 highlight="teal"
                 pill={t.forecast.pillUpcoming}
                 pillTone="teal"
@@ -394,6 +412,7 @@ export function ForecastPage() {
                 name={item.name}
                 image={item.image}
                 href={heroesBySlug.has(item.slug) ? `/heroes/${item.slug}` : null}
+                baseStars={heroesBySlug.get(item.slug)?.initialStars}
                 highlight="none"
                 featuredAttr={false}
                 dateAttr={item.releaseDate}
