@@ -59,7 +59,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 3000",
               "depth": 0,
-              "textEn": "Max HP: 3,000"
+              "textEn": "Max HP: 3000"
             },
             {
               "kind": "bullet",
@@ -148,7 +148,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2,000"
+              "textEn": "Max HP: 2000"
             },
             {
               "kind": "bullet",
@@ -237,7 +237,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2,000"
+              "textEn": "Max HP: 2000"
             },
             {
               "kind": "bullet",
@@ -261,7 +261,7 @@
               "kind": "bullet",
               "text": "Công vật lý: 250",
               "depth": 0,
-              "textEn": "Physical Attack: 250"
+              "textEn": "Physical ATK: 250"
             }
           ],
           "titleEn": "Basic Stats"
@@ -331,7 +331,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2500",
               "depth": 0,
-              "textEn": "Max HP: 2,500"
+              "textEn": "Max HP: 2500"
             },
             {
               "kind": "bullet",
@@ -341,21 +341,21 @@
             },
             {
               "kind": "bullet",
-              "text": "Tiềm năng Trí tuệ: 3%",
-              "depth": 0,
-              "textEn": "INT Potential: 3%"
-            },
-            {
-              "kind": "bullet",
               "text": "Giáp vật lý: 50",
               "depth": 0,
               "textEn": "Physical Armor: 50"
             },
             {
               "kind": "bullet",
+              "text": "Tiềm năng Trí tuệ: 3%",
+              "depth": 0,
+              "textEn": "INT Potential: 3%"
+            },
+            {
+              "kind": "bullet",
               "text": "Công vật lý: 250",
               "depth": 0,
-              "textEn": "Physical Attack: 250"
+              "textEn": "Physical ATK: 250"
             }
           ],
           "titleEn": "Basic Stats"
@@ -424,7 +424,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2,000"
+              "textEn": "Max HP: 2000"
             },
             {
               "kind": "bullet",
@@ -448,7 +448,7 @@
               "kind": "bullet",
               "text": "Công vật lý: 300",
               "depth": 0,
-              "textEn": "Physical Attack: 300"
+              "textEn": "Physical ATK: 300"
             }
           ],
           "titleEn": "Basic Stats"
@@ -518,7 +518,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2,000"
+              "textEn": "Max HP: 2000"
             },
             {
               "kind": "bullet",
@@ -530,7 +530,7 @@
               "kind": "bullet",
               "text": "Công vật lý: 250",
               "depth": 0,
-              "textEn": "Physical Attack: 250"
+              "textEn": "Physical ATK: 250"
             },
             {
               "kind": "bullet",
@@ -605,7 +605,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2,000"
+              "textEn": "Max HP: 2000"
             },
             {
               "kind": "bullet",
@@ -693,7 +693,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2,000"
+              "textEn": "Max HP: 2000"
             },
             {
               "kind": "bullet",
@@ -770,7 +770,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 1000",
               "depth": 0,
-              "textEn": "Max HP: 1,000"
+              "textEn": "Max HP: 1000"
             },
             {
               "kind": "bullet",
@@ -866,7 +866,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 1000",
               "depth": 0,
-              "textEn": "Max HP: 1,000"
+              "textEn": "Max HP: 1000"
             },
             {
               "kind": "bullet",
@@ -949,7 +949,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 1200",
               "depth": 0,
-              "textEn": "Max HP: 1,200"
+              "textEn": "Max HP: 1200"
             },
             {
               "kind": "bullet",
@@ -1031,7 +1031,7 @@
               "kind": "bullet",
               "text": "Máu tối đa: 1200",
               "depth": 0,
-              "textEn": "Max HP: 1,200"
+              "textEn": "Max HP: 1200"
             },
             {
               "kind": "bullet",
