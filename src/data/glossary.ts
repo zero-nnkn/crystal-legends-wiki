@@ -1032,9 +1032,9 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     aliasesEn: ['STR', 'Strength', 'Strength Attribute'],
     aliasesVi: ['Sức mạnh', 'Điểm sức mạnh'],
     meaningEn:
-      'Strength — the red primary attribute. 1 STR = +18 Max HP, +0.15 Physical Armor.',
+      'Strength — core hero attribute. Each 1 STR grants +18 Max HP and +0.15 Physical Armor.',
     meaningVi:
-      'Sức mạnh — thuộc tính chính màu đỏ. 1 STR = +18 Máu tối đa, +0.15 Giáp vật lý.',
+      'Sức mạnh — chỉ số cơ bản của tướng. Mỗi 1 STR tăng +18 Max HP và +0.15 Giáp vật lý.',
     colorGroup: 'crit',
   },
   {
@@ -1045,9 +1045,9 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     aliasesEn: ['Agility / AGI', 'Agility', 'AGI', 'Agility Attribute'],
     aliasesVi: ['Nhanh nhẹn', 'AGI', 'Mẫn tiệp'],
     meaningEn:
-      'Agility — the green primary attribute. 1 AGI = +0.4 Physical Crit, +0.4 Physical ATK, +0.08 Physical Armor.',
+      'Agility — core hero attribute. Each 1 AGI grants +0.4 Physical Crit, +0.4 Physical ATK, and +0.08 Physical Armor.',
     meaningVi:
-      'Nhanh nhẹn — thuộc tính chính màu xanh lá. 1 AGI = +0.4 Chí mạng vật lý, +0.4 Công vật lý, +0.08 Giáp vật lý.',
+      'Nhanh nhẹn — chỉ số cơ bản của tướng. Mỗi 1 AGI tăng +0.4 Chí mạng vật lý, +0.4 Công vật lý và +0.08 Giáp vật lý.',
     colorGroup: 'agility',
   },
   {
@@ -1058,9 +1058,9 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     aliasesEn: ['Intelligence / INT', 'Intelligence', 'INT', 'Intelligence Attribute'],
     aliasesVi: ['Trí tuệ', 'Trí lực', 'INT'],
     meaningEn:
-      'Intelligence — the blue primary attribute. 1 INT = +2.4 Magic Intensity, +0.1 Magic Resist.',
+      'Intelligence — core hero attribute. Each 1 INT grants +2.4 Magic Intensity and +0.1 Magic Resist.',
     meaningVi:
-      'Trí tuệ — thuộc tính chính màu xanh dương. 1 INT = +2.4 Cường độ phép, +0.1 Kháng phép.',
+      'Trí tuệ — chỉ số cơ bản của tướng. Mỗi 1 INT tăng +2.4 Cường độ phép và +0.1 Kháng phép.',
     colorGroup: 'intelligence',
   },
 ];
