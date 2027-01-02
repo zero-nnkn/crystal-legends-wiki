@@ -804,12 +804,12 @@ function AwakeningCostTool() {
           data-testid="awakening-banner-image"
           src={assetUrl('images/tools/awakening-cost-banner.jpg')}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover object-right sm:object-center"
+          className="absolute inset-0 h-full w-full object-cover object-right"
         />
         <div
           aria-hidden="true"
           data-testid="awakening-banner-scrim"
-          className="absolute inset-0 bg-gradient-to-r from-[#141A21]/92 via-[#141A21]/68 to-[#141A21]/25"
+          className="absolute inset-0 bg-gradient-to-r from-[#141A21]/92 via-[#141A21]/62 to-[#141A21]/10"
         />
         <div className="relative max-w-2xl">
           <span
