@@ -246,7 +246,7 @@ export function HeroDetailPage() {
       <header className="panel relative overflow-hidden p-4 sm:p-6">
         <span className="absolute inset-x-0 top-0 h-[3px] bg-amber" aria-hidden="true" />
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-          <div className="flex w-[164px] shrink-0 flex-col items-center sm:w-[200px]">
+          <div className="mx-auto flex w-[176px] shrink-0 flex-col items-center sm:mx-0 sm:w-[200px]">
             <div
               data-testid="hero-detail-portrait-frame"
               {...heroRarityDataAttrs(hero.initialStars)}
@@ -295,7 +295,7 @@ export function HeroDetailPage() {
                 role="img"
                 aria-label={starsLabel}
                 title={starsLabel}
-                className="mt-2 flex select-none items-center justify-center gap-0.5 text-[17px] leading-none text-amber drop-shadow-[0_1px_1px_rgba(58,38,22,0.18)]"
+                className="mt-2.5 flex select-none items-center justify-center gap-1.5 text-[24px] leading-none text-amber drop-shadow-[0_1px_3px_rgba(229,169,60,0.35)] sm:text-[26px]"
               >
                 {Array.from({ length: starsCount }).map((_, index) => (
                   <span key={index} aria-hidden="true">
