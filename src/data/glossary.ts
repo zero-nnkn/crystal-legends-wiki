@@ -1031,8 +1031,10 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     termVi: 'Sức mạnh',
     aliasesEn: ['STR', 'Strength', 'Strength Attribute'],
     aliasesVi: ['Sức mạnh', 'Điểm sức mạnh'],
-    meaningEn: 'Strength — the red primary attribute. STR heroes gain Physical Attack from Strength.',
-    meaningVi: 'Sức mạnh — thuộc tính chính màu đỏ. Tướng hệ Sức mạnh nhận Công vật lý từ Sức mạnh.',
+    meaningEn:
+      'Strength — the red primary attribute. 1 STR = +18 Max HP, +0.15 Physical Armor.',
+    meaningVi:
+      'Sức mạnh — thuộc tính chính màu đỏ. 1 STR = +18 Máu tối đa, +0.15 Giáp vật lý.',
     colorGroup: 'crit',
   },
   {
@@ -1042,8 +1044,10 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     termVi: 'Nhanh nhẹn / AGI',
     aliasesEn: ['Agility / AGI', 'Agility', 'AGI', 'Agility Attribute'],
     aliasesVi: ['Nhanh nhẹn', 'AGI', 'Mẫn tiệp'],
-    meaningEn: 'Agility — the green primary attribute. AGI heroes gain Physical Armor and Attack Speed from Agility.',
-    meaningVi: 'Nhanh nhẹn — thuộc tính chính màu xanh lá. Tướng hệ Nhanh nhẹn nhận Giáp vật lý và Tốc độ đánh từ Nhanh nhẹn.',
+    meaningEn:
+      'Agility — the green primary attribute. 1 AGI = +0.4 Physical Crit, +0.4 Physical ATK, +0.08 Physical Armor.',
+    meaningVi:
+      'Nhanh nhẹn — thuộc tính chính màu xanh lá. 1 AGI = +0.4 Chí mạng vật lý, +0.4 Công vật lý, +0.08 Giáp vật lý.',
     colorGroup: 'agility',
   },
   {
@@ -1053,8 +1057,10 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     termVi: 'Trí tuệ / INT',
     aliasesEn: ['Intelligence / INT', 'Intelligence', 'INT', 'Intelligence Attribute'],
     aliasesVi: ['Trí tuệ', 'Trí lực', 'INT'],
-    meaningEn: 'Intelligence — the blue primary attribute. INT heroes gain Magic Intensity from Intelligence.',
-    meaningVi: 'Trí tuệ — thuộc tính chính màu xanh dương. Tướng hệ Trí tuệ nhận Cường độ phép từ Trí tuệ.',
+    meaningEn:
+      'Intelligence — the blue primary attribute. 1 INT = +2.4 Magic Intensity, +0.1 Magic Resist.',
+    meaningVi:
+      'Trí tuệ — thuộc tính chính màu xanh dương. 1 INT = +2.4 Cường độ phép, +0.1 Kháng phép.',
     colorGroup: 'intelligence',
   },
 ];
