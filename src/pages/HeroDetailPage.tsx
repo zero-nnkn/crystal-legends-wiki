@@ -84,6 +84,14 @@ function formatAwakeningDate(iso: string, lang: 'vi' | 'en'): string {
   });
 }
 
+function skillTagKind(slot: number, tag: string): 'ultimate' | 'passive' | 'aura' | null {
+  if (slot === 1) return 'ultimate';
+  const norm = tag.trim().toLowerCase();
+  if (norm === 'bị động' || norm === 'passive') return 'passive';
+  if (norm === 'aura' || norm === 'hào quang') return 'aura';
+  return null;
+}
+
 function HeroNotFound({ t }: { t: Copy }) {
   return (
     <div className="space-y-4">
@@ -405,7 +413,16 @@ export function HeroDetailPage() {
         ) : (
           <div className="space-y-3">
             {hero.skills.map((skill) => {
-              const isUltimate = skill.slot === 1;
+              const tagKind = skillTagKind(skill.slot, skill.tag);
+              const isUltimate = tagKind === 'ultimate';
+              const tagLabelText =
+                tagKind === 'ultimate'
+                  ? t.hero.ultimate
+                  : tagKind === 'passive'
+                    ? t.hero.passive
+                    : tagKind === 'aura'
+                      ? t.hero.aura
+                      : '';
               const displayName = skillName(skill, lang);
               const description = skillDescription(skill, lang);
               const upgrades = skillUpgrades(skill, lang);
@@ -432,9 +449,18 @@ export function HeroDetailPage() {
                     <span className="text-[11.5px] font-semibold text-muted">
                       {interpolate(t.hero.skillLabel, { n: skill.slot })}
                     </span>
-                    {isUltimate && (
-                      <span className="inline-flex items-center rounded-md border border-amber/60 bg-amberwash px-2 py-0.5 text-[11px] font-bold text-goldink">
-                        {t.hero.ultimate}
+                    {tagLabelText && (
+                      <span
+                        className={cx(
+                          'inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold',
+                          tagKind === 'ultimate'
+                            ? 'border-amber/60 bg-amberwash text-goldink'
+                            : tagKind === 'aura'
+                              ? 'border-teal/45 bg-tealwash/70 text-tealdeep'
+                              : 'border-borderwarm bg-paper text-inksoft',
+                        )}
+                      >
+                        {tagLabelText}
                       </span>
                     )}
                   </div>

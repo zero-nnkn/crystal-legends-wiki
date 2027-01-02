@@ -170,7 +170,7 @@ const vi = {
     skillsSub: 'Bốn kỹ năng cùng mô tả và đầy đủ các mốc nâng cấp trong game.',
     skillLabel: 'Kỹ năng {n}',
     ultimate: 'Ultimate',
-    passive: 'Bị động',
+    passive: 'Nội tại',
     aura: 'Hào quang',
     upgrades: 'Nâng cấp',
     upgradeChip: 'Cấp {n}',
