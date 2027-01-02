@@ -628,7 +628,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     colorGroup: 'healing',
   },
 
-  // ---- 3. Crowd Control (13) ---------------------------------------------
+  // ---- 3. Crowd Control & Debuffs ----------------------------------------
   {
     id: 'stun',
     category: 'crowd_control',
@@ -637,9 +637,9 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     aliasesEn: ['Stun', 'Stuns', 'Stunned', 'Stunning', 'Stun Duration'],
     aliasesVi: ['Choáng', 'Làm choáng'],
     meaningEn:
-      'Immediately interrupts casts. The target cannot move, basic attack or use skills for the duration.',
+      'Stunned units are interrupted, unable to move, attack physically, cast spells, or use their Ultimate.',
     meaningVi:
-      'Ngắt chiêu ngay lập tức. Mục tiêu không thể di chuyển, đánh thường hay tung kỹ năng trong thời gian hiệu lực.',
+      'Đơn vị bị Choáng sẽ bị ngắt hành động, không thể di chuyển, đánh vật lý, tung phép hoặc dùng Tuyệt kỹ.',
     colorGroup: 'mechanic',
   },
   {
@@ -649,33 +649,58 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     termVi: 'Câm lặng',
     aliasesEn: ['Silence', 'Silences', 'Silenced', 'Silencing'],
     aliasesVi: ['Câm lặng', 'Khóa phép', 'Làm câm lặng', 'Bị câm lặng'],
-    meaningEn: 'Prevents skill casts and interrupts an active cast, but the target can still basic attack.',
-    meaningVi: 'Ngăn dùng kỹ năng và ngắt chiêu đang vận, nhưng mục tiêu vẫn có thể đánh thường.',
+    meaningEn: 'Silenced units can only cast physical damage skills.',
+    meaningVi: 'Đơn vị bị Câm lặng chỉ có thể sử dụng các kỹ năng gây sát thương vật lý.',
+    colorGroup: 'mechanic',
+  },
+  {
+    id: 'disarm',
+    category: 'crowd_control',
+    termEn: 'Disarm',
+    termVi: 'Giải giới',
+    aliasesEn: ['Disarm', 'Disarms', 'Disarmed', 'Disarming'],
+    aliasesVi: ['Giải giới', 'Tước vũ khí', 'Bị giải giới'],
+    meaningEn: 'Disarmed units cannot use physical damage skills.',
+    meaningVi: 'Đơn vị bị Giải giới không thể sử dụng các kỹ năng gây sát thương vật lý.',
     colorGroup: 'mechanic',
   },
   {
     id: 'freeze',
     category: 'crowd_control',
-    termEn: 'Freeze',
+    termEn: 'Freeze / Frozen',
     termVi: 'Đóng băng',
-    aliasesEn: ['Freeze', 'Freezes', 'Frozen', 'Freezing'],
+    aliasesEn: ['Freeze / Frozen', 'Freeze', 'Freezes', 'Frozen', 'Freezing'],
     aliasesVi: ['Đóng băng', 'Bị đóng băng'],
     meaningEn:
-      'A hard immobilize similar to Stun; the target cannot act at all, usually tied to the Ice element.',
-    meaningVi: 'Bất động hoàn toàn tương tự Choáng, thường gắn với nguyên tố Băng.',
+      'Frozen units cannot move, attack physically, cast spells, or use their Ultimate while maintaining their current actions.',
+    meaningVi:
+      'Đơn vị bị Đóng băng không thể di chuyển, đánh vật lý, tung phép hay dùng Tuyệt kỹ, nhưng vẫn giữ nguyên trạng thái hành động hiện tại.',
     colorGroup: 'mechanic',
   },
   {
     id: 'petrify',
     category: 'crowd_control',
-    termEn: 'Petrify',
+    termEn: 'Petrification',
     termVi: 'Hóa đá',
-    aliasesEn: ['Petrify', 'Petrifies', 'Petrified', 'Petrification'],
+    aliasesEn: ['Petrification', 'Petrify', 'Petrifies', 'Petrified'],
     aliasesVi: ['Hóa đá', 'Bị hóa đá'],
     meaningEn:
-      'A hard immobilize similar to Stun. Some skills also reduce armor or reveal stealth while petrified.',
+      'Petrified units cannot move, attack physically, cast spells, or use their Ultimate while maintaining their current actions.',
     meaningVi:
-      'Bất động hoàn toàn như Choáng. Một số kỹ năng kèm giảm giáp hoặc lộ tàng hình khi mục tiêu bị hóa đá.',
+      'Đơn vị bị Hóa đá không thể di chuyển, đánh vật lý, tung phép hay dùng Tuyệt kỹ, nhưng vẫn giữ nguyên trạng thái hành động hiện tại.',
+    colorGroup: 'mechanic',
+  },
+  {
+    id: 'pause',
+    category: 'crowd_control',
+    termEn: 'Pause',
+    termVi: 'Tạm dừng',
+    aliasesEn: ['Pause', 'Paused', 'Pauses', 'Pausing'],
+    aliasesVi: ['Tạm dừng', 'Ngưng đọng', 'Bị tạm dừng'],
+    meaningEn:
+      'Paused units cannot move, attack physically, cast spells, or use their Ultimate while maintaining their current actions.',
+    meaningVi:
+      'Đơn vị bị Tạm dừng không thể di chuyển, đánh vật lý, tung phép hay dùng Tuyệt kỹ, nhưng vẫn giữ nguyên trạng thái hành động hiện tại.',
     colorGroup: 'mechanic',
   },
   {
@@ -686,9 +711,22 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     aliasesEn: ['Sleep', 'Sleeps', 'Sleeping', 'Asleep'],
     aliasesVi: ['Ngủ', 'Ngủ say', 'Gây ngủ'],
     meaningEn:
-      'The target cannot act and is woken immediately when it takes damage (unless the skill says otherwise).',
+      'Sleeping units have their current actions interrupted and cannot move, attack, cast spells, or use their Ultimate.',
     meaningVi:
-      'Mục tiêu không thể hành động và bị đánh thức ngay khi nhận sát thương (trừ khi mô tả chiêu ghi khác).',
+      'Đơn vị bị Ngủ sẽ bị ngắt hành động hiện tại và không thể di chuyển, tấn công, tung phép hay dùng Tuyệt kỹ.',
+    colorGroup: 'mechanic',
+  },
+  {
+    id: 'nightmare',
+    category: 'crowd_control',
+    termEn: 'Nightmare',
+    termVi: 'Ác mộng',
+    aliasesEn: ['Nightmare', 'Nightmares', 'Nightmared'],
+    aliasesVi: ['Ác mộng', 'Cơn ác mộng'],
+    meaningEn:
+      'Units affected by Nightmare are interrupted, unable to move, attack, cast skills, or unleash their Ultimate.',
+    meaningVi:
+      'Đơn vị chịu hiệu ứng Ác mộng bị ngắt hành động, không thể di chuyển, tấn công, tung kỹ năng hay dùng Tuyệt kỹ.',
     colorGroup: 'mechanic',
   },
   {
@@ -698,21 +736,45 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     termVi: 'Mê hoặc',
     aliasesEn: ['Charm', 'Charmed', 'Charms', 'Charming'],
     aliasesVi: ['Mê hoặc', 'Bị mê hoặc'],
-    meaningEn: 'The target turns against its own allies and attacks them for the duration.',
-    meaningVi: 'Mục tiêu quay sang tấn công chính đồng minh của mình trong thời gian hiệu lực.',
+    meaningEn: 'Charmed units are Silenced and attack their allies.',
+    meaningVi: 'Đơn vị bị Mê hoặc sẽ chịu Câm lặng và quay sang tấn công đồng minh của mình.',
+    colorGroup: 'mechanic',
+  },
+  {
+    id: 'taunt',
+    category: 'crowd_control',
+    termEn: 'Taunt',
+    termVi: 'Khiêu khích',
+    aliasesEn: ['Taunt', 'Taunts', 'Taunted', 'Taunting'],
+    aliasesVi: ['Khiêu khích', 'Bị khiêu khích'],
+    meaningEn:
+      'Taunted units are forced to attack the skill caster. Most Taunt effects cannot be dispelled.',
+    meaningVi:
+      'Đơn vị bị Khiêu khích buộc phải tấn công người thi triển kỹ năng. Hầu hết hiệu ứng Khiêu khích không thể bị Giải trừ.',
+    colorGroup: 'mechanic',
+  },
+  {
+    id: 'morph',
+    category: 'crowd_control',
+    termEn: 'Morph',
+    termVi: 'Biến hình',
+    aliasesEn: ['Morph', 'Morphed', 'Morphs', 'Morphing'],
+    aliasesVi: ['Biến hình', 'Biến dạng', 'Biến cừu'],
+    meaningEn:
+      'Morphed units are compelled to transform into a different form, cannot move, attack physically, cast spells, or use their Ultimate. Most Morphing effects cannot be dispelled.',
+    meaningVi:
+      'Đơn vị bị Biến hình bị ép chuyển sang dạng khác, không thể di chuyển, đánh vật lý, tung phép hay dùng Tuyệt kỹ. Hầu hết không thể bị Giải trừ.',
     colorGroup: 'mechanic',
   },
   {
     id: 'root-bind',
     category: 'crowd_control',
     termEn: 'Root / Bind',
-    termVi: 'Trói',
+    termVi: 'Trói chân',
     aliasesEn: ['Root / Bind', 'Root', 'Roots', 'Rooted', 'Rooting', 'Bind', 'Binds', 'Bound', 'Binding', 'Snare'],
     aliasesVi: ['Trói', 'Trói chân', 'Trói buộc', 'Bị trói', 'Giam chân'],
-    meaningEn:
-      'Prevents movement and displacement, but the target can still basic attack or cast skills in place.',
-    meaningVi:
-      'Không thể di chuyển hoặc dịch chuyển vị trí, nhưng vẫn có thể đánh thường hoặc dùng chiêu tại chỗ.',
+    meaningEn: 'Rooted units are immobilized and cannot move.',
+    meaningVi: 'Đơn vị bị Trói chân sẽ bị cố định tại chỗ và không thể di chuyển.',
     colorGroup: 'mechanic',
   },
   {
@@ -768,62 +830,140 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     termVi: 'Hoảng sợ',
     aliasesEn: ['Fear', 'Fears', 'Feared', 'Fearing', 'Terror'],
     aliasesVi: ['Hoảng sợ', 'Sợ hãi', 'Sợ', 'Chạy loạn', 'Khiếp sợ'],
-    meaningEn: 'The target flees out of control and cannot attack or cast skills for the duration.',
-    meaningVi: 'Mục tiêu bỏ chạy mất kiểm soát, không thể tấn công hay tung chiêu trong thời gian hiệu lực.',
+    meaningEn: 'Units affected by Fear are compelled to flee from its source.',
+    meaningVi: 'Đơn vị chịu hiệu ứng Hoảng sợ bị buộc phải bỏ chạy khỏi nguồn gây ra hiệu ứng.',
     colorGroup: 'mechanic',
   },
   {
     id: 'banish-imprison',
     category: 'crowd_control',
-    termEn: 'Banish / Imprison',
-    termVi: 'Giam cầm',
-    aliasesEn: ['Banish / Imprison', 'Banish', 'Banishes', 'Banished', 'Imprison', 'Imprisons', 'Imprisoned', 'Imprisonment'],
-    aliasesVi: ['Giam cầm', 'Giam giữ', 'Nhốt', 'Bị giam cầm'],
+    termEn: 'Banish',
+    termVi: 'Lưu đày / Giam cầm',
+    aliasesEn: ['Banish / Imprison', 'Banish', 'Banishes', 'Banished', 'Banishment', 'Imprison', 'Imprisons', 'Imprisoned', 'Imprisonment'],
+    aliasesVi: ['Lưu đày', 'Giam cầm', 'Giam giữ', 'Nhốt', 'Bị giam cầm'],
     meaningEn:
-      'Temporarily removes the target from the battlefield. It cannot act and usually cannot be targeted for a few seconds.',
+      'Banished units are forced off the battlefield for a duration, becoming untargetable and invincible. Most banishment effects cannot be dispelled.',
     meaningVi:
-      'Biến mục tiêu tạm thời khỏi chiến trường. Mục tiêu không thể hành động và thường không bị chọn làm mục tiêu trong vài giây.',
+      'Đơn vị bị Lưu đày sẽ rời khỏi chiến trường trong một khoảng thời gian, trở nên Không thể chọn mục tiêu và Vô địch. Hầu hết không thể bị Giải trừ.',
     colorGroup: 'mechanic',
   },
   {
-    id: 'doom-seal',
+    id: 'apocalypse',
     category: 'crowd_control',
-    termEn: 'Doom / Seal',
-    termVi: 'Khóa chiêu',
-    aliasesEn: ['Doom / Seal', 'Doom', 'Doomed', 'Seal', 'Seals', 'Sealed', 'Skill Seal'],
-    aliasesVi: ['Khóa chiêu', 'Khóa kỹ năng', 'Phong ấn', 'Cấm kỹ năng'],
+    termEn: 'Apocalypse',
+    termVi: 'Tận thế',
+    aliasesEn: ['Apocalypse', 'Doom / Seal', 'Doom', 'Doomed'],
+    aliasesVi: ['Tận thế', 'Khóa chiêu', 'Khóa kỹ năng', 'Phong ấn'],
     meaningEn:
-      'Locks out skills (including some triggered passives) and deals damage over time for the duration.',
+      'Units affected by Apocalypse can only perform basic attacks. This effect cannot be dispelled and also applies to targets under the Invulnerability effect.',
     meaningVi:
-      'Khóa hoàn toàn kỹ năng (kể cả một số nội tại kích hoạt) kèm rút máu theo thời gian trong thời gian hiệu lực.',
+      'Đơn vị chịu hiệu ứng Tận thế chỉ có thể đánh thường. Không thể bị Giải trừ và có tác dụng xuyên cả trạng thái Bất khả xâm phạm (Invulnerability).',
+    colorGroup: 'mechanic',
+  },
+  {
+    id: 'rupture',
+    category: 'crowd_control',
+    termEn: 'Rupture',
+    termVi: 'Xé toạc',
+    aliasesEn: ['Rupture', 'Ruptured', 'Ruptures'],
+    aliasesVi: ['Xé toạc', 'Trạng thái Xé toạc', 'Xuất huyết'],
+    meaningEn:
+      'In the Rupture status, enemies receive Sacred DMG based on the distance they are displaced. Most Rupture effects cannot be dispelled.',
+    meaningVi:
+      'Ở trạng thái Xé toạc, kẻ địch nhận Sát thương Thánh (Sacred DMG) dựa trên quãng đường bị dịch chuyển. Hầu hết không thể bị Giải trừ.',
+    colorGroup: 'mechanic',
+  },
+  {
+    id: 'bloodrage',
+    category: 'crowd_control',
+    termEn: 'Bloodrage',
+    termVi: 'Cuồng huyết',
+    aliasesEn: ['Bloodrage', 'Blood Rage'],
+    aliasesVi: ['Cuồng huyết', 'Trạng thái Cuồng huyết'],
+    meaningEn:
+      'The target is forced to strike the enemy hero with the lowest HP, gaining Physical ATK, Move SPD, and Haste while losing Final Physical DMG Resist and Final Magic DMG Resist. Cannot be dispelled and endures until either party dies.',
+    meaningVi:
+      'Buộc tấn công tướng địch có Máu thấp nhất, tăng Công vật lý, Tốc chạy và Tốc đánh nhưng giảm Kháng sát thương vật lý cuối và Kháng sát thương phép cuối. Không thể bị Giải trừ, duy trì đến khi một trong hai bên bị hạ gục.',
+    colorGroup: 'mechanic',
+  },
+  {
+    id: 'healing-disabled',
+    category: 'crowd_control',
+    termEn: 'Healing Disabled',
+    termVi: 'Cấm hồi máu',
+    aliasesEn: ['Healing Disabled', 'Disable Healing', 'Cannot Be Healed'],
+    aliasesVi: ['Cấm hồi máu', 'Không thể hồi máu'],
+    meaningEn:
+      'Healing Disabled units cannot receive healing effects. This also applies to targets under the Invulnerability effect.',
+    meaningVi:
+      'Đơn vị bị Cấm hồi máu không thể nhận hiệu ứng hồi máu. Có tác dụng xuyên cả trạng thái Bất khả xâm phạm (Invulnerability).',
     colorGroup: 'mechanic',
   },
 
-  // ---- 4. Defensive & Special States (9) ---------------------------------
+  // ---- 4. Defensive & Special States -------------------------------------
+  {
+    id: 'invincibility',
+    category: 'defense_immunity',
+    termEn: 'Invincibility',
+    termVi: 'Vô địch / Bất tử',
+    aliasesEn: ['Invincibility', 'Invincible', 'Immortal'],
+    aliasesVi: ['Vô địch', 'Bất tử', 'Trạng thái Vô địch'],
+    meaningEn:
+      'Invincible units are immune to damage and effects from most skills, including those from allies. Most invincibility effects cannot be dispelled.',
+    meaningVi:
+      'Đơn vị ở trạng thái Vô địch sẽ miễn nhiễm sát thương và hiệu ứng từ hầu hết kỹ năng, kể cả kỹ năng từ đồng minh. Hầu hết không thể bị Giải trừ.',
+    colorGroup: 'mechanic',
+  },
   {
     id: 'invulnerable',
     category: 'defense_immunity',
-    termEn: 'Invulnerable',
+    termEn: 'Invulnerability',
     termVi: 'Bất khả xâm phạm',
-    aliasesEn: ['Invulnerable', 'Invulnerability', 'Invulnerable State', 'Immortal'],
-    aliasesVi: ['Bất khả xâm phạm', 'Bất tử', 'Vô địch'],
+    aliasesEn: ['Invulnerability', 'Invulnerable', 'Invulnerable State'],
+    aliasesVi: ['Bất khả xâm phạm'],
     meaningEn:
-      'Takes no damage and ignores crowd control for the duration, often during a dash or transformation.',
+      'Invulnerable units are immune to most negative effects. Additionally, when a unit gains Invulnerability, it receives a Dispel effect. Most Invulnerability effects cannot be dispelled.',
     meaningVi:
-      'Không nhận sát thương và không chịu khống chế trong thời gian hiệu lực, thường xuất hiện khi lướt hoặc biến hình.',
+      'Miễn nhiễm hầu hết hiệu ứng bất lợi. Ngoài ra, khi nhận trạng thái Bất khả xâm phạm, đơn vị còn được nhận ngay 1 lần Giải trừ (Dispel). Hầu hết không thể bị Giải trừ.',
     colorGroup: 'mechanic',
   },
   {
     id: 'untargetable',
     category: 'defense_immunity',
-    termEn: 'Untargetable',
+    termEn: 'Untargetability',
     termVi: 'Không thể bị chọn mục tiêu',
-    aliasesEn: ['Untargetable', 'Un-targetable', 'Cannot be Targeted', 'Not Targetable'],
+    aliasesEn: ['Untargetability', 'Untargetable', 'Un-targetable', 'Cannot be Targeted', 'Not Targetable'],
     aliasesVi: ['Không thể bị chọn mục tiêu', 'Không thể bị chọn', 'Không thể chọn mục tiêu'],
     meaningEn:
-      'Cannot be targeted by targeted skills or basic attacks, though already-flying projectiles may still hit.',
+      'Untargetable units cannot be targeted by skills but can still be affected by AoE effects. Most untargetability effects cannot be dispelled.',
     meaningVi:
-      'Kỹ năng chỉ định mục tiêu và đòn đánh thường không thể nhắm vào, nhưng đạn đang bay vẫn có thể trúng.',
+      'Không thể bị kỹ năng chọn làm mục tiêu, nhưng vẫn chịu ảnh hưởng từ các hiệu ứng diện rộng (AoE). Hầu hết không thể bị Giải trừ.',
+    colorGroup: 'mechanic',
+  },
+  {
+    id: 'stability',
+    category: 'defense_immunity',
+    termEn: 'Stability',
+    termVi: 'Vững vàng',
+    aliasesEn: ['Stability', 'Stable'],
+    aliasesVi: ['Vững vàng', 'Kháng đẩy lùi', 'Miễn dịch chuyển'],
+    meaningEn:
+      'Units affected by Stability are immune to knock-up and knock-back effects and are unaffected by certain displacement skills.',
+    meaningVi:
+      'Đơn vị ở trạng thái Vững vàng miễn nhiễm hiệu ứng hất tung và đẩy lùi, đồng thời không bị ảnh hưởng bởi một số kỹ năng dịch chuyển vị trí.',
+    colorGroup: 'mechanic',
+  },
+  {
+    id: 'ethereal',
+    category: 'defense_immunity',
+    termEn: 'Ethereal',
+    termVi: 'Hư vô',
+    aliasesEn: ['Ethereal', 'Ethereal Form', 'Ethereal State'],
+    aliasesVi: ['Hư vô', 'Trạng thái Hư vô'],
+    meaningEn:
+      'Units affected by Ethereal are Disarmed and receive 100% final physical damage reduction, but they become more vulnerable to magic damage.',
+    meaningVi:
+      'Đơn vị ở trạng thái Hư vô bị Giải giới và nhận 100% Kháng sát thương vật lý cuối, nhưng sẽ chịu nhiều sát thương phép hơn.',
     colorGroup: 'mechanic',
   },
   {
@@ -886,35 +1026,36 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     id: 'dispel-cleanse',
     category: 'defense_immunity',
-    termEn: 'Dispel / Cleanse',
-    termVi: 'Giải trừ / Thanh tẩy',
-    aliasesEn: ['Dispel / Cleanse', 'Dispel', 'Dispels', 'Dispelled', 'Dispelling', 'Cleanse', 'Cleansed', 'Purify', 'Unpurgeable'],
+    termEn: 'Dispel',
+    termVi: 'Giải trừ',
+    aliasesEn: ['Dispel / Cleanse', 'Dispel', 'Dispell', 'Dispels', 'Dispelled', 'Dispelling', 'Cleanse', 'Cleansed', 'Purify', 'Unpurgeable'],
     aliasesVi: ['Giải trừ', 'Thanh tẩy', 'Giải hiệu ứng', 'Giải trừ hiệu ứng'],
-    meaningEn:
-      'Removes harmful debuffs and crowd control from allies, or strips beneficial buffs from enemies.',
-    meaningVi: 'Xóa hiệu ứng bất lợi và khống chế trên đồng minh, hoặc xóa hiệu ứng có lợi trên kẻ địch.',
+    meaningEn: 'Removes some negative effects from allies or positive effects from enemies.',
+    meaningVi: 'Gỡ bỏ một số hiệu ứng bất lợi trên đồng minh hoặc hiệu ứng có lợi trên kẻ địch.',
     colorGroup: 'mechanic',
   },
   {
     id: 'stealth',
     category: 'defense_immunity',
-    termEn: 'Stealth / Invisible',
+    termEn: 'Invisibility',
     termVi: 'Tàng hình',
-    aliasesEn: ['Stealth / Invisible', 'Stealth', 'Stealthed', 'Stealthy', 'Invisible', 'Invisibility'],
+    aliasesEn: ['Invisibility', 'Invisible', 'Stealth / Invisible', 'Stealth', 'Stealthed', 'Stealthy'],
     aliasesVi: ['Tàng hình', 'Ẩn thân', 'Vô hình'],
-    meaningEn: 'Hides the hero from enemy targeting until it attacks or is revealed.',
-    meaningVi: 'Ẩn thân, kẻ địch không thể chọn làm mục tiêu trực tiếp cho đến khi tấn công hoặc bị lộ diện.',
+    meaningEn:
+      'Invisible units conceal their presence, vanishing from the battlefield. They cannot be targeted by skills but are still affected by area-of-effect (AoE) effects. Most invisibility effects cannot be dispelled.',
+    meaningVi:
+      'Đơn vị Tàng hình ẩn thân khỏi chiến trường, không thể bị chọn mục tiêu bởi kỹ năng nhưng vẫn chịu ảnh hưởng của kỹ năng diện rộng (AoE). Hầu hết không thể bị Giải trừ.',
     colorGroup: 'mechanic',
   },
   {
-    id: 'reveal-true-sight',
+    id: 'fluorescence',
     category: 'defense_immunity',
-    termEn: 'Reveal / True Sight',
-    termVi: 'Lộ tàng hình',
-    aliasesEn: ['Reveal / True Sight', 'Reveal', 'Revealed', 'True Sight', 'True Sight Reveal', 'Detect Stealth'],
-    aliasesVi: ['Lộ tàng hình', 'Soi tàng hình', 'Phát hiện tàng hình'],
-    meaningEn: 'Breaks Stealth and lets the team target hidden enemies.',
-    meaningVi: 'Phá trạng thái Tàng hình, cho phép cả đội tấn công mục tiêu đang ẩn thân.',
+    termEn: 'Fluorescence',
+    termVi: 'Huỳnh quang / Lộ tàng hình',
+    aliasesEn: ['Fluorescence', 'Reveal / True Sight', 'Reveal', 'Revealed', 'True Sight', 'Detect Stealth'],
+    aliasesVi: ['Huỳnh quang', 'Lộ tàng hình', 'Soi tàng hình', 'Phát hiện tàng hình'],
+    meaningEn: 'Units affected by Fluorescence cannot become invisible.',
+    meaningVi: 'Đơn vị chịu hiệu ứng Huỳnh quang không thể rơi vào trạng thái Tàng hình.',
     colorGroup: 'mechanic',
   },
 
