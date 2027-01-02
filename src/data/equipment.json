@@ -83,7 +83,7 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Sinh Lực",
+          "title": "3★ Kỹ năng: Vital Force",
           "items": [
             {
               "kind": "bullet",
@@ -96,7 +96,7 @@
           "icon": "images/gear-skills/heart-of-tarrasque-3.jpg"
         },
         {
-          "title": "4★ Rune - Vida Cường Hóa",
+          "title": "4★ Rune - Empowered Vida",
           "items": [
             {
               "kind": "bullet",
@@ -109,7 +109,7 @@
           "icon": "images/gear-skills/heart-of-tarrasque-4.jpg"
         },
         {
-          "title": "5★ Rune - Quyết Tâm",
+          "title": "5★ Rune - Resolution",
           "items": [
             {
               "kind": "bullet",
@@ -172,7 +172,7 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Tác Động Băng Giá",
+          "title": "3★ Kỹ năng: Frosty Impact",
           "items": [
             {
               "kind": "bullet",
@@ -185,7 +185,7 @@
           "icon": "images/gear-skills/shiva-s-guard-3.jpg"
         },
         {
-          "title": "4★ Rune - Da Băng",
+          "title": "4★ Rune - Frozen Skin",
           "items": [
             {
               "kind": "bullet",
@@ -198,11 +198,11 @@
           "icon": "images/gear-skills/shiva-s-guard-4.jpg"
         },
         {
-          "title": "5★ Rune - Lạnh Buốt",
+          "title": "5★ Rune - Deep Cold",
           "items": [
             {
               "kind": "bullet",
-              "text": "Kéo dài thời gian của Tác Động Băng Giá lên 8 giây, đồng thời giảm thêm 25% Hồi phục HP và Tỷ lệ Hút máu của mục tiêu.",
+              "text": "Kéo dài thời gian của Frosty Impact lên 8 giây, đồng thời giảm thêm 25% Hồi phục HP và Tỷ lệ Hút máu của mục tiêu.",
               "depth": 0,
               "textEn": "Extends the duration of Frosty Impact to 8s, reducing HP Regen and Lifesteal Rate by an extra 25%."
             }
@@ -267,7 +267,7 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Ảo Ảnh",
+          "title": "3★ Kỹ năng: Illusion",
           "items": [
             {
               "kind": "bullet",
@@ -280,7 +280,7 @@
           "icon": "images/gear-skills/manta-style-3.jpg"
         },
         {
-          "title": "4★ Rune - Tăng Tốc",
+          "title": "4★ Rune - Haste",
           "items": [
             {
               "kind": "bullet",
@@ -293,7 +293,7 @@
           "icon": "images/gear-skills/manta-style-4.jpg"
         },
         {
-          "title": "5★ Rune - Mờ Dần",
+          "title": "5★ Rune - Fadeout",
           "items": [
             {
               "kind": "bullet",
@@ -307,7 +307,7 @@
         }
       ],
       "image": "images/equipment/manta-style.jpg",
-      "summary": "Triệu hồi 2 Ảo ảnh để nhân đôi áp lực, kèm Rune Tăng Tốc và loại bỏ hiệu ứng bất lợi.",
+      "summary": "Triệu hồi 2 Ảo ảnh để nhân đôi áp lực, kèm Rune Haste và loại bỏ hiệu ứng bất lợi.",
       "summaryEn": "Summons 2 Illusions to duplicate pressure, with Haste and debuff removal runes."
     },
     {
@@ -361,7 +361,7 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Phản Đòn I",
+          "title": "3★ Kỹ năng: Reflection I",
           "items": [
             {
               "kind": "bullet",
@@ -374,7 +374,7 @@
           "icon": "images/gear-skills/blade-mail-3.jpg"
         },
         {
-          "title": "4★ Rune - Phản Đòn II",
+          "title": "4★ Rune - Reflection II",
           "items": [
             {
               "kind": "bullet",
@@ -387,7 +387,7 @@
           "icon": "images/gear-skills/blade-mail-4.jpg"
         },
         {
-          "title": "5★ Rune - Thép Kiên Cố",
+          "title": "5★ Rune - Ironclad",
           "items": [
             {
               "kind": "bullet",
@@ -454,7 +454,7 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Hào Quang Thiêu Đốt",
+          "title": "3★ Kỹ năng: Flaming Radiance",
           "items": [
             {
               "kind": "bullet",
@@ -467,7 +467,7 @@
           "icon": "images/gear-skills/radiance-3.jpg"
         },
         {
-          "title": "4★ Rune - Chói Mắt",
+          "title": "4★ Rune - Dazzling Sight",
           "items": [
             {
               "kind": "bullet",
@@ -480,7 +480,7 @@
           "icon": "images/gear-skills/radiance-4.jpg"
         },
         {
-          "title": "5★ Rune - Lóe Chớp Tức Thời",
+          "title": "5★ Rune - Instant Flash",
           "items": [
             {
               "kind": "bullet",
@@ -548,7 +548,7 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Tia Sét Liên Hoàn",
+          "title": "3★ Kỹ năng: Chain Lightning",
           "items": [
             {
               "kind": "bullet",
@@ -561,11 +561,11 @@
           "icon": "images/gear-skills/maelstrom-3.jpg"
         },
         {
-          "title": "4★ Rune - Kích Hoạt Tức Thời",
+          "title": "4★ Rune - Instant Charge",
           "items": [
             {
               "kind": "bullet",
-              "text": "Nhận 6 Tốc độ di chuyển và Tăng tốc khi vào trận, kéo dài đến hết trận. Giảm thời gian chờ kích hoạt Tia Sét Liên Hoàn xuống 2.5 giây.",
+              "text": "Nhận 6 Tốc độ di chuyển và Tăng tốc khi vào trận, kéo dài đến hết trận. Giảm thời gian chờ kích hoạt Chain Lightning xuống 2.5 giây.",
               "depth": 0,
               "textEn": "Grants 6 Move SPD and Haste upon entering battle until it ends. Reduces the trigger interval of Chain Lightning to 2.5s."
             }
@@ -574,11 +574,11 @@
           "icon": "images/gear-skills/maelstrom-4.jpg"
         },
         {
-          "title": "5★ Rune - Quá Tải",
+          "title": "5★ Rune - Overloading",
           "items": [
             {
               "kind": "bullet",
-              "text": "Tăng số lần nảy của Tia Sét Liên Hoàn lên 5 lần.",
+              "text": "Tăng số lần nảy của Chain Lightning lên 5 lần.",
               "depth": 0,
               "textEn": "Increases Chain Lightning's jump attempts to 5."
             }
@@ -588,7 +588,7 @@
         }
       ],
       "image": "images/equipment/maelstrom.jpg",
-      "summary": "Tia sét liên hoàn từ Đòn đánh thường nảy tới 3 mục tiêu, cùng Rune Quá Tải mở rộng lên 5 lần nảy.",
+      "summary": "Tia sét liên hoàn từ Đòn đánh thường nảy tới 3 mục tiêu, cùng Rune Overloading mở rộng lên 5 lần nảy.",
       "summaryEn": "Chain lightning on Basic Attacks that bounces to 3 targets, with an Overloading Rune that extends it to 5 jumps."
     },
     {
@@ -635,7 +635,7 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Bùng Nổ Phép",
+          "title": "3★ Kỹ năng: Arcane Blast",
           "items": [
             {
               "kind": "bullet",
@@ -648,11 +648,11 @@
           "icon": "images/gear-skills/dagon-3.jpg"
         },
         {
-          "title": "4★ Rune - Dòng Chảy Năng Lượng",
+          "title": "4★ Rune - Charged Flow",
           "items": [
             {
               "kind": "bullet",
-              "text": "Khi vào trận, nhận 10 Năng lượng mỗi giây trong 10 giây. Ngoài ra, tăng lượng sát thương cộng thêm của Bùng Nổ Phép lên 0.9 * Cường độ phép.",
+              "text": "Khi vào trận, nhận 10 Năng lượng mỗi giây trong 10 giây. Ngoài ra, tăng lượng sát thương cộng thêm của Arcane Blast lên 0.9 * Cường độ phép.",
               "depth": 0,
               "textEn": "Upon entering the battle, gains 10 Energy/s for 10s. Additionally, increases Arcane Blast's DMG Bonus to 0.9 *Magic Intensity."
             }
@@ -661,11 +661,11 @@
           "icon": "images/gear-skills/dagon-4.jpg"
         },
         {
-          "title": "5★ Rune - Chữa Lành Phép",
+          "title": "5★ Rune - Arcane Cure",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hồi 60% sát thương Dagon gây ra cho người thi triển. Ngoài ra, tăng lượng sát thương cộng thêm của Bùng Nổ Phép lên 1.1 * Cường độ phép.",
+              "text": "Hồi 60% sát thương Dagon gây ra cho người thi triển. Ngoài ra, tăng lượng sát thương cộng thêm của Arcane Blast lên 1.1 * Cường độ phép.",
               "depth": 0,
               "textEn": "Heals the caster for 60% of Dagon's DMG dealt. Additionally, increases Arcane Blast's DMG Bonus to 1.1 *Magic Intensity."
             }
@@ -717,7 +717,7 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Kháng Đòn",
+          "title": "3★ Kỹ năng: Resist",
           "items": [
             {
               "kind": "bullet",
@@ -730,7 +730,7 @@
           "icon": "images/gear-skills/vanguard-3.jpg"
         },
         {
-          "title": "4★ Rune - Hồi Phục Tức Thời",
+          "title": "4★ Rune - Instant Recovery",
           "items": [
             {
               "kind": "bullet",
@@ -743,7 +743,7 @@
           "icon": "images/gear-skills/vanguard-4.jpg"
         },
         {
-          "title": "5★ Rune - Cường Hóa Đỡ Đòn",
+          "title": "5★ Rune - Empowered Block",
           "items": [
             {
               "kind": "bullet",
@@ -818,7 +818,7 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Tầm Nhìn Phép",
+          "title": "3★ Kỹ năng: Arcane Vision",
           "items": [
             {
               "kind": "bullet",
@@ -831,7 +831,7 @@
           "icon": "images/gear-skills/veil-of-discord-3.jpg"
         },
         {
-          "title": "4★ Rune - Hồi Phục Tức Thời",
+          "title": "4★ Rune - Instant Recovery",
           "items": [
             {
               "kind": "bullet",
@@ -844,7 +844,7 @@
           "icon": "images/gear-skills/veil-of-discord-4.jpg"
         },
         {
-          "title": "5★ Rune - Tầm Nhìn Cường Hóa",
+          "title": "5★ Rune - Empowered Vision",
           "items": [
             {
               "kind": "bullet",
@@ -908,7 +908,7 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Ma Lực",
+          "title": "3★ Kỹ năng: Magic Force",
           "items": [
             {
               "kind": "bullet",
@@ -921,7 +921,7 @@
           "icon": "images/gear-skills/oblivion-staff-3.jpg"
         },
         {
-          "title": "4★ Rune - Thao Tác Nhanh",
+          "title": "4★ Rune - Swift Gesture",
           "items": [
             {
               "kind": "bullet",
@@ -934,7 +934,7 @@
           "icon": "images/gear-skills/oblivion-staff-4.jpg"
         },
         {
-          "title": "5★ Rune - Dòng Chảy Năng Lượng",
+          "title": "5★ Rune - Charged Flow",
           "items": [
             {
               "kind": "bullet",
@@ -997,7 +997,7 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Sắc Bén",
+          "title": "3★ Kỹ năng: Sharp Force",
           "items": [
             {
               "kind": "bullet",
@@ -1010,7 +1010,7 @@
           "icon": "images/gear-skills/falcon-blade-3.jpg"
         },
         {
-          "title": "4★ Rune - Lực Tận Tâm",
+          "title": "4★ Rune - Devoted Force",
           "items": [
             {
               "kind": "bullet",
@@ -1023,7 +1023,7 @@
           "icon": "images/gear-skills/falcon-blade-4.jpg"
         },
         {
-          "title": "5★ Rune - Dòng Chảy Năng Lượng",
+          "title": "5★ Rune - Charged Flow",
           "items": [
             {
               "kind": "bullet",
@@ -1085,7 +1085,7 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Kiểm Soát Ngắt Chiêu",
+          "title": "3★ Kỹ năng: Interruption Grip",
           "items": [
             {
               "kind": "bullet",
@@ -1098,7 +1098,7 @@
           "icon": "images/gear-skills/sange-3.jpg"
         },
         {
-          "title": "4★ Rune - Hồi Phục Tức Thời",
+          "title": "4★ Rune - Instant Recovery",
           "items": [
             {
               "kind": "bullet",
@@ -1111,7 +1111,7 @@
           "icon": "images/gear-skills/sange-4.jpg"
         },
         {
-          "title": "5★ Rune - Gạt Đòn",
+          "title": "5★ Rune - Parry",
           "items": [
             {
               "kind": "bullet",

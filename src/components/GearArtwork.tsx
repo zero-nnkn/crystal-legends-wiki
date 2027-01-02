@@ -49,7 +49,7 @@ export function GearArtwork({
   imageClassName,
   imageTestId,
   compact,
-  loading = 'lazy',
+  loading = 'eager',
   badgeClassName,
   children,
 }: {

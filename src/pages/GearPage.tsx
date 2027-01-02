@@ -130,15 +130,29 @@ function GearStatsGrid({
       {nodes.map((node, index) => (
         <li
           key={`${index}-${node.text}`}
-          className="flex min-w-0 items-start gap-1.5 rounded-lg border border-borderwarm/55 bg-cream/35 px-2 py-1.5 text-[12px] leading-snug text-inksoft"
+          className="flex min-w-0 items-start gap-1.5 rounded-lg border border-borderwarm/55 bg-cream/35 px-2 py-1.5 text-[12px] leading-snug"
         >
           <span className="mt-[5px] h-1 w-1 shrink-0 rounded-full bg-amber" aria-hidden="true" />
           <span className="min-w-0 break-words">
-            <RichSkillText text={equipmentNodeText(node, lang)} />
+            <PlainStatText text={equipmentNodeText(node, lang)} />
           </span>
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Basic Stats stay plain and readable: muted label + crisp bold value (no glossary colours). */
+function PlainStatText({ text }: { text: string }) {
+  const sep = text.indexOf(':');
+  if (sep < 0) return <span className="font-semibold text-ink">{text}</span>;
+  const label = text.slice(0, sep + 1);
+  const value = text.slice(sep + 1).trim();
+  return (
+    <>
+      <span className="font-medium text-muted">{label}</span>{' '}
+      <span className="font-bold text-ink">{value}</span>
+    </>
   );
 }
 
@@ -219,7 +233,7 @@ function EquipmentCard({
             title={summary}
             className="mt-2.5 line-clamp-1 rounded-lg border border-amber/25 bg-amberwash/35 px-2.5 py-1.5 text-[12px] font-medium leading-snug text-inksoft"
           >
-            <RichSkillText text={summary} />
+            {summary}
           </p>
         )}
 
@@ -227,7 +241,7 @@ function EquipmentCard({
           <div className="mt-3 space-y-3 border-t border-borderwarm/60 pt-3" data-testid="gear-detail">
             {summary && (
               <p className="rounded-lg border border-amber/30 bg-amberwash/35 px-3 py-2 text-[12.5px] font-medium leading-relaxed text-inksoft">
-                <RichSkillText text={summary} />
+                {summary}
               </p>
             )}
             {item.sections.map((section, index) => {
