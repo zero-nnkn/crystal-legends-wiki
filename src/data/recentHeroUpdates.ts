@@ -1,18 +1,53 @@
 /**
  * TEMPORARY — "Recently Updated First" ordering for /heroes.
  *
- * Lists the newly skill/awakening-extracted video heroes (45, newest first)
- * followed by the 21 Promotion Gear heroes whose data was already updated, in
- * newest-first order. Once all 111 heroes have updated data, delete this file
- * and remove the temporary ordering block from HeroesPage.tsx.
+ * Lists the newly extracted Batch 2 Global heroes (38, newest first) followed by
+ * earlier video-extracted, Promotion Gear and skill-extracted heroes in
+ * newest-first order, deduplicated. Once all 111 heroes have updated data,
+ * delete this file and remove the temporary ordering block from HeroesPage.tsx.
  */
 export const RECENTLY_UPDATED_HERO_SLUGS: readonly string[] = [
-  'brewmaster',
-  'crimson-mars',
+  'lil-naga',
+  'mecha-racoon',
+  'soul-guard',
+  'enchanter',
+  'zeus',
+  'divine-guard',
+  'troll',
+  'venom-dragon',
+  'little',
+  'axe-monarch',
+  'enchantress',
   'mageblade',
+  'minotaur',
+  'wolfy',
+  'crimson-mars',
+  'bone-monarch',
+  'wavehunter',
+  'silver-sting',
+  'dual-dragon',
+  'bugsy',
+  'fantasy-venerable',
+  'bryrona',
+  'alchemist',
+  'storm-spirit',
+  'branco-bull',
+  'explosive-expert',
+  'sniper',
+  'valkyrie',
+  'dragon-knight',
+  'matron-spider',
+  'the-witcher',
+  'blue-doom',
+  'divine-bull',
+  'pixie-sprite',
+  'bone-archer',
+  'spirit-of-ashes',
+  'jammer',
+  'ancient-stag',
+  'brewmaster',
   'beast-king',
   'blue-pudge',
-  'wolfy',
   'phantom-assassin',
   'sorcerer',
   'dark-prophet',
@@ -60,16 +95,9 @@ export const RECENTLY_UPDATED_HERO_SLUGS: readonly string[] = [
   'queen-of-pain',
   'guardian-treant',
   'timbernatic',
-  'silver-sting',
   'crimson-count',
   'warrior-monk',
   'gearwork',
   'stoutback',
-  'alchemist',
-  'bone-monarch',
-  'branco-bull',
-  'little',
-  'axe-monarch',
-  'dragon-knight',
   'tidal-wave',
 ];

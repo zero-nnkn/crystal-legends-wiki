@@ -290,7 +290,8 @@ const EXPECTED_ELEMENT_SLUGS = {
   ],
 };
 const EXPECTED_NULL_ELEMENT_SLUGS = ['enchanter', 'morphling'];
-// 45 heroes visited in the 15m53s Crystal Legends Global video, with all four
+// 83 heroes visited in the Crystal Legends Global videos (45 in the 15m53s video +
+// 38 in the Batch 2 14m55s video), with all four
 // skill icons + official Lvl 80 Details (and ①②③ upgrades) extracted from it.
 const VIDEO_SKILL_HERO_SLUGS = [
   'phantom-assassin',
@@ -338,8 +339,46 @@ const VIDEO_SKILL_HERO_SLUGS = [
   'storm-bear',
   'lil-deer',
   'queen-of-pain',
+  'lil-naga',
+  'mecha-racoon',
+  'soul-guard',
+  'enchanter',
+  'zeus',
+  'divine-guard',
+  'troll',
+  'venom-dragon',
+  'little',
+  'axe-monarch',
+  'enchantress',
+  'mageblade',
+  'minotaur',
+  'wolfy',
+  'crimson-mars',
+  'bone-monarch',
+  'wavehunter',
+  'silver-sting',
+  'dual-dragon',
+  'bugsy',
+  'fantasy-venerable',
+  'bryrona',
+  'alchemist',
+  'storm-spirit',
+  'branco-bull',
+  'explosive-expert',
+  'sniper',
+  'valkyrie',
+  'dragon-knight',
+  'matron-spider',
+  'the-witcher',
+  'blue-doom',
+  'divine-bull',
+  'pixie-sprite',
+  'bone-archer',
+  'spirit-of-ashes',
+  'jammer',
+  'ancient-stag',
 ];
-// 24 live-awakened heroes whose Awaken tab was shown in the video.
+// 32 live-awakened heroes whose Awaken tab was shown in the video (24 + 8 Batch 2).
 const VIDEO_AWAKEN_ICON_SLUGS = [
   'phantom-assassin',
   'sorcerer',
@@ -365,6 +404,14 @@ const VIDEO_AWAKEN_ICON_SLUGS = [
   'shadow-fiend',
   'storm-bear',
   'queen-of-pain',
+  'lil-naga',
+  'venom-dragon',
+  'little',
+  'axe-monarch',
+  'enchantress',
+  'mageblade',
+  'sniper',
+  'divine-bull',
 ];
 const SKILL_ICON_SIZE = 112;
 const AWAKEN_ICON_SIZE = 128;
@@ -565,9 +612,9 @@ const EXPECTED_AWAKENING_HEROES = {
   'doomsday-envoy': { vi: "Phán Quyết Hỏa Viêm", en: "Blazing Judgment", upcoming: true, releaseDate: '2027-01-04' },
   'zeus': { vi: "Quyền Năng Thần Sấm", en: "Power of Thunder", upcoming: true, releaseDate: '2027-01-04' },
   'slaughterflower': { vi: "Rìu Xé Hồn", en: "Soulrend Axe", upcoming: false },
-  'little': { vi: "Gậy Hồi Âm", en: "Echo Staff", upcoming: false },
-  'axe-monarch': { vi: "Rìu Xẻ Núi", en: "Mountain Splitter Axe", upcoming: false },
-  'divine-bull': { vi: "Đại Địa Chi Chùy", en: "Earthshaker Hammer", upcoming: false },
+  'little': { vi: "Gậy Hồi Âm", en: "Staff of Echo", upcoming: false },
+  'axe-monarch': { vi: "Rìu Xẻ Vách", en: "Cliff Splitter", upcoming: false },
+  'divine-bull': { vi: "Đại Địa Chi Chùy", en: "Hammer of Earth", upcoming: false },
   'selena': { vi: "Luân Xa Ánh Trăng", en: "Luna Chakram", upcoming: false },
   'swordmaster': { vi: "Nanh Lửa", en: "Fiery Fang", upcoming: false },
   'sorcerer': { vi: "Trượng Ác Ý", en: "Staff of Malice", upcoming: false },
@@ -579,13 +626,13 @@ const EXPECTED_AWAKENING_HEROES = {
   'apespear': { vi: "Thương Hầu Vương", en: "Monkey King's Spear", upcoming: false },
   'undead-lord': { vi: "Khóa Hồn", en: "Soulbinder", upcoming: false },
   'dark-raven': { vi: "Trượng Trói Hồn", en: "Staff of Soulbinding", upcoming: false },
-  'enchantress': { vi: "Tinh Xoáy", en: "Star Swirl", upcoming: false },
+  'enchantress': { vi: "Tinh Xoáy", en: "Stellar Spiral", upcoming: false },
   'voodoo-doctor': { vi: "Trượng Tiên Dược", en: "Elixir Staff", upcoming: false },
   'medusa': { vi: "Cung Rắn Hoàng Kim", en: "Golden Serpent Bow", upcoming: false },
   'phoenix': { vi: "Vương Miện Bất Diệt", en: "Undying Crown", upcoming: false },
-  'mageblade': { vi: "Khắc Tinh Pháp Sư", en: "Mage Bane", upcoming: false },
+  'mageblade': { vi: "Kẻ Chặn Phép", en: "Spell Blocker", upcoming: false },
   'demon-warlock': { vi: "Pháp Trượng Vịt Đen", en: "Black Duck Staff", upcoming: false },
-  'lil-naga': { vi: "Lưỡi Dao Hải Thần", en: "Sea God’s Blade", upcoming: false },
+  'lil-naga': { vi: "Lưỡi Dao Hải Ca", en: "Seasong Edge", upcoming: false },
   'bone-mage': { vi: "Quyền Trượng Bất Hủ", en: "Immortal Scepter", upcoming: false },
   'blue-pudge': { vi: "Huỳnh Quang Trí Tuệ", en: "Luminescent Wisdom", upcoming: false },
   'silencer': { vi: "Lưỡi Dao Vô Ngôn", en: "Silent Blade", upcoming: false },
@@ -599,8 +646,8 @@ const EXPECTED_AWAKENING_HEROES = {
   'centaur': { vi: "Rìu Xẻ Đất", en: "Earthshatter Axe", upcoming: false },
   'swiftwind': { vi: "Cung Đại Bàng", en: "Eagle Bow", upcoming: false },
   'electric-soul': { vi: "Tia Chớp", en: "Thunderbolt", upcoming: false },
-  'sniper': { vi: "Súng Huyền Thoại", en: "Legendary Gun", upcoming: false },
-  'venom-dragon': { vi: "Cánh Kịch Độc", en: "Venomous Wings", upcoming: false },
+  'sniper': { vi: "Hỏa Khí Huyền Bí", en: "Mystic Firearm", upcoming: false },
+  'venom-dragon': { vi: "Cánh Độc", en: "Toxic Wings", upcoming: false },
   'phantom-assassin': { vi: "Song Ảnh Đao", en: "Dual Shadowblades", upcoming: false },
 };
 const EXPECTED_UNSPOILED_UPCOMING_AWAKENING_SLUGS = [
