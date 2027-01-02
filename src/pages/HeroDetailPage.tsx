@@ -84,11 +84,11 @@ function formatAwakeningDate(iso: string, lang: 'vi' | 'en'): string {
   });
 }
 
-function skillTagKind(slot: number, tag: string): 'ultimate' | 'passive' | 'aura' | null {
+function skillTagKind(slot: number, tag: string): 'ultimate' | 'passive' | 'buff' | null {
   if (slot === 1) return 'ultimate';
   const norm = tag.trim().toLowerCase();
   if (norm === 'bị động' || norm === 'passive') return 'passive';
-  if (norm === 'aura' || norm === 'hào quang') return 'aura';
+  if (norm === 'buff' || norm === 'aura' || norm === 'hào quang') return 'buff';
   return null;
 }
 
@@ -420,7 +420,7 @@ export function HeroDetailPage() {
                   ? t.hero.ultimate
                   : tagKind === 'passive'
                     ? t.hero.passive
-                    : tagKind === 'aura'
+                    : tagKind === 'buff'
                       ? t.hero.aura
                       : '';
               const displayName = skillName(skill, lang);
@@ -455,9 +455,9 @@ export function HeroDetailPage() {
                           'inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold',
                           tagKind === 'ultimate'
                             ? 'border-amber/60 bg-amberwash text-goldink'
-                            : tagKind === 'aura'
-                              ? 'border-teal/45 bg-tealwash/70 text-tealdeep'
-                              : 'border-borderwarm bg-paper text-inksoft',
+                            : tagKind === 'buff'
+                              ? 'border-[#CCA954]/60 bg-[#FBF3DC]/75 text-[#8A6112] dark:border-[#E5C158]/50 dark:bg-[#332914] dark:text-[#F5D67A]'
+                              : 'border-[#8B5CF6]/45 bg-[#F3EEFF]/80 text-[#6D28D9] dark:border-[#A78BFA]/45 dark:bg-[#241B38] dark:text-[#C4B5FD]',
                         )}
                       >
                         {tagLabelText}
