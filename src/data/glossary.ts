@@ -1032,9 +1032,9 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     aliasesEn: ['STR', 'Strength', 'Strength Attribute'],
     aliasesVi: ['Sức mạnh', 'Điểm sức mạnh'],
     meaningEn:
-      'Strength — core hero attribute. Each 1 STR grants +18 Max HP and +0.15 Physical Armor.',
+      'Strength — core hero attribute. Each 1 STR grants +18 Max HP and +0.15 Physical Armor (plus +1 Physical ATK if it is the hero\'s primary attribute).',
     meaningVi:
-      'Sức mạnh — chỉ số cơ bản của tướng. Mỗi 1 STR tăng +18 Max HP và +0.15 Giáp vật lý.',
+      'Sức mạnh — chỉ số cơ bản của tướng. Mỗi 1 STR tăng +18 Max HP, +0.15 Giáp vật lý (cộng thêm +1 Công vật lý nếu là thuộc tính chính của tướng).',
     colorGroup: 'crit',
   },
   {
@@ -1045,9 +1045,9 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     aliasesEn: ['Agility / AGI', 'Agility', 'AGI', 'Agility Attribute'],
     aliasesVi: ['Nhanh nhẹn', 'AGI', 'Mẫn tiệp'],
     meaningEn:
-      'Agility — core hero attribute. Each 1 AGI grants +0.4 Physical Crit, +0.4 Physical ATK, and +0.08 Physical Armor.',
+      'Agility — core hero attribute. Each 1 AGI grants +0.4 Physical Crit, +0.4 Physical ATK, and +0.08 Physical Armor (plus +1 Physical ATK if it is the hero\'s primary attribute).',
     meaningVi:
-      'Nhanh nhẹn — chỉ số cơ bản của tướng. Mỗi 1 AGI tăng +0.4 Chí mạng vật lý, +0.4 Công vật lý và +0.08 Giáp vật lý.',
+      'Nhanh nhẹn — chỉ số cơ bản của tướng. Mỗi 1 AGI tăng +0.4 Chí mạng vật lý, +0.4 Công vật lý, +0.08 Giáp vật lý (cộng thêm +1 Công vật lý nếu là thuộc tính chính của tướng).',
     colorGroup: 'agility',
   },
   {
@@ -1058,9 +1058,9 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     aliasesEn: ['Intelligence / INT', 'Intelligence', 'INT', 'Intelligence Attribute'],
     aliasesVi: ['Trí tuệ', 'Trí lực', 'INT'],
     meaningEn:
-      'Intelligence — core hero attribute. Each 1 INT grants +2.4 Magic Intensity and +0.1 Magic Resist.',
+      'Intelligence — core hero attribute. Each 1 INT grants +2.4 Magic Intensity and +0.1 Magic Resist (plus +1 Physical ATK if it is the hero\'s primary attribute).',
     meaningVi:
-      'Trí tuệ — chỉ số cơ bản của tướng. Mỗi 1 INT tăng +2.4 Cường độ phép và +0.1 Kháng phép.',
+      'Trí tuệ — chỉ số cơ bản của tướng. Mỗi 1 INT tăng +2.4 Cường độ phép, +0.1 Kháng phép (cộng thêm +1 Công vật lý nếu là thuộc tính chính của tướng).',
     colorGroup: 'intelligence',
   },
 ];
