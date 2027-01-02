@@ -1,8 +1,10 @@
 import { assetUrl } from './utils';
+import { gearRarityCanvasStroke } from './gearRarityBorder';
 import {
   HERO_PORTRAIT_CROP_SCALE,
   heroRarityCanvasStroke,
 } from './heroRarityBorder';
+import type { EquipmentCategory } from './types';
 
 export const TIER_LIST_POSTER_WIDTH = 1200;
 export const TIER_LIST_POSTER_EXPORT_SCALE = 2;
@@ -16,6 +18,8 @@ export interface TierListPosterItem {
   image?: string;
   /** Verified base-star tier (1-3) used for the hero rarity border stroke. */
   initialStars?: 1 | 2 | 3 | null;
+  /** Gear category used for the verified Unique (red) / Common (silver-white) border stroke. */
+  category?: EquipmentCategory;
 }
 
 export interface TierListPosterTier {
@@ -423,7 +427,9 @@ export async function renderTierListPosterToCanvas(
         const image = source ? loaded.get(source) : undefined;
         const tileStroke = isHero
           ? (heroRarityCanvasStroke(item.initialStars) ?? tileBorder)
-          : tileBorder;
+          : item.category
+            ? gearRarityCanvasStroke(item.category)
+            : tileBorder;
         if (image) {
           ctx.save();
           roundedRectPath(ctx, tileX, tileY, tileWidth, tileHeight, 10);

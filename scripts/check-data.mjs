@@ -3183,6 +3183,24 @@ for (const hero of heroes) {
 for (const item of equipment) {
   check(Boolean(item.image) && item.image.startsWith('images/equipment/'), `equipment image path missing: ${item.slug}`);
   check(await fileOk(item.image), `equipment image file missing: ${item.slug} (${item.image})`);
+  for (const [star, size] of [
+    ['3', 96],
+    ['4', 64],
+    ['5', 64],
+  ]) {
+    const section = item.sections.find((entry) => String(entry.titleEn || '').startsWith(`${star}★`));
+    check(Boolean(section), `equipment ${item.slug}: missing ${star}★ section for icon verification`);
+    const expectedIcon = `images/gear-skills/${item.slug}-${star}.jpg`;
+    check(
+      section?.icon === expectedIcon,
+      `equipment ${item.slug}: ${star}★ section icon must be ${expectedIcon}, found ${JSON.stringify(section?.icon)}`,
+    );
+    const dims = await jpegDimensions(expectedIcon);
+    check(
+      dims?.width === size && dims?.height === size,
+      `equipment ${item.slug}: ${expectedIcon} must be a ${size}x${size} JPEG, found ${dims ? `${dims.width}x${dims.height}` : 'missing/invalid'}`,
+    );
+  }
 }
 for (const boss of bosses) {
   check(Boolean(boss.image) && boss.image.startsWith('images/bosses/'), `boss image path missing: ${boss.slug}`);

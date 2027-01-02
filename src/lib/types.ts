@@ -138,6 +138,8 @@ export interface EquipmentSection {
   title: string;
   titleEn: string;
   items: EquipmentDetailNode[];
+  /** Repo-relative icon path for 3★ Skill / 4★ Rune / 5★ Rune blocks (e.g. "images/gear-skills/radiance-3.jpg"). */
+  icon?: string;
 }
 
 export interface EquipmentItem {

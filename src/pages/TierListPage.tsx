@@ -506,12 +506,8 @@ function GearTile({
             compact
             badgeClassName={removable ? 'left-5 top-1' : undefined}
             className={cx(
-              'rounded-md border-2 transition',
-              selected
-                ? 'border-teal ring-2 ring-teal/60 ring-offset-1 ring-offset-paper'
-                : isUnique
-                  ? 'border-amber/70 group-hover:border-teal'
-                  : 'border-teal/55 group-hover:border-amber',
+              'rounded-md transition',
+              selected && 'ring-2 ring-teal/60 ring-offset-1 ring-offset-paper',
             )}
           />
         </button>
@@ -1252,7 +1248,14 @@ export function TierListPage({ mode }: { mode: Mode }) {
           }
         } else {
           const item = gearById.get(id);
-          if (item) items.push({ id, name: equipmentDisplayName(item, lang), image: item.image });
+          if (item) {
+            items.push({
+              id,
+              name: equipmentDisplayName(item, lang),
+              image: item.image,
+              category: item.category,
+            });
+          }
         }
       }
       return {

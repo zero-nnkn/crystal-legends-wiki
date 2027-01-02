@@ -25,6 +25,7 @@ import {
   heroRarityBorderClass,
   heroRarityDataAttrs,
 } from '../lib/heroRarityBorder';
+import { gearRarityBorderClass, gearRarityDataAttrs } from '../lib/gearRarityBorder';
 import { SearchInput } from '../components/ui';
 import { GuideCategoryPill } from '../components/GuidePill';
 import {
@@ -153,7 +154,13 @@ function GearResultRow({ item, category, match }: GearResult) {
         data-result-type={isUnique ? 'unique-gear' : 'common-gear'}
         className="flex items-center gap-2.5 bg-paper px-3.5 py-2 transition-colors hover:bg-cream"
       >
-        <span className="h-9 w-[54px] shrink-0 overflow-hidden rounded border border-amber/70 bg-[#2a1a0e]">
+        <span
+          {...gearRarityDataAttrs(item.category)}
+          className={cx(
+            'h-9 w-[54px] shrink-0 overflow-hidden rounded bg-[#2a1a0e]',
+            gearRarityBorderClass(item.category),
+          )}
+        >
           <img
             src={assetUrl(item.image)}
             alt={name}
@@ -186,8 +193,8 @@ function GearResultRow({ item, category, match }: GearResult) {
           className={cx(
             'shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold',
             isUnique
-              ? 'border-amber/50 bg-amberwash text-goldink'
-              : 'border-teal/45 bg-tealwash text-tealdeep',
+              ? 'border-[#DC2626] bg-[#FEE2E2] text-[#B91C1C] dark:border-[#F05252] dark:bg-[#3B1A1A] dark:text-[#FCA5A5]'
+              : 'border-[#94A3B8] bg-[#F1F5F9] text-[#475569] dark:border-[#E2E8F0] dark:bg-[#24313D] dark:text-[#E2E8F0]',
           )}
         >
           <span className="sm:hidden">

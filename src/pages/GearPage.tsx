@@ -13,7 +13,7 @@ import {
 } from '../lib/data';
 import { isAsciiAlias } from '../lib/search';
 import type { EquipmentDetailNode, EquipmentItem, EquipmentSection } from '../lib/types';
-import { cx } from '../lib/utils';
+import { assetUrl, cx } from '../lib/utils';
 import { Breadcrumbs, EmptyState, PageHeader } from '../components/ui';
 import { GearFilterBar } from '../components/Filters';
 import { GearArtwork } from '../components/GearArtwork';
@@ -178,7 +178,7 @@ function EquipmentCard({
         name={name}
         alt={interpolate(t.equipment.altPrefix, { name })}
         category={item.category}
-        className="border-b border-borderwarm/70"
+        className="rounded-t-[11px]"
       >
         {item.status && (
           <span className="absolute right-2.5 top-2.5 z-10 rounded-md bg-[#2a1a0e]/85 px-1.5 py-0.5 text-[10.5px] font-bold text-amber backdrop-blur">
@@ -240,19 +240,46 @@ function EquipmentCard({
                     data-star={star.star}
                     className="overflow-hidden rounded-xl border border-borderwarm/75 bg-paper/80 shadow-[0_1px_2px_rgba(58,38,22,0.04)]"
                   >
-                    <div className="flex items-start gap-2 border-b border-borderwarm/55 bg-cream/40 px-3 py-2">
+                    <div className="flex items-center gap-2.5 border-b border-borderwarm/55 bg-cream/40 px-3 py-2">
                       <span
-                        data-testid="gear-star-badge"
+                        data-testid="gear-star-icon-frame"
+                        data-star={star.star}
                         className={cx(
-                          'inline-flex shrink-0 items-center justify-center rounded-md border border-[#B77A18]/65 bg-gradient-to-b px-1.5 py-[3px] text-[11px] font-extrabold leading-none text-[#35210A] shadow-[inset_0_1px_0_rgba(255,247,214,0.75),0_1px_2px_rgba(58,38,22,0.2)]',
-                          STAR_BADGE_CLASS[star.star],
+                          'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border-2 bg-[#1b1109]',
+                          star.star === 3 ? 'h-12 w-12 border-[#D9A441]/80' : 'h-10 w-10 border-[#B77A18]/75',
                         )}
                       >
-                        {star.star}★
+                        {section.icon ? (
+                          <img
+                            src={assetUrl(section.icon)}
+                            alt=""
+                            aria-hidden="true"
+                            data-testid="gear-star-icon"
+                            data-star={star.star}
+                            className="h-full w-full object-cover"
+                            loading="eager"
+                            decoding="async"
+                          />
+                        ) : (
+                          <span className="text-[10px] font-extrabold leading-none text-amber">
+                            {star.star}★
+                          </span>
+                        )}
                       </span>
-                      <h3 className="min-w-0 pt-[1px] text-[13px] font-extrabold leading-snug tracking-tight text-ink">
-                        {star.title}
-                      </h3>
+                      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
+                        <span
+                          data-testid="gear-star-badge"
+                          className={cx(
+                            'inline-flex shrink-0 items-center justify-center rounded-md border border-[#B77A18]/65 bg-gradient-to-b px-1.5 py-[3px] text-[11px] font-extrabold leading-none text-[#35210A] shadow-[inset_0_1px_0_rgba(255,247,214,0.75),0_1px_2px_rgba(58,38,22,0.2)]',
+                            STAR_BADGE_CLASS[star.star],
+                          )}
+                        >
+                          {star.star}★
+                        </span>
+                        <h3 className="min-w-0 pt-[1px] text-[13px] font-extrabold leading-snug tracking-tight text-ink">
+                          {star.title}
+                        </h3>
+                      </div>
                     </div>
                     <div className="px-3 py-2.5">
                       <GearNodeList nodes={section.items} lang={lang} />

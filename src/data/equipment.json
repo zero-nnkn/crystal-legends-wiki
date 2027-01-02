@@ -59,13 +59,13 @@
               "kind": "bullet",
               "text": "Máu tối đa: 3000",
               "depth": 0,
-              "textEn": "Max HP: 3,000"
+              "textEn": "Max HP: 3000"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Sức mạnh: 12%",
+              "text": "Tiềm năng Sức mạnh: 14%",
               "depth": 0,
-              "textEn": "Strength Growth: +12%"
+              "textEn": "STR Potential: 14%"
             },
             {
               "kind": "bullet",
@@ -83,45 +83,48 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Hồi Máu",
+          "title": "3★ Kỹ năng: Sinh Lực",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Mỗi giây hồi 1.8% Máu tối đa.",
+              "text": "Hồi phục HP mỗi giây, lượng hồi bằng 1.8% Máu tối đa.",
               "depth": 0,
-              "textEn": "Effect: Restores 1.8% of Max HP every second."
+              "textEn": "Restores HP per second, recovering 1.8% of Max HP."
             }
           ],
-          "titleEn": "3★ Skill: Healing"
+          "titleEn": "3★ Skill: Vital Force",
+          "icon": "images/gear-skills/heart-of-tarrasque-3.jpg"
         },
         {
-          "title": "4★ Rune - Tăng Hồi Máu",
+          "title": "4★ Rune - Vida Cường Hóa",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi máu dưới 40%, hiệu quả hồi máu liên tục tăng 25%.",
+              "text": "Tăng Hồi phục HP của Dragoncore thêm 25% khi Máu của người đeo xuống dưới 40%.",
               "depth": 0,
-              "textEn": "Effect: When HP drops below 40%, continuous healing effectiveness increases by 25%."
+              "textEn": "Increases Dragoncore's HP Regen by 25% when the wearer's HP falls below 40%."
             }
           ],
-          "titleEn": "4★ Rune - Enhanced Healing"
+          "titleEn": "4★ Rune - Empowered Vida",
+          "icon": "images/gear-skills/heart-of-tarrasque-4.jpg"
         },
         {
-          "title": "5★ Rune - Kiên Cường",
+          "title": "5★ Rune - Quyết Tâm",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Mỗi trận, lần đầu máu dưới 30%, nhận 75 Giáp vật lý và 75 Kháng phép trong 6 giây.",
+              "text": "Tăng 75 Giáp vật lý và Kháng phép cho người đeo trong 6 giây khi Máu của họ lần đầu xuống dưới 30% trong trận.",
               "depth": 0,
-              "textEn": "Effect: Once per battle, the first time HP drops below 30%, gain 75 Physical Armor and 75 Magic Resist for 6 seconds."
+              "textEn": "Increases the wearer's Physical Armor and Magic Resist by 75 for 6s when their HP drops below 30% for the first time in battle."
             }
           ],
-          "titleEn": "5★ Rune - Tenacity"
+          "titleEn": "5★ Rune - Resolution",
+          "icon": "images/gear-skills/heart-of-tarrasque-5.jpg"
         }
       ],
       "image": "images/equipment/heart-of-tarrasque.jpg",
-      "summary": "Gần như không thể hạ gục: lượng Máu tối đa và khả năng hồi phục khổng lồ.",
-      "summaryEn": "Nearly unkillable: massive Max HP and relentless regeneration."
+      "summary": "Lượng Máu tối đa, Giáp vật lý và Kháng phép lớn kèm khả năng hồi 1.8% Máu tối đa mỗi giây.",
+      "summaryEn": "Massive Max HP, Physical Armor and Magic Resist with 1.8% Max HP regeneration every second."
     },
     {
       "id": "39d19b6f-d193-806c-8e46-e16449ccec92",
@@ -145,13 +148,13 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2,000"
+              "textEn": "Max HP: 2000"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Trí lực: 10%",
+              "text": "Tiềm năng Trí tuệ: 10%",
               "depth": 0,
-              "textEn": "Intelligence Growth: +10%"
+              "textEn": "INT Potential: 10%"
             },
             {
               "kind": "bullet",
@@ -169,63 +172,48 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Đòn Băng Giá",
+          "title": "3★ Kỹ năng: Tác Động Băng Giá",
           "items": [
             {
               "kind": "bullet",
-              "text": "Kích hoạt: Lần đầu tung Chiêu cuối.",
+              "text": "Giải phóng một luồng sóng băng khi lần đầu niệm Tuyệt kỹ, gây Sát thương phép (6000+0.6 * Cường độ phép của người đeo) lên kẻ địch gần đó, giảm Tốc độ di chuyển và Tăng tốc của chúng đi 20 trong 4 giây.",
               "depth": 0,
-              "textEn": "Trigger: The first time the Ultimate is cast."
-            },
-            {
-              "kind": "bullet",
-              "text": "Hiệu ứng:",
-              "depth": 0,
-              "textEn": "Effect:"
-            },
-            {
-              "kind": "bullet",
-              "text": "Phát ra làn sóng lạnh, gây sát thương phép 6000 + 0.6 × Cường độ phép của người đeo lên địch ở gần.",
-              "depth": 1,
-              "textEn": "Emits a cold wave that deals 6,000 + 0.6 × the wearer's Magic Intensity as Magic Damage to nearby enemies."
-            },
-            {
-              "kind": "bullet",
-              "text": "Giảm 20 điểm Tốc độ hành động và Tốc độ ra đòn trong 4 giây.",
-              "depth": 1,
-              "textEn": "Reduces Action Speed and Attack Speed by 20 for 4 seconds."
+              "textEn": "Unleashes a frozen wave when casting Ultimate for the first time, dealing Magic DMG (6000+0.6 * wearer's Magic Intensity) to nearby enemies, reducing their Move SPD and Haste by 20 for 4s."
             }
           ],
-          "titleEn": "3★ Skill: Frost Strike"
+          "titleEn": "3★ Skill: Frosty Impact",
+          "icon": "images/gear-skills/shiva-s-guard-3.jpg"
         },
         {
           "title": "4★ Rune - Da Băng",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Địch gây sát thương lên bạn bị giảm 5 điểm Tốc độ hành động và Tốc độ ra đòn trong 4 giây.",
+              "text": "Giảm 5 Tốc độ di chuyển và Tăng tốc của kẻ tấn công trong 4 giây.",
               "depth": 0,
-              "textEn": "Effect: Enemies that damage the wearer lose 5 Action Speed and Attack Speed for 4 seconds."
+              "textEn": "Reduces attackers' Move SPD and Haste by 5 for 4s."
             }
           ],
-          "titleEn": "4★ Rune - Ice Skin"
+          "titleEn": "4★ Rune - Frozen Skin",
+          "icon": "images/gear-skills/shiva-s-guard-4.jpg"
         },
         {
           "title": "5★ Rune - Lạnh Buốt",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Hiệu ứng của Đòn Băng Giá kéo dài thành 8 giây, địch bị giảm thêm 25% hiệu quả hồi máu và hút máu.",
+              "text": "Kéo dài thời gian của Tác Động Băng Giá lên 8 giây, đồng thời giảm thêm 25% Hồi phục HP và Tỷ lệ Hút máu của mục tiêu.",
               "depth": 0,
-              "textEn": "Effect: Frost Strike's effect lasts 8 seconds, and affected enemies also receive 25% less healing and lifesteal."
+              "textEn": "Extends the duration of Frosty Impact to 8s, reducing HP Regen and Lifesteal Rate by an extra 25%."
             }
           ],
-          "titleEn": "5★ Rune - Biting Cold"
+          "titleEn": "5★ Rune - Deep Cold",
+          "icon": "images/gear-skills/shiva-s-guard-5.jpg"
         }
       ],
       "image": "images/equipment/shiva-s-guard.jpg",
-      "summary": "Giáp phép băng giá, trừng phạt kẻ địch gần đó bằng sát thương phép và làm chậm.",
-      "summaryEn": "An icy mage guard that punishes nearby enemies with Magic Damage and slows."
+      "summary": "Giáp băng khởi động luồng sóng băng khi lần đầu dùng Tuyệt kỹ, gây Sát thương phép và làm chậm kẻ địch xung quanh.",
+      "summaryEn": "An icy guard that unleashes a frozen wave on the first Ultimate and slows nearby enemies."
     },
     {
       "id": "39d19b6f-d193-80ba-b7a3-e931eef95ae6",
@@ -249,99 +237,78 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2,000"
+              "textEn": "Max HP: 2000"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Nhanh nhẹn: 5%",
+              "text": "Tiềm năng Nhanh nhẹn: 5%",
               "depth": 0,
-              "textEn": "Agility Growth: +5%"
+              "textEn": "AGI Potential: 5%"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Sức mạnh: 2%",
+              "text": "Tiềm năng Sức mạnh: 2%",
               "depth": 0,
-              "textEn": "Strength Growth: +2%"
+              "textEn": "STR Potential: 2%"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Trí lực: 2%",
+              "text": "Tiềm năng Trí tuệ: 2%",
               "depth": 0,
-              "textEn": "Intelligence Growth: +2%"
+              "textEn": "INT Potential: 2%"
             },
             {
               "kind": "bullet",
               "text": "Công vật lý: 250",
               "depth": 0,
-              "textEn": "Physical Attack: 250"
+              "textEn": "Physical ATK: 250"
             }
           ],
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Phân Thân",
+          "title": "3★ Kỹ năng: Ảo Ảnh",
           "items": [
             {
               "kind": "bullet",
-              "text": "Kích hoạt: Sau 15 giây vào trận, hoặc khi máu lần đầu dưới 50%.",
+              "text": "Triệu hồi 2 Ảo ảnh trong 16 giây sau 15 giây kể từ khi vào trận hoặc khi Máu của người thi triển lần đầu xuống dưới 50%. Ảo ảnh kế thừa 80% Công vật lý và 100% mọi chỉ số khác của người thi triển, nhận 200% Sát thương vật lý và Sát thương phép, đồng thời trở nên Bất khả xâm phạm và Không thể bị chọn mục tiêu trong 0.5 giây khi xuất hiện.",
               "depth": 0,
-              "textEn": "Trigger: 15 seconds after entering battle, or the first time HP drops below 50%."
-            },
-            {
-              "kind": "bullet",
-              "text": "Hiệu ứng:",
-              "depth": 0,
-              "textEn": "Effect:"
-            },
-            {
-              "kind": "bullet",
-              "text": "Tạo 2 phân thân trong 16 giây.",
-              "depth": 1,
-              "textEn": "Creates 2 clones for 16 seconds."
-            },
-            {
-              "kind": "bullet",
-              "text": "Phân thân nhận 80% Công vật lý, 100% các chỉ số khác.",
-              "depth": 1,
-              "textEn": "Clones inherit 80% Physical Attack and 100% of all other stats."
-            },
-            {
-              "kind": "bullet",
-              "text": "Phân thân chịu 200% sát thương vật lý.",
-              "depth": 1,
-              "textEn": "Clones take 200% Physical Damage."
+              "textEn": "Summons 2 Illusions for 16s after 15s from the start of battle or when the caster's HP drops below 50% for the first time. Illusions inherit 80% of the caster's Physical ATK and 100% of all other stats, and take 200% Physical and Magic DMG, gaining Invincibility and Untargetability for 0.5s upon casting."
             }
           ],
-          "titleEn": "3★ Skill: Clone"
+          "titleEn": "3★ Skill: Illusion",
+          "icon": "images/gear-skills/manta-style-3.jpg"
         },
         {
-          "title": "4★ Rune - Ra Đòn Nhanh",
+          "title": "4★ Rune - Tăng Tốc",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận nhận 6 điểm Tốc độ hành động và Tốc độ ra đòn đến hết trận.",
+              "text": "Nhận 6 Tốc độ di chuyển và Tăng tốc khi vào trận, kéo dài đến hết trận.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, gain 6 Action Speed and Attack Speed for the rest of the battle."
+              "textEn": "Grants 6 Move SPD and Haste upon entering battle until it ends."
             }
           ],
-          "titleEn": "4★ Rune - Swift Strikes"
+          "titleEn": "4★ Rune - Haste",
+          "icon": "images/gear-skills/manta-style-4.jpg"
         },
         {
-          "title": "5★ Rune - Giải Hiệu Ứng",
+          "title": "5★ Rune - Mờ Dần",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi tung Phân Thân sẽ xóa hiệu ứng xấu, và dùng được cả khi đang bị khống chế.",
+              "text": "Loại bỏ hiệu ứng bất lợi khi triệu hồi Ảo ảnh, ngay cả khi người thi triển đang bị khống chế.",
               "depth": 0,
-              "textEn": "Effect: Casting Clone removes debuffs and can be used even while under crowd control."
+              "textEn": "Removes debuffs while summoning Illusions, even if the caster is under control."
             }
           ],
-          "titleEn": "5★ Rune - Cleanse"
+          "titleEn": "5★ Rune - Fadeout",
+          "icon": "images/gear-skills/manta-style-5.jpg"
         }
       ],
       "image": "images/equipment/manta-style.jpg",
-      "summary": "Tạo phân thân để nhân đôi áp lực tấn công và xóa hiệu ứng bất lợi.",
-      "summaryEn": "Spawns clones to double the pressure and cleanse harmful effects."
+      "summary": "Triệu hồi 2 Ảo ảnh để nhân đôi áp lực, kèm Rune Tăng Tốc và loại bỏ hiệu ứng bất lợi.",
+      "summaryEn": "Summons 2 Illusions to duplicate pressure, with Haste and debuff removal runes."
     },
     {
       "id": "39d19b6f-d193-8079-b6f2-fb89f53ac620",
@@ -364,19 +331,13 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2500",
               "depth": 0,
-              "textEn": "Max HP: 2,500"
+              "textEn": "Max HP: 2500"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Sức mạnh: 2%",
+              "text": "Tiềm năng Sức mạnh: 2%",
               "depth": 0,
-              "textEn": "Strength Growth: +2%"
-            },
-            {
-              "kind": "bullet",
-              "text": "Tăng trưởng Trí lực: 3%",
-              "depth": 0,
-              "textEn": "Intelligence Growth: +3%"
+              "textEn": "STR Potential: 2%"
             },
             {
               "kind": "bullet",
@@ -386,9 +347,15 @@
             },
             {
               "kind": "bullet",
+              "text": "Tiềm năng Trí tuệ: 3%",
+              "depth": 0,
+              "textEn": "INT Potential: 3%"
+            },
+            {
+              "kind": "bullet",
               "text": "Công vật lý: 250",
               "depth": 0,
-              "textEn": "Physical Attack: 250"
+              "textEn": "Physical ATK: 250"
             }
           ],
           "titleEn": "Basic Stats"
@@ -398,41 +365,44 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Lần đầu máu dưới 60%, tự bật gai, trong 6 giây phản lại 85% sát thương phải chịu (trừ sát thương chuẩn và mất máu).",
+              "text": "Khi Máu lần đầu xuống dưới 60%, tự động giải phóng gai phản lại 85% sát thương nhận vào (trừ Sát thương chuẩn và Hao hụt HP) trong 6 giây.",
               "depth": 0,
-              "textEn": "Effect: The first time HP drops below 60%, activates thorns and reflects 85% of damage taken for 6 seconds (excluding True Damage and HP loss)."
+              "textEn": "When HP drops below 60% for the first time, automatically releases spikes that reflect 85% of DMG taken (except Sacred DMG and HP Loss) for 6s."
             }
           ],
-          "titleEn": "3★ Skill: Counterattack I"
+          "titleEn": "3★ Skill: Reflection I",
+          "icon": "images/gear-skills/blade-mail-3.jpg"
         },
         {
           "title": "4★ Rune - Phản Đòn II",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Mỗi lần bị tấn công, phản lại 0.1 × Sức mạnh của người đeo + 15% sát thương phải chịu (trừ sát thương chuẩn và mất máu).",
+              "text": "Khi bị đánh, phản lại lượng sát thương bằng 0.1 * Sức mạnh của người đeo + 15% sát thương đã nhận (trừ Sát thương chuẩn và Hao hụt HP).",
               "depth": 0,
-              "textEn": "Effect: Each time the wearer is attacked, reflects 0.1 × the wearer's Strength + 15% of damage taken (excluding True Damage and HP loss)."
+              "textEn": "Reflects DMG equal to 0.1 *wearer's STR + 15% of DMG taken (except Sacred DMG and HP Loss) when hit."
             }
           ],
-          "titleEn": "4★ Rune - Counterattack II"
+          "titleEn": "4★ Rune - Reflection II",
+          "icon": "images/gear-skills/blade-mail-4.jpg"
         },
         {
-          "title": "5★ Rune - Cứng Cáp",
+          "title": "5★ Rune - Thép Kiên Cố",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận nhận 3% giảm sát thương vật lý cuối cùng đến hết trận.",
+              "text": "Nhận 3% Kháng sát thương vật lý cuối khi vào trận, kéo dài đến hết trận.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, gain 3% Final Physical Damage Reduction for the rest of the battle."
+              "textEn": "Grants 3% Final Physical DMG Resist upon entering battle, lasting until it ends."
             }
           ],
-          "titleEn": "5★ Rune - Sturdy"
+          "titleEn": "5★ Rune - Ironclad",
+          "icon": "images/gear-skills/blade-mail-5.jpg"
         }
       ],
       "image": "images/equipment/blade-mail.jpg",
-      "summary": "Phản lại một phần lớn sát thương nhận vào, biến kẻ tấn công thành nạn nhân.",
-      "summaryEn": "Reflects a large share of incoming damage back at attackers."
+      "summary": "Phản lại 85% sát thương nhận vào, cùng các Rune tăng phản sát thương theo Sức mạnh và Kháng sát thương vật lý cuối.",
+      "summaryEn": "Reflects 85% of damage taken, with runes that add strength-based reflection and Final Physical DMG Resist."
     },
     {
       "id": "39d19b6f-d193-80c5-897d-d41ebddec043",
@@ -454,31 +424,31 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2,000"
+              "textEn": "Max HP: 2000"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Sức mạnh: 2%",
+              "text": "Tiềm năng Sức mạnh: 2%",
               "depth": 0,
-              "textEn": "Strength Growth: +2%"
+              "textEn": "STR Potential: 2%"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Trí lực: 2%",
+              "text": "Tiềm năng Trí tuệ: 2%",
               "depth": 0,
-              "textEn": "Intelligence Growth: +2%"
+              "textEn": "INT Potential: 2%"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Nhanh nhẹn: 2%",
+              "text": "Tiềm năng Nhanh nhẹn: 2%",
               "depth": 0,
-              "textEn": "Agility Growth: +2%"
+              "textEn": "AGI Potential: 2%"
             },
             {
               "kind": "bullet",
               "text": "Công vật lý: 300",
               "depth": 0,
-              "textEn": "Physical Attack: 300"
+              "textEn": "Physical ATK: 300"
             }
           ],
           "titleEn": "Basic Stats"
@@ -488,41 +458,44 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Mỗi giây gây 450 sát thương lên địch xung quanh. Sát thương lên ảo ảnh và quái triệu hồi tăng 100%.",
+              "text": "Gây 450 Sát thương theo thời gian lên kẻ địch xung quanh mỗi giây. Gây thêm 100% sát thương lên Vật triệu hồi và Phân thân.",
               "depth": 0,
-              "textEn": "Effect: Deals 450 damage to nearby enemies every second. Damage to illusions and summoned units is increased by 100%."
+              "textEn": "Deals 450 DMG Over Time to nearby enemies each second. Deals 100% extra damage to Summons and Illusions."
             }
           ],
-          "titleEn": "3★ Skill: Burning Radiance"
+          "titleEn": "3★ Skill: Flaming Radiance",
+          "icon": "images/gear-skills/radiance-3.jpg"
         },
         {
           "title": "4★ Rune - Chói Mắt",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Giảm 15 điểm Chính xác vật lý của địch xung quanh.",
+              "text": "Giảm 15 Chính xác vật lý của kẻ địch xung quanh.",
               "depth": 0,
-              "textEn": "Effect: Reduces nearby enemies' Physical Accuracy by 15."
+              "textEn": "Reduces nearby enemies' Physical Accuracy by 15."
             }
           ],
-          "titleEn": "4★ Rune - Blinding Light"
+          "titleEn": "4★ Rune - Dazzling Sight",
+          "icon": "images/gear-skills/radiance-4.jpg"
         },
         {
-          "title": "5★ Rune - Né Đòn",
+          "title": "5★ Rune - Lóe Chớp Tức Thời",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Mỗi trận, lần đầu máu dưới 40%, nhận 35 điểm Né tránh vật lý trong 6 giây.",
+              "text": "Tăng 35 Né đòn vật lý cho người đeo trong 6 giây khi Máu của họ lần đầu xuống dưới 40% trong trận.",
               "depth": 0,
-              "textEn": "Effect: Once per battle, the first time HP drops below 40%, gain 35 Physical Dodge for 6 seconds."
+              "textEn": "Increases the wearer's Physical Dodge by 35 for 6s when their HP drops below 40% for the first time in battle."
             }
           ],
-          "titleEn": "5★ Rune - Evasion"
+          "titleEn": "5★ Rune - Instant Flash",
+          "icon": "images/gear-skills/radiance-5.jpg"
         }
       ],
       "image": "images/equipment/radiance.jpg",
-      "summary": "Thiêu đốt kẻ địch xung quanh mỗi giây và gây sát thương tăng lên ảo ảnh, quái triệu hồi.",
-      "summaryEn": "Burns nearby enemies every second and deals bonus damage to illusions and summons."
+      "summary": "Thiêu đốt kẻ địch xung quanh mỗi giây với 450 sát thương theo thời gian và gây thêm sát thương lên Vật triệu hồi, Phân thân.",
+      "summaryEn": "Burns nearby enemies with 450 damage over time every second, with bonus damage against Summons and Illusions."
     },
     {
       "id": "39d19b6f-d193-8051-b2fc-f9144852f658",
@@ -543,27 +516,33 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Máu tối đa: 2000",
+              "text": "Máu tối đa: 2500",
               "depth": 0,
-              "textEn": "Max HP: 2,000"
+              "textEn": "Max HP: 2500"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Nhanh nhẹn: 10%",
+              "text": "Tiềm năng Nhanh nhẹn: 15%",
               "depth": 0,
-              "textEn": "Agility Growth: +10%"
+              "textEn": "AGI Potential: 15%"
             },
             {
               "kind": "bullet",
-              "text": "Công vật lý: 250",
+              "text": "Công vật lý: 350",
               "depth": 0,
-              "textEn": "Physical Attack: 250"
+              "textEn": "Physical ATK: 350"
             },
             {
               "kind": "bullet",
-              "text": "Chính xác vật lý: 20",
+              "text": "Chính xác vật lý: 30",
               "depth": 0,
-              "textEn": "Physical Accuracy: 20"
+              "textEn": "Physical Accuracy: 30"
+            },
+            {
+              "kind": "bullet",
+              "text": "Kháng phép: 30",
+              "depth": 0,
+              "textEn": "Magic Resist: 30"
             }
           ],
           "titleEn": "Basic Stats"
@@ -573,41 +552,44 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Đòn đánh thường trúng sẽ phóng tia sét nhảy tối đa 3 mục tiêu, gây sát thương phép 3000 + 1.2 × Công vật lý. Tối đa 1 lần mỗi 3 giây. Sát thương lên ảo ảnh và quái triệu hồi tăng 100%.",
+              "text": "Giải phóng tia sét liên hoàn khi Đòn đánh thường trúng đích, nảy tối đa 3 mục tiêu và gây Sát thương phép (3000+1.2 * Công vật lý). Kích hoạt một lần mỗi 3 giây. Gây thêm 100% sát thương lên Vật triệu hồi và Phân thân.",
               "depth": 0,
-              "textEn": "Effect: A successful Basic Attack releases lightning that chains to up to 3 targets, dealing 3,000 + 1.2 × Physical Attack as Magic Damage. At most once every 3 seconds. Damage to illusions and summoned units is increased by 100%."
+              "textEn": "Unleashes a lightning chain on Basic Attack hits, jumping up to 3 targets and dealing Magic DMG (3000+1.2 * Physical ATK). Triggers once every 3s. Deals 100% extra damage to Summons and Illusions."
             }
           ],
-          "titleEn": "3★ Skill: Chain Lightning"
+          "titleEn": "3★ Skill: Chain Lightning",
+          "icon": "images/gear-skills/maelstrom-3.jpg"
         },
         {
-          "title": "4★ Rune - Nạp Năng Lượng",
+          "title": "4★ Rune - Kích Hoạt Tức Thời",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận nhận 6 điểm Tốc độ hành động và Tốc độ ra đòn đến hết trận. Thời gian giữa hai lần phóng sét giảm còn 2.5 giây.",
+              "text": "Nhận 6 Tốc độ di chuyển và Tăng tốc khi vào trận, kéo dài đến hết trận. Giảm thời gian chờ kích hoạt Tia Sét Liên Hoàn xuống 2.5 giây.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, gain 6 Action Speed and Attack Speed for the rest of the battle. The interval between lightning strikes is reduced to 2.5 seconds."
+              "textEn": "Grants 6 Move SPD and Haste upon entering battle until it ends. Reduces the trigger interval of Chain Lightning to 2.5s."
             }
           ],
-          "titleEn": "4★ Rune - Energy Charge"
+          "titleEn": "4★ Rune - Instant Charge",
+          "icon": "images/gear-skills/maelstrom-4.jpg"
         },
         {
           "title": "5★ Rune - Quá Tải",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Tia sét nhảy tối đa 5 lần.",
+              "text": "Tăng số lần nảy của Tia Sét Liên Hoàn lên 5 lần.",
               "depth": 0,
-              "textEn": "Effect: Lightning chains up to 5 times."
+              "textEn": "Increases Chain Lightning's jump attempts to 5."
             }
           ],
-          "titleEn": "5★ Rune - Overload"
+          "titleEn": "5★ Rune - Overloading",
+          "icon": "images/gear-skills/maelstrom-5.jpg"
         }
       ],
       "image": "images/equipment/maelstrom.jpg",
-      "summary": "Phóng tia sét liên hoàn từ đòn đánh thường, gây sát thương phép trên diện rộng.",
-      "summaryEn": "Unleashes chain lightning from Basic Attacks for spread Magic Damage."
+      "summary": "Tia sét liên hoàn từ Đòn đánh thường nảy tới 3 mục tiêu, cùng Rune Quá Tải mở rộng lên 5 lần nảy.",
+      "summaryEn": "Chain lightning on Basic Attacks that bounces to 3 targets, with an Overloading Rune that extends it to 5 jumps."
     },
     {
       "id": "3a419b6f-d193-8039-ba99-fb8b495ae40e",
@@ -629,19 +611,19 @@
               "kind": "bullet",
               "text": "Máu tối đa: 2000",
               "depth": 0,
-              "textEn": "Max HP: 2,000"
+              "textEn": "Max HP: 2000"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Trí lực: 10%",
+              "text": "Tiềm năng Trí tuệ: 10%",
               "depth": 0,
-              "textEn": "Intelligence Growth: +10%"
+              "textEn": "INT Potential: 10%"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Sức mạnh: 2%",
+              "text": "Tiềm năng Sức mạnh: 2%",
               "depth": 0,
-              "textEn": "Strength Growth: +2%"
+              "textEn": "STR Potential: 2%"
             },
             {
               "kind": "bullet",
@@ -653,51 +635,48 @@
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Đòn Năng Lượng",
+          "title": "3★ Kỹ năng: Bùng Nổ Phép",
           "items": [
             {
               "kind": "bullet",
-              "text": "Kích hoạt: Khi tung Chiêu cuối.",
+              "text": "Khi đang thi triển Tuyệt kỹ, gây một đợt bùng nổ Sát thương phép (10000+0.75 * Cường độ phép của người đeo) lên mục tiêu. Có thể thi triển hai lần mỗi trận.",
               "depth": 0,
-              "textEn": "Trigger: When the Ultimate is cast."
-            },
-            {
-              "kind": "bullet",
-              "text": "Hiệu ứng: Gây sát thương phép 10000 + 0.75 × Cường độ phép lên mục tiêu, tối đa 2 lần mỗi trận.",
-              "depth": 0,
-              "textEn": "Effect: Deals 10,000 + 0.75 × Magic Intensity as Magic Damage to the target, up to twice per battle."
+              "textEn": "While casting an Ultimate, strikes the target enemy with a burst of Magic DMG (10000+0.75 *the wearer's Magic Intensity). Can be cast twice per battle."
             }
           ],
-          "titleEn": "3★ Skill: Energy Strike"
+          "titleEn": "3★ Skill: Arcane Blast",
+          "icon": "images/gear-skills/dagon-3.jpg"
         },
         {
-          "title": "4★ Rune - Tích Năng Lượng",
+          "title": "4★ Rune - Dòng Chảy Năng Lượng",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận, mỗi giây nhận 10 Năng lượng trong 10 giây. Sát thương Đòn Năng Lượng thành 10000 + 0.9 × Cường độ phép.",
+              "text": "Khi vào trận, nhận 10 Năng lượng mỗi giây trong 10 giây. Ngoài ra, tăng lượng sát thương cộng thêm của Bùng Nổ Phép lên 0.9 * Cường độ phép.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, gain 10 Energy every second for 10 seconds. Energy Strike's damage becomes 10,000 + 0.9 × Magic Intensity."
+              "textEn": "Upon entering the battle, gains 10 Energy/s for 10s. Additionally, increases Arcane Blast's DMG Bonus to 0.9 *Magic Intensity."
             }
           ],
-          "titleEn": "4★ Rune - Energy Accumulation"
+          "titleEn": "4★ Rune - Charged Flow",
+          "icon": "images/gear-skills/dagon-4.jpg"
         },
         {
-          "title": "5★ Rune - Hồi Máu Năng Lượng",
+          "title": "5★ Rune - Chữa Lành Phép",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Người dùng hồi máu bằng 60% sát thương gây ra. Sát thương thành 10000 + 1.1 × Cường độ phép.",
+              "text": "Hồi 60% sát thương Dagon gây ra cho người thi triển. Ngoài ra, tăng lượng sát thương cộng thêm của Bùng Nổ Phép lên 1.1 * Cường độ phép.",
               "depth": 0,
-              "textEn": "Effect: The wearer heals for 60% of damage dealt. Damage becomes 10,000 + 1.1 × Magic Intensity."
+              "textEn": "Heals the caster for 60% of Dagon's DMG dealt. Additionally, increases Arcane Blast's DMG Bonus to 1.1 *Magic Intensity."
             }
           ],
-          "titleEn": "5★ Rune - Energy Drain"
+          "titleEn": "5★ Rune - Arcane Cure",
+          "icon": "images/gear-skills/dagon-5.jpg"
         }
       ],
       "image": "images/equipment/dagon.jpg",
-      "summary": "Khuếch đại sát thương phép đơn mục tiêu bằng Đòn Năng Lượng kích hoạt từ Chiêu cuối.",
-      "summaryEn": "Amplifies single-target burst with Energy Strike triggered by the Ultimate."
+      "summary": "Bùng nổ phép khi thi triển Tuyệt kỹ, tăng theo Cường độ phép và có thể dùng hai lần mỗi trận.",
+      "summaryEn": "Unleashes Arcane Blast on Ultimate cast, scaling with Magic Intensity and castable twice per battle."
     },
     {
       "id": "3a419b6f-d193-8029-b6cd-cca290fe3fd9",
@@ -718,59 +697,68 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Máu tối đa: 2000",
+              "text": "Máu tối đa: 4500",
               "depth": 0,
-              "textEn": "Max HP: 2,000"
+              "textEn": "Max HP: 4500"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Sức mạnh: 5%",
+              "text": "Tiềm năng Sức mạnh: 16%",
               "depth": 0,
-              "textEn": "Strength Growth: +5%"
+              "textEn": "STR Potential: 16%"
+            },
+            {
+              "kind": "bullet",
+              "text": "Giáp vật lý: 60",
+              "depth": 0,
+              "textEn": "Physical Armor: 60"
             }
           ],
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Đỡ Đòn",
+          "title": "3★ Kỹ năng: Kháng Đòn",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi chịu sát thương vật lý, có 60% tỷ lệ đỡ 500 sát thương.",
+              "text": "Có 60% cơ hội chặn 500 Sát thương vật lý khi bị đánh.",
               "depth": 0,
-              "textEn": "Effect: When taking Physical Damage, has a 60% chance to block 500 damage."
+              "textEn": "Has a 60% chance to block 500 Physical DMG when hit."
             }
           ],
-          "titleEn": "3★ Skill: Block"
+          "titleEn": "3★ Skill: Resist",
+          "icon": "images/gear-skills/vanguard-3.jpg"
         },
         {
-          "title": "4★ Rune - Hồi Phục",
+          "title": "4★ Rune - Hồi Phục Tức Thời",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận, mỗi giây hồi 225 máu đến hết trận.",
+              "text": "Nhận 225 Hồi phục HP mỗi giây khi vào trận, kéo dài đến hết trận.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, restores 225 HP every second for the rest of the battle."
+              "textEn": "Grants 225 HP Regen per second upon entering battle, lasting until it ends."
             }
           ],
-          "titleEn": "4★ Rune - Recovery"
+          "titleEn": "4★ Rune - Instant Recovery",
+          "icon": "images/gear-skills/vanguard-4.jpg"
         },
         {
           "title": "5★ Rune - Cường Hóa Đỡ Đòn",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Lượng sát thương đỡ được tăng lên 625.",
+              "text": "Tăng hiệu quả chặn sát thương lên 625.",
               "depth": 0,
-              "textEn": "Effect: The amount of damage blocked increases to 625."
+              "textEn": "Increases damage block effect to 625."
             }
           ],
-          "titleEn": "5★ Rune - Enhanced Block"
+          "titleEn": "5★ Rune - Empowered Block",
+          "icon": "images/gear-skills/vanguard-5.jpg"
         }
       ],
       "image": "images/equipment/vanguard.jpg",
-      "summary": "Khiên chắc chắn giúp đỡ đòn và hồi phục Máu liên tục trong suốt trận đấu.",
-      "summaryEn": "A sturdy shield that blocks damage and restores HP throughout the battle."
+      "summary": "Khiên chắc chắn giúp chặn Sát thương vật lý và hồi phục HP trong suốt trận đấu.",
+      "summaryEn": "A sturdy shield that blocks Physical DMG and restores HP over the battle."
     },
     {
       "id": "3a419b6f-d193-80ee-9540-eeae55332b26",
@@ -792,77 +780,86 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Máu tối đa: 1000",
+              "text": "Máu tối đa: 2500",
               "depth": 0,
-              "textEn": "Max HP: 1,000"
+              "textEn": "Max HP: 2500"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Sức mạnh: 1%",
+              "text": "Tiềm năng Sức mạnh: 4%",
               "depth": 0,
-              "textEn": "Strength Growth: +1%"
+              "textEn": "STR Potential: 4%"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Trí lực: 2%",
+              "text": "Tiềm năng Trí tuệ: 4%",
               "depth": 0,
-              "textEn": "Intelligence Growth: +2%"
+              "textEn": "INT Potential: 4%"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Nhanh nhẹn: 1%",
+              "text": "Tiềm năng Nhanh nhẹn: 4%",
               "depth": 0,
-              "textEn": "Agility Growth: +1%"
+              "textEn": "AGI Potential: 4%"
             },
             {
               "kind": "bullet",
-              "text": "Cường độ phép: 100",
+              "text": "Cường độ phép: 500",
               "depth": 0,
-              "textEn": "Magic Intensity: 100"
+              "textEn": "Magic Intensity: 500"
+            },
+            {
+              "kind": "bullet",
+              "text": "Giáp vật lý: 60",
+              "depth": 0,
+              "textEn": "Physical Armor: 60"
             }
           ],
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Tiên Tri",
+          "title": "3★ Kỹ năng: Tầm Nhìn Phép",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Lần đầu tung Chiêu cuối, nhận 35 điểm Xuyên kháng phép trong 6 giây.",
+              "text": "Tăng 35 Xuyên kháng phép trong 6 giây khi lần đầu thi triển Tuyệt kỹ.",
               "depth": 0,
-              "textEn": "Effect: The first time the Ultimate is cast, gain 35 Magic Penetration for 6 seconds."
+              "textEn": "Increases Magic Penetration by 35 for 6s when casting Ultimate for the first time."
             }
           ],
-          "titleEn": "3★ Skill: Prophecy"
+          "titleEn": "3★ Skill: Arcane Vision",
+          "icon": "images/gear-skills/veil-of-discord-3.jpg"
         },
         {
-          "title": "4★ Rune - Hồi Phục",
+          "title": "4★ Rune - Hồi Phục Tức Thời",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận, mỗi giây hồi 225 máu đến hết trận.",
+              "text": "Nhận 225 Hồi phục HP mỗi giây khi vào trận, kéo dài đến hết trận.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, restores 225 HP every second for the rest of the battle."
+              "textEn": "Grants 225 HP Regen per second upon entering battle, lasting until it ends."
             }
           ],
-          "titleEn": "4★ Rune - Recovery"
+          "titleEn": "4★ Rune - Instant Recovery",
+          "icon": "images/gear-skills/veil-of-discord-4.jpg"
         },
         {
-          "title": "5★ Rune - Cường Hóa Tiên Tri",
+          "title": "5★ Rune - Tầm Nhìn Cường Hóa",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Xuyên kháng phép kéo dài thành 10 giây.",
+              "text": "Kéo dài thời gian Xuyên kháng phép lên 10 giây.",
               "depth": 0,
-              "textEn": "Effect: Magic Penetration lasts 10 seconds."
+              "textEn": "Extends the duration of Magic Penetration to 10s."
             }
           ],
-          "titleEn": "5★ Rune - Enhanced Prophecy"
+          "titleEn": "5★ Rune - Empowered Vision",
+          "icon": "images/gear-skills/veil-of-discord-5.jpg"
         }
       ],
       "image": "images/equipment/veil-of-discord.jpg",
-      "summary": "Tăng xuyên kháng phép sau Chiêu cuối đầu tiên để phá vỡ hàng phòng ngự phép.",
-      "summaryEn": "Grants Magic Penetration after the first Ultimate to shred magic defenses."
+      "summary": "Tăng 35 Xuyên kháng phép trong 6 giây sau lần đầu dùng Tuyệt kỹ, kèm Rune hồi phục HP mạnh mẽ.",
+      "summaryEn": "Grants 35 Magic Penetration for 6s after the first Ultimate, with strong HP regeneration runes."
     },
     {
       "id": "3a419b6f-d193-8010-85b4-c08301a8cb8b",
@@ -885,21 +882,27 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Máu tối đa: 1000",
+              "text": "Máu tối đa: 3000",
               "depth": 0,
-              "textEn": "Max HP: 1,000"
+              "textEn": "Max HP: 3000"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Trí lực: 3%",
+              "text": "Tiềm năng Trí tuệ: 12%",
               "depth": 0,
-              "textEn": "Intelligence Growth: +3%"
+              "textEn": "INT Potential: 12%"
             },
             {
               "kind": "bullet",
-              "text": "Cường độ phép: 100",
+              "text": "Cường độ phép: 500",
               "depth": 0,
-              "textEn": "Magic Intensity: 100"
+              "textEn": "Magic Intensity: 500"
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng hồi máu: 10%",
+              "depth": 0,
+              "textEn": "Healing Bonus: 10%"
             }
           ],
           "titleEn": "Basic Stats"
@@ -909,41 +912,44 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận nhận 350 Cường độ phép trong 15 giây.",
+              "text": "Nhận 350 Cường độ phép khi vào trận trong 15 giây.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, gain 350 Magic Intensity for 15 seconds."
+              "textEn": "Grants 350 Magic Intensity upon entering battle for 15s."
             }
           ],
-          "titleEn": "3★ Skill: Mana Surge"
+          "titleEn": "3★ Skill: Magic Force",
+          "icon": "images/gear-skills/oblivion-staff-3.jpg"
         },
         {
-          "title": "4★ Rune - Khéo Léo",
+          "title": "4★ Rune - Thao Tác Nhanh",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận nhận 15 điểm Né tránh vật lý đến hết trận.",
+              "text": "Nhận 15 Né đòn vật lý khi vào trận, kéo dài đến hết trận.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, gain 15 Physical Dodge for the rest of the battle."
+              "textEn": "Grants 15 Physical Dodge upon entering battle, lasting until it ends."
             }
           ],
-          "titleEn": "4★ Rune - Agility"
+          "titleEn": "4★ Rune - Swift Gesture",
+          "icon": "images/gear-skills/oblivion-staff-4.jpg"
         },
         {
-          "title": "5★ Rune - Tích Năng Lượng",
+          "title": "5★ Rune - Dòng Chảy Năng Lượng",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận, mỗi giây nhận 6 Năng lượng trong 10 giây.",
+              "text": "Nhận 6 Năng lượng mỗi giây khi vào trận trong 10 giây.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, gain 6 Energy every second for 10 seconds."
+              "textEn": "Grants 6 Energy per second upon entering battle for 10s."
             }
           ],
-          "titleEn": "5★ Rune - Energy Accumulation"
+          "titleEn": "5★ Rune - Charged Flow",
+          "icon": "images/gear-skills/oblivion-staff-5.jpg"
         }
       ],
       "image": "images/equipment/oblivion-staff.jpg",
-      "summary": "Cây trượng khởi đầu tăng mạnh Cường độ phép và Né tránh vật lý.",
-      "summaryEn": "A starter staff that boosts Magic Intensity and Physical Dodge."
+      "summary": "Cây trượng khởi đầu tăng 350 Cường độ phép khi vào trận và bổ trợ Né đòn vật lý bằng Rune.",
+      "summaryEn": "A starter staff that grants 350 Magic Intensity on entry and boosts Physical Dodge with runes."
     },
     {
       "id": "3a419b6f-d193-8058-9b58-c149cf3e6768",
@@ -965,21 +971,27 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Máu tối đa: 1200",
+              "text": "Máu tối đa: 2500",
               "depth": 0,
-              "textEn": "Max HP: 1,200"
+              "textEn": "Max HP: 2500"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Sức mạnh: 2%",
+              "text": "Tiềm năng Sức mạnh: 4%",
               "depth": 0,
-              "textEn": "Strength Growth: +2%"
+              "textEn": "STR Potential: 4%"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Nhanh nhẹn: 4%",
+              "text": "Tiềm năng Nhanh nhẹn: 7.5%",
               "depth": 0,
-              "textEn": "Agility Growth: +4%"
+              "textEn": "AGI Potential: 7.5%"
+            },
+            {
+              "kind": "bullet",
+              "text": "Công vật lý: 400",
+              "depth": 0,
+              "textEn": "Physical ATK: 400"
             }
           ],
           "titleEn": "Basic Stats"
@@ -989,41 +1001,44 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận nhận 275 Công vật lý trong 15 giây.",
+              "text": "Nhận 275 Công vật lý khi vào trận trong 15 giây.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, gain 275 Physical Attack for 15 seconds."
+              "textEn": "Grants 275 Physical ATK upon entering battle for 15s."
             }
           ],
-          "titleEn": "3★ Skill: Sharpness"
+          "titleEn": "3★ Skill: Sharp Force",
+          "icon": "images/gear-skills/falcon-blade-3.jpg"
         },
         {
-          "title": "4★ Rune - Tập Trung",
+          "title": "4★ Rune - Lực Tận Tâm",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận nhận 15 điểm Chính xác vật lý đến hết trận.",
+              "text": "Nhận 15 Chính xác vật lý khi vào trận, kéo dài đến hết trận.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, gain 15 Physical Accuracy for the rest of the battle."
+              "textEn": "Grants 15 Physical Accuracy upon entering battle, lasting until it ends."
             }
           ],
-          "titleEn": "4★ Rune - Focus"
+          "titleEn": "4★ Rune - Devoted Force",
+          "icon": "images/gear-skills/falcon-blade-4.jpg"
         },
         {
-          "title": "5★ Rune - Tích Năng Lượng",
+          "title": "5★ Rune - Dòng Chảy Năng Lượng",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận, mỗi giây nhận 6 Năng lượng trong 10 giây.",
+              "text": "Nhận 6 Năng lượng mỗi giây khi vào trận trong 10 giây.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, gain 6 Energy every second for 10 seconds."
+              "textEn": "Grants 6 Energy per second upon entering battle for 10s."
             }
           ],
-          "titleEn": "5★ Rune - Energy Accumulation"
+          "titleEn": "5★ Rune - Charged Flow",
+          "icon": "images/gear-skills/falcon-blade-5.jpg"
         }
       ],
       "image": "images/equipment/falcon-blade.jpg",
-      "summary": "Thanh đao nhanh nhẹn tăng Công vật lý và Chính xác vật lý ngay khi vào trận.",
-      "summaryEn": "A nimble blade that grants Physical Attack and Physical Accuracy on entry."
+      "summary": "Thanh đao nhanh nhẹn tăng 275 Công vật lý khi vào trận và 15 Chính xác vật lý qua Rune.",
+      "summaryEn": "A nimble blade that grants 275 Physical ATK on entry and 15 Physical Accuracy through its rune."
     },
     {
       "id": "3a419b6f-d193-8077-9269-f36393cdeeb0",
@@ -1044,59 +1059,74 @@
           "items": [
             {
               "kind": "bullet",
-              "text": "Máu tối đa: 1200",
+              "text": "Máu tối đa: 3000",
               "depth": 0,
-              "textEn": "Max HP: 1,200"
+              "textEn": "Max HP: 3000"
             },
             {
               "kind": "bullet",
-              "text": "Tăng trưởng Sức mạnh: 6%",
+              "text": "Tiềm năng Sức mạnh: 12.5%",
               "depth": 0,
-              "textEn": "Strength Growth: +6%"
+              "textEn": "STR Potential: 12.5%"
+            },
+            {
+              "kind": "bullet",
+              "text": "Giáp vật lý: 90",
+              "depth": 0,
+              "textEn": "Physical Armor: 90"
+            },
+            {
+              "kind": "bullet",
+              "text": "Kháng phép: 70",
+              "depth": 0,
+              "textEn": "Magic Resist: 70"
             }
           ],
           "titleEn": "Basic Stats"
         },
         {
-          "title": "3★ Kỹ năng: Khắc Chế Ngắt Chiêu",
+          "title": "3★ Kỹ năng: Kiểm Soát Ngắt Chiêu",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Nội tại: ngưỡng bị ngắt chiêu tăng 10%.",
+              "text": "Nội tại: Tăng Ngưỡng ngắt chiêu thêm 10%.",
               "depth": 0,
-              "textEn": "Effect: Passive: Interrupt threshold increased by 10%."
+              "textEn": "Passive: Increases the Interruption Threshold by 10%."
             }
           ],
-          "titleEn": "3★ Skill: Interrupt Resistance"
+          "titleEn": "3★ Skill: Interruption Grip",
+          "icon": "images/gear-skills/sange-3.jpg"
         },
         {
-          "title": "4★ Rune - Hồi Phục",
+          "title": "4★ Rune - Hồi Phục Tức Thời",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Khi vào trận, mỗi giây hồi 225 máu đến hết trận.",
+              "text": "Nhận 225 Hồi phục HP mỗi giây khi vào trận, kéo dài đến hết trận.",
               "depth": 0,
-              "textEn": "Effect: On entering battle, restores 225 HP every second for the rest of the battle."
+              "textEn": "Grants 225 HP Regen per second upon entering battle, lasting until it ends."
             }
           ],
-          "titleEn": "4★ Rune - Recovery"
+          "titleEn": "4★ Rune - Instant Recovery",
+          "icon": "images/gear-skills/sange-4.jpg"
         },
         {
           "title": "5★ Rune - Gạt Đòn",
           "items": [
             {
               "kind": "bullet",
-              "text": "Hiệu ứng: Có 10% tỷ lệ tránh được sát thương vật lý từ phía trước người đeo, tối đa 1 lần mỗi 2 giây.",
+              "text": "Người đeo có 10% cơ hội đỡ đòn Sát thương vật lý từ phía trước. Chỉ có thể gạt đòn một lần mỗi 2 giây.",
               "depth": 0,
-              "textEn": "Effect: 10% chance to avoid Physical Damage from the front of the wearer, at most once every 2 seconds."
+              "textEn": "Grants the wearer a 10% chance to block frontal Physical DMG. Can parry only once every 2s."
             }
           ],
-          "titleEn": "5★ Rune - Parry"
+          "titleEn": "5★ Rune - Parry",
+          "icon": "images/gear-skills/sange-5.jpg"
         }
       ],
       "image": "images/equipment/sange.jpg",
-      "summary": "Thanh kiếm bền bỉ tăng Sức mạnh, kháng ngắt chiêu và cơ hội tránh đòn.",
-      "summaryEn": "A resilient sword that boosts Strength, interrupt resistance and dodge chance."
+      "summary": "Thanh kiếm bền bỉ tăng Máu tối đa, Giáp vật lý và Kháng phép, kèm khả năng tăng Ngưỡng ngắt chiêu và gạt đòn phía trước.",
+      "summaryEn": "A resilient sword that raises Max HP, Physical Armor and Magic Resist, with an Interruption Threshold boost and frontal parry."
     }
   ]
 }

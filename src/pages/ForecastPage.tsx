@@ -110,7 +110,7 @@ function VisualTile({
           name={name}
           alt={interpolate(t.forecast.heroArtAlt, { name })}
           category={gearCategory}
-          className="rounded-lg border border-amber/35"
+          className="rounded-lg"
           imageTestId="forecast-tile-image"
           loading="eager"
         />
