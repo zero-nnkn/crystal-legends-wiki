@@ -127,7 +127,7 @@ function VisualTile({
             data-testid="forecast-tile-image"
             src={assetUrl(image)}
             alt={interpolate(t.forecast.heroPortrait, { name })}
-            className="h-full w-full object-cover object-[50%_30%]"
+            className="h-full w-full scale-[1.08] object-cover object-[50%_30%]"
             loading="eager"
             decoding="async"
           />

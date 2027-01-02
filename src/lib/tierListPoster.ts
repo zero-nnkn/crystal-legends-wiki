@@ -1,5 +1,8 @@
 import { assetUrl } from './utils';
-import { heroRarityCanvasStroke } from './heroRarityBorder';
+import {
+  HERO_PORTRAIT_CROP_SCALE,
+  heroRarityCanvasStroke,
+} from './heroRarityBorder';
 
 export const TIER_LIST_POSTER_WIDTH = 1200;
 export const TIER_LIST_POSTER_EXPORT_SCALE = 2;
@@ -106,6 +109,7 @@ function drawCoverImage(
   dy: number,
   dw: number,
   dh: number,
+  zoom = 1,
 ): void {
   const iw = image.naturalWidth || image.width;
   const ih = image.naturalHeight || image.height;
@@ -122,6 +126,14 @@ function drawCoverImage(
   } else {
     sh = iw / targetRatio;
     sy = Math.min(ih - sh, ih * 0.05);
+  }
+  if (zoom > 1) {
+    const zoomW = sw / zoom;
+    const zoomH = sh / zoom;
+    sx += (sw - zoomW) / 2;
+    sy += (sh - zoomH) / 2;
+    sw = zoomW;
+    sh = zoomH;
   }
   ctx.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh);
 }
@@ -416,7 +428,15 @@ export async function renderTierListPosterToCanvas(
           ctx.save();
           roundedRectPath(ctx, tileX, tileY, tileWidth, tileHeight, 10);
           ctx.clip();
-          drawCoverImage(ctx, image, tileX, tileY, tileWidth, tileHeight);
+          drawCoverImage(
+            ctx,
+            image,
+            tileX,
+            tileY,
+            tileWidth,
+            tileHeight,
+            isHero ? HERO_PORTRAIT_CROP_SCALE : 1,
+          );
           ctx.restore();
           roundedRectPath(ctx, tileX, tileY, tileWidth, tileHeight, 10);
           ctx.lineWidth = 2;

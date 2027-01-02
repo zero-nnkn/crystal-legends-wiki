@@ -3,7 +3,11 @@ import { useI18n } from '../lib/i18n';
 import { getAttributeMeta } from '../lib/data';
 import type { Hero } from '../lib/types';
 import { assetUrl } from '../lib/utils';
-import { heroRarityBorderClass, heroRarityDataAttrs } from '../lib/heroRarityBorder';
+import {
+  HERO_PORTRAIT_CROP_CLASS,
+  heroRarityBorderClass,
+  heroRarityDataAttrs,
+} from '../lib/heroRarityBorder';
 import { ElementBadge } from './ElementBadge';
 
 export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean }) {
@@ -26,6 +30,7 @@ export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean 
         alt={hero.name}
         width={328}
         height={526}
+        className={HERO_PORTRAIT_CROP_CLASS}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
       />

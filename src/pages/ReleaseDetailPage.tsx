@@ -5,6 +5,7 @@ import { heroesBySlug, releaseText, releases } from '../lib/data';
 import type { HeroPosition, ReleaseEntry } from '../lib/types';
 import { assetUrl, cx } from '../lib/utils';
 import {
+  HERO_PORTRAIT_CROP_CLASS,
   heroRarityBorderClass,
   heroRarityDataAttrs,
 } from '../lib/heroRarityBorder';
@@ -615,7 +616,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                               <img
                                 src={assetUrl(bannerHero?.image ?? banner.image)}
                                 alt={banner.heroName}
-                                className="h-full w-full object-cover"
+                                className={`h-full w-full ${HERO_PORTRAIT_CROP_CLASS}`}
                                 loading="lazy"
                                 decoding="async"
                               />
@@ -724,7 +725,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                                     data-testid="awakening-portrait"
                                     src={assetUrl(awakening.image)}
                                     alt={awakening.heroName}
-                                    className="h-full w-full object-cover"
+                                    className={`h-full w-full ${HERO_PORTRAIT_CROP_CLASS}`}
                                     loading="lazy"
                                     decoding="async"
                                   />
@@ -734,7 +735,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                                   data-testid="awakening-portrait"
                                   src={assetUrl(awakening.image)}
                                   alt={awakening.heroName}
-                                  className="h-full w-full object-cover"
+                                  className={`h-full w-full ${HERO_PORTRAIT_CROP_CLASS}`}
                                   loading="lazy"
                                   decoding="async"
                                 />
@@ -819,7 +820,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                               <img
                                 src={assetUrl(portrait)}
                                 alt={change.heroName}
-                                className="h-full w-full object-cover"
+                                className={`h-full w-full ${HERO_PORTRAIT_CROP_CLASS}`}
                                 loading="lazy"
                                 decoding="async"
                               />

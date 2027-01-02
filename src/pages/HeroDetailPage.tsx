@@ -12,7 +12,11 @@ import {
 } from '../lib/data';
 import type { AwakeningStatKey } from '../lib/types';
 import { assetUrl, cx, formatDate, formatNumber } from '../lib/utils';
-import { heroRarityBorderClass, heroRarityDataAttrs } from '../lib/heroRarityBorder';
+import {
+  HERO_PORTRAIT_CROP_CLASS,
+  heroRarityBorderClass,
+  heroRarityDataAttrs,
+} from '../lib/heroRarityBorder';
 import { Breadcrumbs, EmptyState } from '../components/ui';
 import { ElementBadge } from '../components/ElementBadge';
 import { PromotionGear } from '../components/PromotionGear';
@@ -231,7 +235,7 @@ export function HeroDetailPage() {
               alt={interpolate(t.common.heroPortrait, { name: hero.name })}
               width={328}
               height={526}
-              className="h-full w-full object-cover"
+              className={`h-full w-full ${HERO_PORTRAIT_CROP_CLASS}`}
               decoding="async"
               data-testid="hero-detail-portrait"
             />

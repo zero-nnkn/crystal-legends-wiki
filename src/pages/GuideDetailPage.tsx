@@ -5,6 +5,7 @@ import { bosses, bossDisplayName, damageTypeLabel, getAttributeMeta, guideBySlug
 import type { Guide, GuideBlock, GuideSection } from '../lib/types';
 import { assetUrl, cx } from '../lib/utils';
 import {
+  HERO_PORTRAIT_CROP_CLASS,
   heroRarityBorderClass,
   heroRarityDataAttrs,
 } from '../lib/heroRarityBorder';
@@ -96,7 +97,7 @@ function BossRoster() {
                 data-testid="boss-image"
                 src={assetUrl(boss.image)}
                 alt={interpolate(t.guides.bossPortrait, { name: boss.name })}
-                className="h-full w-full object-cover"
+                className={`h-full w-full ${HERO_PORTRAIT_CROP_CLASS}`}
                 loading="eager"
                 decoding="async"
               />
@@ -165,7 +166,7 @@ function HeroChips({ block }: { block: Extract<GuideBlock, { kind: 'hero-chips' 
                   <img
                     src={assetUrl(hero.image)}
                     alt=""
-                    className="h-full w-full object-cover"
+                    className={`h-full w-full ${HERO_PORTRAIT_CROP_CLASS}`}
                     loading="lazy"
                     decoding="async"
                   />

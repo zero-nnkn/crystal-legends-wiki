@@ -62,6 +62,7 @@ import {
 } from '../lib/tierListPoster';
 import { assetUrl, cx } from '../lib/utils';
 import {
+  HERO_PORTRAIT_CROP_CLASS,
   heroRarityBorderClass,
   heroRarityDataAttrs,
 } from '../lib/heroRarityBorder';
@@ -409,7 +410,7 @@ function HeroTile({
           <img
             src={assetUrl(hero.image)}
             alt={hero.name}
-            className="h-full w-full object-cover"
+            className={`h-full w-full ${HERO_PORTRAIT_CROP_CLASS}`}
             draggable={false}
             loading="lazy"
             decoding="async"

@@ -10,6 +10,16 @@ import type { Hero } from './types';
 export type BaseStarRarity = 1 | 2 | 3;
 export type BaseStarTone = 'gold' | 'purple' | 'blue';
 
+/**
+ * The 328x526 hero portrait JPGs have a baked-in photo-card frame along their
+ * top and right edges (12px). Scaling a cover-fitted portrait to 1.08 crops
+ * ~12px horizontally and ~19.5px vertically from every edge around the center,
+ * removing that baked border so the art sits flush inside the crisp 2px rarity
+ * border with no gap, no off-center shift and no double-border bleed.
+ */
+export const HERO_PORTRAIT_CROP_SCALE = 1.08;
+export const HERO_PORTRAIT_CROP_CLASS = 'scale-[1.08] object-cover object-center';
+
 export interface HeroRarityBorderSpec {
   stars: BaseStarRarity;
   tone: BaseStarTone;

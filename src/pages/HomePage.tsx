@@ -21,6 +21,7 @@ import type { EquipmentCategory, EquipmentItem, Hero } from '../lib/types';
 import { isAsciiAlias, type HeroSearchMatch } from '../lib/search';
 import { assetUrl, cx } from '../lib/utils';
 import {
+  HERO_PORTRAIT_CROP_CLASS,
   heroRarityBorderClass,
   heroRarityDataAttrs,
 } from '../lib/heroRarityBorder';
@@ -104,7 +105,7 @@ function HeroResultRow({ hero, match }: HeroResult) {
           <img
             src={assetUrl(hero.image)}
             alt={hero.name}
-            className="h-full w-full object-cover"
+            className={`h-full w-full ${HERO_PORTRAIT_CROP_CLASS}`}
             loading="lazy"
             decoding="async"
           />
